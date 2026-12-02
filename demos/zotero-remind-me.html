@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RemindMe — Zotero 7+ Hover Summary Plugin</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f6;
+      --border: #e2e6ec;
+      --text: #1c2026;
+      --muted: #5f6876;
+      --blue: #3468eb;
+      --blue-hover: #2556d4;
+      --blue-soft: #eef3fe;
+      --zotero-red: #cc2936;
+      --shadow-card: 0 14px 36px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-win: 0 18px 48px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 18% 0%, #eef3ff 0%, var(--bg) 46%, #f8f9fb 100%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .brand-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .lang-btn:hover { background: var(--surface-subtle); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(52, 104, 235, 0.25);
+    }
+    .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-subtle); }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1.35fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-copy h1 {
+      font-size: 34px;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Interactive Zotero Mockup */
+    .zotero-window {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-win);
+      overflow: visible;
+      position: relative;
+    }
+
+    .zotero-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #fbfcfd;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .zotero-tools-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .win-dots {
+      display: flex;
+      gap: 6px;
+      margin-right: 6px;
+    }
+    .win-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+    .win-dots i:nth-child(1) { background: #ff5f56; }
+    .win-dots i:nth-child(2) { background: #ffbd2e; }
+    .win-dots i:nth-child(3) { background: #27c93f; }
+
+    .demo-hint {
+      font-size: 12px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .zotero-table-head {
+      display: grid;
+      grid-template-columns: 1fr 120px 58px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: #fcfdfe;
+    }
+
+    .zotero-list {
+      position: relative;
+      min-height: 325px;
+      padding-bottom: 12px;
+    }
+
+    .zotero-row {
+      display: grid;
+      grid-template-columns: 1fr 120px 58px;
+      align-items: center;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      border-bottom: 1px solid #f2f4f7;
+      cursor: pointer;
+      transition: background 0.12s;
+      user-select: none;
+    }
+
+    .zotero-row:hover,
+    .zotero-row.active {
+      background: #edf3ff;
+    }
+
+    .row-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-author, .row-year {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .doc-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: #6b7280;
+    }
+
+    /* Authentic RemindMe Hover Card */
+    .hover-card {
+      position: absolute;
+      left: 82px;
+      top: 44px;
+      width: min(482px, calc(100% - 24px));
+      background: #ffffff;
+      border: 1px solid #e5e8ef;
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      padding: 16px 18px 15px;
+      z-index: 20;
+      transition: top 0.18s ease, opacity 0.15s ease;
+    }
+
+    .card-paper-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #181c22;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-tabs {
+      display: flex;
+      gap: 18px;
+      border-bottom: 1px solid #eceff4;
+      margin-bottom: 12px;
+    }
+
+    .card-tab {
+      background: none;
+      border: none;
+      padding: 0 2px 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #707885;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card-tab.active {
+      color: #181c22;
+    }
+
+    .card-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--blue);
+    }
+
+    .card-body {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: #262b33;
+      min-height: 78px;
+      margin-bottom: 14px;
+      white-space: pre-line;
+      border-radius: 8px;
+      padding: 4px 6px;
+      margin-left: -6px;
+      margin-right: -6px;
+      transition: background 0.15s;
+    }
+
+    .card-body:hover {
+      background: #f8fafc;
+    }
+
+    .card-body[contenteditable="true"] {
+      background: #f5f8ff;
+      outline: 2px solid #93b4ff;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: nowrap;
+    }
+
+    .card-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.14s;
+    }
+
+    .card-btn-outline {
+      background: #fff;
+      color: var(--blue);
+      border: 1px solid #93b4ff;
+    }
+    .card-btn-outline:hover { background: var(--blue-soft); }
+
+    .card-btn-solid {
+      background: var(--blue);
+      color: #fff;
+      border: 1px solid var(--blue);
+    }
+    .card-btn-solid:hover { background: var(--blue-hover); }
+
+    .card-status {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-right: auto;
+      align-self: center;
+    }
+
+    /* Features & Setup grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .info-card h3 {
+      font-size: 14.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .info-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .setup-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .providers {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .providers-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .hover-card { left: 14px; }
+      .hero-copy h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <span>RemindMe</span>
+        <span class="brand-badge">Zotero 7+</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="lang-btn" id="langToggle" type="button">EN / 中文</button>
+        <a class="btn btn-secondary" href="https://github.com/BeichenZhao/zotero-remind-me" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary" href="https://github.com/BeichenZhao/zotero-remind-me/releases/latest" target="_blank" rel="noopener" data-i18n="downloadBtn">下载 remind-me.xpi</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 data-i18n="heroTitle">悬停即看论文笔记，<br />不用点开 Zotero 条目</h1>
+        <p data-i18n="heroDesc">
+          鼠标悬停在 Zotero 文献上，弹出轻量卡片，分「简述」「创新点」「局限性」三个标签页展示你的笔记——支持就地双击编辑，也可一键让 AI 基于摘要与 PDF 全文自动起草或润色。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/BeichenZhao/zotero-remind-me/releases/latest" target="_blank" rel="noopener" data-i18n="ctaDownload">
+            ⬇ 下载插件 (v0.1.0 .xpi)
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/BeichenZhao/zotero-remind-me#setup--%E8%AE%BE%E7%BD%AE" target="_blank" rel="noopener" data-i18n="ctaGuide">
+            安装与配置说明
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span data-i18n="metaSync">✓ 笔记存于 Extra 字段，原生同步</span>
+          <span data-i18n="metaLocal">✓ API Key 仅存本地</span>
+          <span data-i18n="metaAuthor">by @BeichenZhao</span>
+        </div>
+      </div>
+
+      <div class="zotero-window" aria-label="Interactive Zotero RemindMe Preview">
+        <div class="zotero-toolbar">
+          <div class="zotero-tools-left">
+            <div class="win-dots"><i></i><i></i><i></i></div>
+            <span>My Library — Zotero 7</span>
+          </div>
+          <span class="demo-hint" data-i18n="demoHint">交互演示：悬停/点击条目切换</span>
+        </div>
+        <div class="zotero-table-head">
+          <span data-i18n="colTitle">Title</span>
+          <span data-i18n="colCreator">Creator</span>
+          <span data-i18n="colYear">Year</span>
+        </div>
+        <div class="zotero-list" id="zoteroList">
+          <!-- rows injected by JS -->
+          <div class="hover-card" id="hoverCard">
+            <div class="card-paper-title" id="cardTitle">Attention is All you Need</div>
+            <div class="card-tabs" role="tablist">
+              <button class="card-tab active" data-tab="brief" type="button" data-i18n="tabBrief">简述</button>
+              <button class="card-tab" data-tab="novelty" type="button" data-i18n="tabNovelty">创新点</button>
+              <button class="card-tab" data-tab="limitation" type="button" data-i18n="tabLimitation">局限性</button>
+            </div>
+            <div class="card-body" id="cardBody" title="Double-click to edit"></div>
+            <div class="card-actions">
+              <span class="card-status" id="cardStatus" data-i18n="editTip">双击文字可编辑</span>
+              <button class="card-btn card-btn-outline" id="rephraseBtn" type="button" data-i18n="btnRephrase">✨ AI 润色</button>
+              <button class="card-btn card-btn-solid" id="genTabBtn" type="button" data-i18n="btnGenTab">✨ 生成当前项</button>
+              <button class="card-btn card-btn-solid" id="genAllBtn" type="button" data-i18n="btnGenAll">✨ 全部生成</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="info-card">
+        <h3 data-i18n="feat1Title">🖱️ 悬停预览 & 就地编辑</h3>
+        <p data-i18n="feat1Desc">在文献列表停留半秒自动弹出卡片，双击文字直接编辑；简述也会同步显示在右侧信息面板的 RemindMe 行中。</p>
+      </div>
+      <div class="info-card">
+        <h3 data-i18n="feat2Title">✨ AI 起草、润色与批量生成</h3>
+        <p data-i18n="feat2Desc">支持读取摘要与 PDF 全文生成三栏笔记，多选条目右键即可批量补全空白项，绝不覆盖你已手写的内容。</p>
+      </div>
+      <div class="info-card">
+        <h3 data-i18n="feat3Title">🔒 数据零锁定、隐私安全</h3>
+        <p data-i18n="feat3Desc">所有笔记写入条目 Extra 字段，随 Zotero 账号多端同步、卸载不丢失；API Key 仅保存在本机设置中。</p>
+      </div>
+    </section>
+
+    <section class="setup-bar">
+      <div class="providers">
+        <span class="providers-label" data-i18n="providersLabel">支持模型：</span>
+        <span class="pill">Claude</span>
+        <span class="pill">OpenAI</span>
+        <span class="pill">DeepSeek</span>
+        <span class="pill">Kimi</span>
+        <span class="pill">Qwen</span>
+        <span class="pill">Ollama (Local)</span>
+        <span class="pill">OpenAI-Compatible</span>
+      </div>
+      <div style="font-size: 12.5px; color: var(--muted);" data-i18n="installSteps">
+        安装：Zotero → 工具 → 插件 → 齿轮 → Install Plugin From File (remind-me.xpi)
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const i18n = {
+      zh: {
+        downloadBtn: "下载 remind-me.xpi",
+        heroTitle: "悬停即看论文笔记，<br />不用点开 Zotero 条目",
+        heroDesc: "鼠标悬停在 Zotero 文献上，弹出轻量卡片，分「简述」「创新点」「局限性」三个标签页展示你的笔记——支持就地双击编辑，也可一键让 AI 基于摘要与 PDF 全文自动起草或润色。",
+        ctaDownload: "⬇ 下载插件 (v0.1.0 .xpi)",
+        ctaGuide: "安装与配置说明",
+        metaSync: "✓ 笔记存于 Extra 字段，原生同步",
+        metaLocal: "✓ API Key 仅存本地",
+        metaAuthor: "by @BeichenZhao",
+        demoHint: "交互演示：悬停 / 点击条目切换",
+        colTitle: "标题 (Title)",
+        colCreator: "作者",
+        colYear: "年份",
+        tabBrief: "简述",
+        tabNovelty: "创新点",
+        tabLimitation: "局限性",
+        editTip: "双击文字可就地编辑",
+        savedTip: "已保存（演示）",
+        btnRephrase: "✨ AI 润色",
+        btnGenTab: "✨ 生成当前项",
+        btnGenAll: "✨ 全部生成",
+        feat1Title: "🖱️ 悬停预览 & 就地编辑",
+        feat1Desc: "在文献列表停留半秒自动弹出卡片，双击文字直接编辑；简述也会同步显示在右侧信息面板的 RemindMe 行中。",
+        feat2Title: "✨ AI 起草、润色与批量生成",
+        feat2Desc: "支持读取摘要与 PDF 全文生成三栏笔记，多选条目右键即可批量补全空白项，绝不覆盖你已手写的内容。",
+        feat3Title: "🔒 数据零锁定、隐私安全",
+        feat3Desc: "所有笔记写入条目 Extra 字段，随 Zotero 账号多端同步、卸载不丢失；API Key 仅保存在本机设置中。",
+        providersLabel: "支持模型：",
+        installSteps: "安装：Zotero → 工具 → 插件 → 齿轮 → Install Plugin From File (remind-me.xpi)"
+      },
+      en: {
+        downloadBtn: "Download remind-me.xpi",
+        heroTitle: "Remember every Zotero paper on hover",
+        heroDesc: "Hover over any item in Zotero 7+ to pop up a compact card with Brief, Novelty, and Limitation tabs. Edit notes in place or let AI draft and rephrase them from the abstract and PDF.",
+        ctaDownload: "⬇ Download Plugin (v0.1.0 .xpi)",
+        ctaGuide: "Setup Guide",
+        metaSync: "✓ Saved in Zotero Extra field",
+        metaLocal: "✓ Local-only API keys",
+        metaAuthor: "by @BeichenZhao",
+        demoHint: "Interactive Demo: Hover or click a paper",
+        colTitle: "Title",
+        colCreator: "Creator",
+        colYear: "Year",
+        tabBrief: "Brief",
+        tabNovelty: "Novelty",
+        tabLimitation: "Limitation",
+        editTip: "Double-click text to edit",
+        savedTip: "Saved (demo)",
+        btnRephrase: "✨ Rephrase",
+        btnGenTab: "✨ Generate Brief",
+        btnGenAll: "✨ Generate all",
+        feat1Title: "🖱️ Hover Preview & In-Place Edit",
+        feat1Desc: "Rest your pointer on an item for half a second to view notes; double-click to edit directly. Brief also appears in the right item pane.",
+        feat2Title: "✨ AI Draft, Rephrase & Batch Fill",
+        feat2Desc: "Draft summaries from abstracts and full PDF text, tidy wording with Rephrase, or batch-fill empty tabs across selected items.",
+        feat3Title: "🔒 Native Sync & Zero Lock-In",
+        feat3Desc: "Notes live cleanly in Zotero's Extra field so they sync across devices and remain intact even if you uninstall the plugin.",
+        providersLabel: "Providers:",
+        installSteps: "Install: Zotero → Tools → Plugins → Gear icon → Install Plugin From File (remind-me.xpi)"
+      }
+    };
+
+    const papers = [
+      {
+        title: "Attention is All you Need",
+        creator: "Vaswani et al.",
+        year: "2017",
+        en: {
+          brief: "The Transformer, a sequence transduction architecture relying solely on multi-head self-attention instead of recurrence or convolution, achieves state-of-the-art BLEU scores of 28.4 and 41.0 on WMT 2014 English-to-German and English-to-French translation while requiring significantly less training time.",
+          novelty: "• Replaces RNNs/CNNs entirely with scaled dot-product multi-head self-attention.\n• Enables massive parallelization across sequence positions during training.\n• Introduces sinusoidal positional encodings to inject token order.",
+          limitation: "• Self-attention memory and compute scale quadratically O(n²) with sequence length.\n• Primarily evaluated on machine translation and constituency parsing benchmarks."
+        },
+        zh: {
+          brief: "提出完全基于多头自注意力机制的 Transformer 序列转换架构，抛弃循环与卷积结构，在 WMT 2014 英德/英法翻译上分别取得 28.4 与 41.0 BLEU，并大幅缩短训练时间。",
+          novelty: "• 完全以缩放点积多头自注意力替代 RNN/CNN。\n• 训练阶段支持跨序列位置高度并行计算。\n• 引入正弦位置编码注入序列顺序信息。",
+          limitation: "• 自注意力计算与显存开销随序列长度呈 O(n²) 二次方增长。\n• 原文实验主要集中在机器翻译与句法分析任务。"
+        }
+      },
+      {
+        title: "LoRA: Low-Rank Adaptation of Large Language Models",
+        creator: "Hu et al.",
+        year: "2021",
+        en: {
+          brief: "Freezes pretrained model weights and injects trainable low-rank decomposition matrices into Transformer layers, cutting trainable parameters by up to 10,000× with zero added inference latency.",
+          novelty: "• Parameterizes weight updates ΔW = BA with rank r ≪ min(d, k).\n• Merges seamlessly back into base weights before deployment.\n• Enables rapid task switching by swapping lightweight adapters.",
+          limitation: "• Batching requests that require different task adapters simultaneously is non-trivial.\n• Optimal rank r and target modules still vary across downstream tasks."
+        },
+        zh: {
+          brief: "冻结预训练大模型权重并在 Transformer 层中注入可训练的低秩分解矩阵，将可训练参数量降低最多 10,000 倍，且推理阶段零额外延迟。",
+          novelty: "• 用低秩矩阵 ΔW = BA 拟合权重增量，参数极小。\n• 推理前可直接合并回原权重，不增加推理耗时。\n• 切换任务只需替换轻量适配器权重。",
+          limitation: "• 同一批次同时推理多个不同任务的适配器较难高效批处理。\n• 最优秩 r 与注入层位仍需针对任务调参。"
+        }
+      },
+      {
+        title: "Deep Residual Learning for Image Recognition",
+        creator: "He et al.",
+        year: "2016",
+        en: {
+          brief: "Introduces residual skip connections so ultra-deep networks learn residual mappings F(x) = H(x) - x, overcoming optimization degradation and winning ILSVRC 2015 with 152 layers.",
+          novelty: "• Identity shortcut connections allow gradients to flow cleanly across 100+ layers.\n• Bottleneck block design keeps FLOPs lower than shallower VGG nets.",
+          limitation: "• Very deep ResNets still suffer from diminishing feature reuse without careful regularization.\n• Purely convolutional receptive fields lack global context compared to modern ViTs."
+        },
+        zh: {
+          brief: "提出残差跳跃连接，让极深层网络拟合残差映射 F(x) = H(x) - x，解决深层网络退化问题并以 152 层赢得 ILSVRC 2015 冠军。",
+          novelty: "• 恒等捷径连接使梯度可无损反向传播超过百层。\n• 瓶颈结构（Bottleneck）在更深的同时计算量低于 VGG。",
+          limitation: "• 超深残差网络在缺乏正则化时仍存在特征复用率下降问题。\n• 纯卷积局部感受野在全局建模上弱于后续视觉 Transformer。"
+        }
+      },
+      {
+        title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP",
+        creator: "Lewis et al.",
+        year: "2020",
+        en: {
+          brief: "Combines a pretrained seq2seq generator with a dense Wikipedia vector retriever trained end-to-end, grounding open-domain QA answers in external non-parametric memory.",
+          novelty: "• Jointly fine-tunes dense passage retrieval (DPR) with BART generation.\n• Allows updating world knowledge simply by swapping the document index.",
+          limitation: "• Answer quality is bottlenecked by top-k retrieval recall.\n• Adds retrieval latency and index maintenance overhead."
+        },
+        zh: {
+          brief: "将预训练序列生成模型与稠密向量检索器端到端结合，让开放域问答基于外部非参数化知识库生成更有事实依据的回答。",
+          novelty: "• 联合微调稠密检索（DPR）与 BART 生成器。\n• 仅替换文档索引即可更新模型知识，无需重新训练。",
+          limitation: "• 生成质量高度依赖前 k 篇检索召回率。\n• 引入额外的检索延迟与向量索引维护成本。"
+        }
+      }
+    ];
+
+    let lang = (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
+    let activePaper = 0;
+    let activeTab = "brief";
+
+    const listEl = document.getElementById("zoteroList");
+    const hoverCard = document.getElementById("hoverCard");
+    const cardTitle = document.getElementById("cardTitle");
+    const cardBody = document.getElementById("cardBody");
+    const cardStatus = document.getElementById("cardStatus");
+
+    function applyI18n() {
+      const dict = i18n[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      if (lang === "en") {
+        const tabLabel = activeTab.charAt(0).toUpperCase() + activeTab.slice(1);
+        document.getElementById("genTabBtn").textContent = `✨ Generate ${tabLabel}`;
+      }
+      renderCard();
+    }
+
+    function renderRows() {
+      listEl.querySelectorAll(".zotero-row").forEach((n) => n.remove());
+      papers.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "zotero-row" + (idx === activePaper ? " active" : "");
+        row.innerHTML = `
+          <div class="row-title">
+            <svg class="doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+            <span>${p.title}</span>
+          </div>
+          <div class="row-author">${p.creator}</div>
+          <div class="row-year">${p.year}</div>
+        `;
+        const selectPaper = () => {
+          activePaper = idx;
+          listEl.querySelectorAll(".zotero-row").forEach((r, i) => r.classList.toggle("active", i === idx));
+          hoverCard.style.top = (44 + idx * 36) + "px";
+          renderCard();
+        };
+        row.addEventListener("mouseenter", selectPaper);
+        row.addEventListener("click", selectPaper);
+        listEl.insertBefore(row, hoverCard);
+      });
+    }
+
+    function renderCard() {
+      const p = papers[activePaper];
+      cardTitle.textContent = p.title;
+      cardBody.textContent = p[lang][activeTab];
+      cardBody.contentEditable = "false";
+      cardStatus.textContent = i18n[lang].editTip;
+      document.querySelectorAll(".card-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.tab === activeTab);
+      });
+      if (lang === "en") {
+        const tabLabel = activeTab.charAt(0).toUpperCase() + activeTab.slice(1);
+        document.getElementById("genTabBtn").textContent = `✨ Generate ${tabLabel}`;
+      }
+    }
+
+    document.querySelectorAll(".card-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        renderCard();
+      });
+    });
+
+    cardBody.addEventListener("dblclick", () => {
+      cardBody.contentEditable = "true";
+      cardBody.focus();
+    });
+
+    cardBody.addEventListener("blur", () => {
+      if (cardBody.contentEditable === "true") {
+        papers[activePaper][lang][activeTab] = cardBody.textContent.trim();
+        cardBody.contentEditable = "false";
+        cardStatus.textContent = i18n[lang].savedTip;
+      }
+    });
+
+    function pulseStatus(msgZh, msgEn) {
+      cardStatus.textContent = lang === "zh" ? msgZh : msgEn;
+      setTimeout(() => { cardStatus.textContent = i18n[lang].editTip; }, 1800);
+    }
+
+    document.getElementById("rephraseBtn").addEventListener("click", () => {
+      pulseStatus("✦ 已模拟 AI 润色", "✦ Rephrased (demo)");
+    });
+    document.getElementById("genTabBtn").addEventListener("click", () => {
+      pulseStatus("✦ 已生成当前标签草稿", "✦ Drafted current tab (demo)");
+    });
+    document.getElementById("genAllBtn").addEventListener("click", () => {
+      pulseStatus("✦ 已生成全部三栏草稿", "✦ Drafted all 3 tabs (demo)");
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      applyI18n();
+    });
+
+    renderRows();
+    applyI18n();
+  </script>
+</body>
+</html>

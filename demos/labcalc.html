@@ -1,0 +1,3995 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
+  <title>细胞与试剂实验计算</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBGNzY2RSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwRDk0ODgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxjaXJjbGUgY3g9IjE5NiIgY3k9IjIxNiIgcj0iNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyNiIvPgogIDxjaXJjbGUgY3g9IjE5NiIgY3k9IjIxNiIgcj0iMjQiIGZpbGw9IiNDQ0ZCRjEiLz4KICA8cGF0aCBkPSJNMzAwIDEzMiBMMzgwIDIxMiBMMjQ4IDM0NCBMMTk2IDM2NCBMMjE2IDMxMiBaIiBmaWxsPSIjRkZGRkZGIiBvcGFjaXR5PSIwLjk1Ii8+CiAgPHBhdGggZD0iTTMzMiAxMDAgTDQxMiAxODAgTDM4OCAyMDQgTDMwOCAxMjQgWiIgZmlsbD0iIzk5RjZFNCIvPgo8L3N2Zz4K" />
+  <style>
+:root {
+  --bg: #F4F7FA;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --ink: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --accent: #0F766E;
+  --accent-soft: #CCFBF1;
+  --accent-ink: #115E59;
+  --warn-bg: #FEF3C7;
+  --warn-border: #F59E0B;
+  --warn-ink: #92400E;
+  --danger-bg: #FEE2E2;
+  --danger-border: #EF4444;
+  --danger-ink: #991B1B;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --safe-x: max(16px, env(safe-area-inset-left));
+  --safe-r: max(16px, env(safe-area-inset-right));
+  --safe-b: max(10px, env(safe-area-inset-bottom));
+}
+
+body[data-mode="reagent"] {
+  --accent: #2563EB;
+  --accent-soft: #DBEAFE;
+  --accent-ink: #1E40AF;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.app-shell {
+  min-height: 100vh;
+  max-width: 680px;
+  margin: 0 auto;
+  padding-bottom: calc(84px + var(--safe-b));
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(244, 247, 250, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px var(--safe-r) 10px var(--safe-x);
+}
+
+.header-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lang-btn {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  background: #E2E8F0;
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mode-btn.is-active {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.subnav {
+  margin-top: 10px;
+}
+
+.subnav-group {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.subnav-group::-webkit-scrollbar {
+  display: none;
+}
+
+.sub-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sub-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.main-content {
+  padding: 14px var(--safe-r) 16px var(--safe-x);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.field-group {
+  margin-bottom: 12px;
+}
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.input-row {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.input, .select {
+  min-height: 48px;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+  padding: 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.input {
+  width: 100%;
+  min-width: 72px;
+  flex: 1 1 auto;
+}
+
+.input:focus, .select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: var(--accent);
+}
+
+.select {
+  flex: 0 0 auto;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 8px;
+}
+
+.select-sm {
+  min-width: 78px;
+}
+
+.select-xs {
+  min-width: 60px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.grid-asym {
+  display: grid;
+  grid-template-columns: minmax(92px, 0.78fr) minmax(0, 1.5fr);
+  gap: 8px;
+}
+
+.grid-mm-comp {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.9fr) minmax(0, 1.3fr);
+  gap: 8px;
+}
+
+.pill-switch {
+  display: inline-flex;
+  background: #F1F5F9;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.pill-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pill-btn.is-active {
+  background: var(--surface);
+  color: var(--accent-ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.primary-btn, .secondary-btn, .ghost-btn, .danger-ghost-btn {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.secondary-btn {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+.ghost-btn {
+  background: #F1F5F9;
+  color: var(--ink);
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.danger-ghost-btn {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.hemo-drawer {
+  background: var(--surface-alt);
+  border: 1px dashed #CBD5E1;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.hemo-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.overage-bar {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.overage-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.chip-btn {
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.overage-custom {
+  width: 78px;
+  min-height: 42px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 0 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.result-card {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.result-title {
+  margin: 0 0 10px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.kpi-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.kpi-box.is-primary {
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+.kpi-label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.alert {
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+
+.alert-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+.alert-danger {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+.alert-actions {
+  margin-top: 8px;
+}
+
+.detail-list {
+  margin: 10px 0 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.detail-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #F1F5F9;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-list li:last-child {
+  border-bottom: 0;
+}
+
+.result-actions {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-btn-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.row-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.section-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.section-toolbar h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.muted-text {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.badge-reagent {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.badge-cell {
+  background: #CCFBF1;
+  color: #115E59;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 6px var(--safe-r) var(--safe-b) var(--safe-x);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.nav-btn {
+  border: 0;
+  background: transparent;
+  min-height: 48px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.nav-btn.is-active {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(82px + var(--safe-b));
+  transform: translateX(-50%) translateY(16px);
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 50;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+</style>
+</head>
+<body data-mode="cell">
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-bar">
+          <div class="brand">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBGNzY2RSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwRDk0ODgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxjaXJjbGUgY3g9IjE5NiIgY3k9IjIxNiIgcj0iNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyNiIvPgogIDxjaXJjbGUgY3g9IjE5NiIgY3k9IjIxNiIgcj0iMjQiIGZpbGw9IiNDQ0ZCRjEiLz4KICA8cGF0aCBkPSJNMzAwIDEzMiBMMzgwIDIxMiBMMjQ4IDM0NCBMMTk2IDM2NCBMMjE2IDMxMiBaIiBmaWxsPSIjRkZGRkZGIiBvcGFjaXR5PSIwLjk1Ii8+CiAgPHBhdGggZD0iTTMzMiAxMDAgTDQxMiAxODAgTDM4OCAyMDQgTDMwOCAxMjQgWiIgZmlsbD0iIzk5RjZFNCIvPgo8L3N2Zz4K" alt="" class="brand-icon" />
+            <div>
+              <h1 class="brand-title" data-i18n="appTitle">实验计算器</h1>
+              <span class="brand-sub" data-i18n="appSubtitle">离线可用 · 细胞 &amp; 试剂</span>
+            </div>
+          </div>
+          <button type="button" id="lang-toggle-btn" class="lang-btn" data-i18n="langToggleBtn" aria-label="Switch language">EN</button>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="主模式切换">
+          <button type="button" class="mode-btn is-active" data-mode-btn="cell" data-i18n="modeCell" role="tab" aria-selected="true">细胞计算</button>
+          <button type="button" class="mode-btn" data-mode-btn="reagent" data-i18n="modeReagent" role="tab" aria-selected="false">试剂计算</button>
+        </div>
+      </div>
+
+      <nav id="subnav-calc" class="subnav" aria-label="算式切换">
+        <div class="subnav-group" data-subnav="cell">
+          <button type="button" class="sub-btn is-active" data-calc="cell-dilution" data-i18n="subCellDilution">取液稀释</button>
+          <button type="button" class="sub-btn" data-calc="cell-split" data-i18n="subCellSplit">一管分多份</button>
+          <button type="button" class="sub-btn" data-calc="cell-resuspend" data-i18n="subCellResuspend">离心重悬</button>
+        </div>
+        <div class="subnav-group is-hidden" data-subnav="reagent">
+          <button type="button" class="sub-btn is-active" data-calc="reagent-dilution" data-i18n="subReagentDilution">通用稀释</button>
+          <button type="button" class="sub-btn" data-calc="master-mix" data-i18n="subMasterMix">预混液放大</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB: CALCULATE -->
+      <section id="view-calc" class="view-panel">
+        <!-- 1. 细胞取液与稀释 -->
+        <div id="calc-cell-dilution" class="calc-pane">
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="c1CardSource">当前细胞悬浮液</h2>
+              <button type="button" class="ghost-btn js-toggle-hemo" data-target="hemo-1" data-i18n="hemoToggle">血球计数板换算</button>
+            </div>
+            <div id="hemo-1" class="hemo-drawer is-hidden"></div>
+
+            <div class="field-group">
+              <label class="field-label" for="c1-conc" data-i18n="c1ConcLabel">当前活细胞浓度</label>
+              <div class="input-row">
+                <input id="c1-conc" class="input" type="text" inputmode="decimal" placeholder="6" value="5" />
+                <select id="c1-conc-scale" class="select">
+                  <option value="e5" selected>×10⁵ cells/mL</option>
+                  <option value="e6">×10⁶ cells/mL</option>
+                  <option value="raw">cells/mL</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="c1-vol" data-i18n="c1VolLabel">当前悬浮液体积（可选，填了可自动算余量与缺口）</label>
+              <div class="input-row">
+                <input id="c1-vol" class="input" type="text" inputmode="decimal" placeholder="1000" value="1000" />
+                <select id="c1-vol-unit" class="select select-sm">
+                  <option value="uL" selected>µL</option>
+                  <option value="mL">mL</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="c1CardTarget">目标设定</h2>
+              <div class="pill-switch" role="group">
+                <button type="button" class="pill-btn is-active" data-c1-mode="byWell" data-i18n="c1ModeByWell">按孔数铺板</button>
+                <button type="button" class="pill-btn" data-c1-mode="byConc" data-i18n="c1ModeByConc">按目标浓度</button>
+              </div>
+            </div>
+
+            <div id="c1-by-well-fields">
+              <div class="field-group">
+                <label class="field-label" for="c1-cells-per-well" data-i18n="c1CellsPerWell">每孔/单位目标细胞数</label>
+                <div class="input-row">
+                  <input id="c1-cells-per-well" class="input" type="text" inputmode="decimal" placeholder="100" value="100" />
+                  <select id="c1-cells-scale" class="select select-sm">
+                    <option value="k" selected>k (×10³)</option>
+                    <option value="e5">×10⁵</option>
+                    <option value="e6">×10⁶</option>
+                    <option value="raw" data-i18n="unitCells">个</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-asym">
+                <div class="field-group">
+                  <label class="field-label" for="c1-wells" data-i18n="c1Wells">孔数 / 份数</label>
+                  <input id="c1-wells" class="input" type="text" inputmode="decimal" placeholder="6" value="6" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="c1-vol-per-well" data-i18n="c1VolPerWell">每孔体积（可选）</label>
+                  <div class="input-row">
+                    <input id="c1-vol-per-well" class="input" type="text" inputmode="decimal" data-i18n-placeholder="c1VolPerWellPlaceholder" placeholder="留空只算细胞液" value="500" />
+                    <select id="c1-vol-per-well-unit" class="select select-xs">
+                      <option value="uL" selected>µL</option>
+                      <option value="mL">mL</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="c1-by-conc-fields" class="is-hidden">
+              <div class="field-group">
+                <label class="field-label" for="c1-target-conc" data-i18n="c1TargetConc">目标细胞浓度</label>
+                <div class="input-row">
+                  <input id="c1-target-conc" class="input" type="text" inputmode="decimal" placeholder="2" value="2" />
+                  <select id="c1-target-conc-scale" class="select">
+                    <option value="e5" selected>×10⁵ cells/mL</option>
+                    <option value="e6">×10⁶ cells/mL</option>
+                    <option value="raw">cells/mL</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="c1-target-vol" data-i18n="c1TargetVol">目标总体积</label>
+                <div class="input-row">
+                  <input id="c1-target-vol" class="input" type="text" inputmode="decimal" placeholder="1000" value="1000" />
+                  <select id="c1-target-vol-unit" class="select select-sm">
+                    <option value="uL" selected>µL</option>
+                    <option value="mL">mL</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="overage-bar" data-overage-owner="c1"></div>
+          </div>
+
+          <div id="c1-result" class="result-host"></div>
+        </div>
+
+        <!-- 2. 细胞多去向分配 -->
+        <div id="calc-cell-split" class="calc-pane is-hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="c2CardSource">一管细胞来源</h2>
+              <button type="button" class="ghost-btn js-toggle-hemo" data-target="hemo-2" data-i18n="hemoToggle">血球计数板换算</button>
+            </div>
+            <div id="hemo-2" class="hemo-drawer is-hidden"></div>
+            <div class="field-group">
+              <label class="field-label" for="c2-conc" data-i18n="c2Conc">当前浓度</label>
+              <div class="input-row">
+                <input id="c2-conc" class="input" type="text" inputmode="decimal" value="5" />
+                <select id="c2-conc-scale" class="select">
+                  <option value="e5" selected>×10⁵ cells/mL</option>
+                  <option value="e6">×10⁶ cells/mL</option>
+                  <option value="raw">cells/mL</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="c2-vol" data-i18n="c2Vol">总体积（可选）</label>
+              <div class="input-row">
+                <input id="c2-vol" class="input" type="text" inputmode="decimal" value="1000" />
+                <select id="c2-vol-unit" class="select select-sm">
+                  <option value="uL" selected>µL</option>
+                  <option value="mL">mL</option>
+                </select>
+              </div>
+            </div>
+            <div class="overage-bar" data-overage-owner="c2"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="c2CardTargets">分配去向清单</h2>
+              <button type="button" id="c2-add-target" class="secondary-btn" data-i18n="c2AddTarget">+ 添加去向</button>
+            </div>
+            <div id="c2-targets-list" class="stack-list"></div>
+          </div>
+
+          <div id="c2-result" class="result-host"></div>
+        </div>
+
+        <!-- 3. 细胞离心重悬 -->
+        <div id="calc-cell-resuspend" class="calc-pane is-hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="c3CardSource">总细胞数来源</h2>
+              <div class="pill-switch" role="group">
+                <button type="button" class="pill-btn is-active" data-c3-src="fromSuspension" data-i18n="c3SrcSuspension">浓度 × 体积</button>
+                <button type="button" class="pill-btn" data-c3-src="direct" data-i18n="c3SrcDirect">直接填总数</button>
+              </div>
+            </div>
+            <div id="c3-src-suspension">
+              <div class="field-group">
+                <label class="field-label" for="c3-pre-conc" data-i18n="c3PreConc">离心前浓度</label>
+                <div class="input-row">
+                  <input id="c3-pre-conc" class="input" type="text" inputmode="decimal" value="1" />
+                  <select id="c3-pre-conc-scale" class="select">
+                    <option value="e5">×10⁵ cells/mL</option>
+                    <option value="e6" selected>×10⁶ cells/mL</option>
+                    <option value="raw">cells/mL</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="c3-pre-vol" data-i18n="c3PreVol">离心前体积</label>
+                <div class="input-row">
+                  <input id="c3-pre-vol" class="input" type="text" inputmode="decimal" value="2" />
+                  <select id="c3-pre-vol-unit" class="select select-sm">
+                    <option value="uL">µL</option>
+                    <option value="mL" selected>mL</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div id="c3-src-direct" class="is-hidden">
+              <div class="field-group">
+                <label class="field-label" for="c3-total-cells" data-i18n="c3TotalCells">总细胞数</label>
+                <div class="input-row">
+                  <input id="c3-total-cells" class="input" type="text" inputmode="decimal" value="4" />
+                  <select id="c3-total-scale" class="select select-sm">
+                    <option value="k">k (×10³)</option>
+                    <option value="e5">×10⁵</option>
+                    <option value="e6" selected>×10⁶</option>
+                    <option value="raw" data-i18n="unitCells">个</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="c3CardTarget">目标重悬浓度</h2>
+              <div class="pill-switch" role="group">
+                <button type="button" class="pill-btn is-active" data-c3-tgt="perVol" data-i18n="c3TgtPerVol">每 X µL 含 Y 个</button>
+                <button type="button" class="pill-btn" data-c3-tgt="perMl" data-i18n="c3TgtPerMl">每 mL 浓度</button>
+              </div>
+            </div>
+            <div id="c3-tgt-pervol">
+              <div class="field-group">
+                <label class="field-label" for="c3-batch-cells" data-i18n="c3BatchCells">目标细胞数</label>
+                <div class="input-row">
+                  <input id="c3-batch-cells" class="input" type="text" inputmode="decimal" value="1" />
+                  <select id="c3-batch-scale" class="select select-sm">
+                    <option value="k">k (×10³)</option>
+                    <option value="e5">×10⁵</option>
+                    <option value="e6" selected>×10⁶</option>
+                    <option value="raw" data-i18n="unitCells">个</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="c3-batch-vol" data-i18n="c3BatchVol">对应体积</label>
+                <div class="input-row">
+                  <input id="c3-batch-vol" class="input" type="text" inputmode="decimal" value="1000" />
+                  <select id="c3-batch-vol-unit" class="select select-sm">
+                    <option value="uL" selected>µL</option>
+                    <option value="mL">mL</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div id="c3-tgt-perml" class="is-hidden">
+              <div class="field-group">
+                <label class="field-label" for="c3-target-conc" data-i18n="c3TargetConc">目标浓度</label>
+                <div class="input-row">
+                  <input id="c3-target-conc" class="input" type="text" inputmode="decimal" value="2" />
+                  <select id="c3-target-conc-scale" class="select">
+                    <option value="e5">×10⁵ cells/mL</option>
+                    <option value="e6" selected>×10⁶ cells/mL</option>
+                    <option value="raw">cells/mL</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="c3-result" class="result-host"></div>
+        </div>
+
+        <!-- 4. 通用试剂稀释 -->
+        <div id="calc-reagent-dilution" class="calc-pane is-hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="r1CardMode">稀释方式</h2>
+              <div class="pill-switch" role="group">
+                <button type="button" class="pill-btn is-active" data-r1-mode="conc" data-i18n="r1ModeConc">浓度</button>
+                <button type="button" class="pill-btn" data-r1-mode="fold" data-i18n="r1ModeFold">倍数(×)</button>
+                <button type="button" class="pill-btn" data-r1-mode="ratio" data-i18n="r1ModeRatio">比例(1:N)</button>
+              </div>
+            </div>
+
+            <div id="r1-conc-fields">
+              <div class="field-group">
+                <label class="field-label" for="r1-c1" data-i18n="r1C1">母液浓度 (C₁)</label>
+                <div class="input-row">
+                  <input id="r1-c1" class="input" type="text" inputmode="decimal" value="10" />
+                  <select id="r1-c1-unit" class="select select-sm">
+                    <option value="M">M</option>
+                    <option value="mM" selected>mM</option>
+                    <option value="uM">µM</option>
+                    <option value="nM">nM</option>
+                    <option value="g/L">g/L</option>
+                    <option value="mg/mL">mg/mL</option>
+                    <option value="ug/mL">µg/mL</option>
+                    <option value="ng/uL">ng/µL</option>
+                    <option value="ng/mL">ng/mL</option>
+                    <option value="%">%</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="r1-c2" data-i18n="r1C2">目标浓度 (C₂)</label>
+                <div class="input-row">
+                  <input id="r1-c2" class="input" type="text" inputmode="decimal" value="50" />
+                  <select id="r1-c2-unit" class="select select-sm">
+                    <option value="M">M</option>
+                    <option value="mM">mM</option>
+                    <option value="uM" selected>µM</option>
+                    <option value="nM">nM</option>
+                    <option value="g/L">g/L</option>
+                    <option value="mg/mL">mg/mL</option>
+                    <option value="ug/mL">µg/mL</option>
+                    <option value="ng/uL">ng/µL</option>
+                    <option value="ng/mL">ng/mL</option>
+                    <option value="%">%</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="r1-fold-fields" class="is-hidden">
+              <div class="grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="r1-f1" data-i18n="r1F1">母液倍数 (×)</label>
+                  <input id="r1-f1" class="input" type="text" inputmode="decimal" value="10" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="r1-f2" data-i18n="r1F2">目标倍数 (×)</label>
+                  <input id="r1-f2" class="input" type="text" inputmode="decimal" value="1" />
+                </div>
+              </div>
+            </div>
+
+            <div id="r1-ratio-fields" class="is-hidden">
+              <div class="field-group">
+                <label class="field-label" for="r1-ratio-n" data-i18n="r1RatioN">稀释比例 1 : N（例如 1:500 填 500）</label>
+                <input id="r1-ratio-n" class="input" type="text" inputmode="decimal" value="500" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="r1-vol" data-i18n="r1Vol">目标配制总体积 (V₂)</label>
+              <div class="input-row">
+                <input id="r1-vol" class="input" type="text" inputmode="decimal" value="1000" />
+                <select id="r1-vol-unit" class="select select-sm">
+                  <option value="uL" selected>µL</option>
+                  <option value="mL">mL</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overage-bar" data-overage-owner="r1"></div>
+          </div>
+
+          <div id="r1-result" class="result-host"></div>
+        </div>
+
+        <!-- 5. 多管/多反应预混液放大 -->
+        <div id="calc-master-mix" class="calc-pane is-hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="mmCardRxn">反应数与余量</h2>
+              <div class="pill-switch" role="group">
+                <button type="button" class="pill-btn is-active" data-mm-rxn="direct" data-i18n="mmRxnDirect">直接填总数</button>
+                <button type="button" class="pill-btn" data-mm-rxn="grid" data-i18n="mmRxnGrid">样本 × 复孔</button>
+              </div>
+            </div>
+            <div id="mm-rxn-direct">
+              <div class="field-group">
+                <label class="field-label" for="mm-reactions" data-i18n="mmReactions">总反应数（管/孔）</label>
+                <input id="mm-reactions" class="input" type="text" inputmode="decimal" value="24" />
+              </div>
+            </div>
+            <div id="mm-rxn-grid" class="is-hidden">
+              <div class="grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="mm-samples" data-i18n="mmSamples">样本数</label>
+                  <input id="mm-samples" class="input" type="text" inputmode="decimal" value="8" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="mm-reps" data-i18n="mmReps">复孔数</label>
+                  <input id="mm-reps" class="input" type="text" inputmode="decimal" value="3" />
+                </div>
+              </div>
+            </div>
+            <div class="overage-bar" data-overage-owner="mm"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="mmCardComps">单反应组分（µL）</h2>
+              <button type="button" id="mm-add-comp" class="secondary-btn" data-i18n="mmAddComp">+ 添加组分</button>
+            </div>
+            <div id="mm-comp-list" class="stack-list"></div>
+          </div>
+
+          <div id="mm-result" class="result-host"></div>
+        </div>
+      </section>
+
+      <!-- TAB: TEMPLATES -->
+      <section id="view-templates" class="view-panel is-hidden">
+        <div class="section-toolbar">
+          <div>
+            <h2 data-i18n="tplTitle">实验模板</h2>
+            <p class="muted-text" data-i18n="tplSubtitle">支持空白新建自定义模板，或在计算结果页一键存为模板</p>
+          </div>
+          <button type="button" id="tpl-new-btn" class="primary-btn" data-i18n="tplNewBtn">+ 新建空白模板</button>
+        </div>
+        <div id="tpl-editor-host"></div>
+        <div id="tpl-list" class="stack-list"></div>
+      </section>
+
+      <!-- TAB: HISTORY -->
+      <section id="view-history" class="view-panel is-hidden">
+        <div class="section-toolbar">
+          <div>
+            <h2 data-i18n="histTitle">计算记录与备份</h2>
+            <p class="muted-text" data-i18n="histSubtitle">本地离线保存，支持一键复制与导出恢复</p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" id="hist-export-btn" class="secondary-btn" data-i18n="histExport">导出备份</button>
+            <button type="button" id="hist-import-btn" class="secondary-btn" data-i18n="histImport">导入备份</button>
+            <button type="button" id="hist-clear-btn" class="danger-ghost-btn" data-i18n="histClear">清空</button>
+          </div>
+        </div>
+        <div id="hist-list" class="stack-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button type="button" class="nav-btn is-active" data-tab="calc">
+        <span class="nav-label" data-i18n="navCalc">计算</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="templates">
+        <span class="nav-label" data-i18n="navTemplates">模板</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="history">
+        <span class="nav-label" data-i18n="navHistory">记录</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+// Auto-generated by scripts/build_web.py for offline & file:// compatibility.
+(() => {
+'use strict';
+
+// --- i18n.js ---
+/**
+ * Offline-safe i18n helper. LOCALES is synced from web/locales/*.json by scripts/build_web.py.
+ */
+
+const LANG_KEY = 'labcalc_v1_lang';
+
+/* LOCALES_START */
+const LOCALES = {
+  "zh": {
+    "appTitle": "实验计算器",
+    "appSubtitle": "离线可用 · 细胞 & 试剂",
+    "pageTitle": "细胞与试剂实验计算",
+    "langToggleBtn": "EN",
+    "langSwitchedToast": "已切换为中文",
+    "modeCell": "细胞计算",
+    "modeReagent": "试剂计算",
+    "subCellDilution": "取液稀释",
+    "subCellSplit": "一管分多份",
+    "subCellResuspend": "离心重悬",
+    "subReagentDilution": "通用稀释",
+    "subMasterMix": "预混液放大",
+    "navCalc": "计算",
+    "navTemplates": "模板",
+    "navHistory": "记录",
+    "unitCells": "个",
+    "unitCellsPerMl": "cells/mL",
+    "c1CardSource": "当前细胞悬浮液",
+    "hemoToggle": "血球计数板换算",
+    "hemoCount": "计数总细胞数",
+    "hemoSquares": "计数大格数",
+    "hemoDilution": "台盼蓝/稀释倍数（1:1 混合填 2）",
+    "hemoResultPrefix": "换算结果：",
+    "hemoApply": "填入当前浓度",
+    "hemoAppliedToast": "已填入细胞浓度",
+    "c1ConcLabel": "当前活细胞浓度",
+    "c1VolLabel": "当前悬浮液体积（可选，填了可自动算余量与缺口）",
+    "c1CardTarget": "目标设定",
+    "c1ModeByWell": "按孔数铺板",
+    "c1ModeByConc": "按目标浓度",
+    "c1CellsPerWell": "每孔/单位目标细胞数",
+    "c1Wells": "孔数 / 份数",
+    "c1VolPerWell": "每孔体积（可选）",
+    "c1VolPerWellPlaceholder": "留空只算细胞液",
+    "c1TargetConc": "目标细胞浓度",
+    "c1TargetVol": "目标总体积",
+    "c2CardSource": "一管细胞来源",
+    "c2Conc": "当前浓度",
+    "c2Vol": "总体积（可选）",
+    "c2CardTargets": "分配去向清单",
+    "c2AddTarget": "+ 添加去向",
+    "c2TargetDefaultName": "去向 {n}",
+    "c2TargetUnnamed": "未命名去向",
+    "c2TargetNamePlaceholder": "去向名称",
+    "c2TargetCells": "每份细胞数",
+    "c2TargetCount": "份数 / 孔数",
+    "c2TargetVol": "每份总体积（可选，留空只算细胞液）",
+    "c2TargetVolPlaceholder": "例如 200",
+    "c3CardSource": "总细胞数来源",
+    "c3SrcSuspension": "浓度 × 体积",
+    "c3SrcDirect": "直接填总数",
+    "c3PreConc": "离心前浓度",
+    "c3PreVol": "离心前体积",
+    "c3TotalCells": "总细胞数",
+    "c3CardTarget": "目标重悬浓度",
+    "c3TgtPerVol": "每 X µL 含 Y 个",
+    "c3TgtPerMl": "每 mL 浓度",
+    "c3BatchCells": "目标细胞数",
+    "c3BatchVol": "对应体积",
+    "c3TargetConc": "目标浓度",
+    "r1CardMode": "稀释方式",
+    "r1ModeConc": "浓度",
+    "r1ModeFold": "倍数(×)",
+    "r1ModeRatio": "比例(1:N)",
+    "r1C1": "母液浓度 (C₁)",
+    "r1C2": "目标浓度 (C₂)",
+    "r1F1": "母液倍数 (×)",
+    "r1F2": "目标倍数 (×)",
+    "r1RatioN": "稀释比例 1 : N（例如 1:500 填 500）",
+    "r1Vol": "目标配制总体积 (V₂)",
+    "mmCardRxn": "反应数与余量",
+    "mmRxnDirect": "直接填总数",
+    "mmRxnGrid": "样本 × 复孔",
+    "mmReactions": "总反应数（管/孔）",
+    "mmSamples": "样本数",
+    "mmReps": "复孔数",
+    "mmCardComps": "单反应组分（µL）",
+    "mmAddComp": "+ 添加组分",
+    "mmCompDefaultName": "组分 {n}",
+    "mmCompUnnamed": "未命名试剂",
+    "mmCompNamePlaceholder": "试剂名称",
+    "mmCompVol": "单反应体积 (µL)",
+    "mmCompMode": "加样方式",
+    "mmCompInMix": "加入预混液",
+    "mmCompSeparate": "单独加样",
+    "overageLabel": "移液余量比例",
+    "overageNetChip": "0% 净量",
+    "overageCustomPlaceholder": "自定义%",
+    "overageCustomAria": "自定义移液余量百分比",
+    "badgeOverage": "含 +{pct}% 余量",
+    "badgeNet": "理论净量",
+    "notePlaceholder": "样本/实验备注（可选，如：样本 A）",
+    "btnSaveHist": "保存记录",
+    "btnCopyRes": "复制结果",
+    "btnSaveTpl": "存为模板",
+    "btnDelete": "删除",
+    "res1Title": "配制方案",
+    "res1CellVol": "需取细胞液",
+    "res1MediaVol": "需补培养基",
+    "res1NoVolPerWell": "未填每孔体积",
+    "res1NeedResuspend": "需先离心浓缩",
+    "res1NetPrefix": "净量：",
+    "res1CellsNeeded": "所需总细胞数",
+    "res1NetInline": "（净 {val}）",
+    "res1TotalVol": "配制总体积",
+    "res1AvailCells": "当前管内总细胞",
+    "res1ShortageTitle": "细胞总量不足！",
+    "res1ShortageBody": "需要 {need}，现有 {avail}，缺口 {short}。",
+    "res1MaxWellsNet": "按当前细胞量：净量最多可铺 {n} 孔",
+    "res1MaxWellsOverage": "（含余量最多 {n} 孔）",
+    "res1MaxTargetVol": "最多可配制目标体积：{vol}。",
+    "res1NetEnoughHint": "提示：不加移液余量时净量刚好够。",
+    "res1TooDiluteTitle": "当前细胞太稀：",
+    "res1TooDiluteBody": "需要细胞液 {needVol}，已超过目标总体积 {targetVol}，无法直接稀释，需先离心去上清重悬。",
+    "res1JumpResuspend": "带参数去「细胞离心重悬」",
+    "res1JumpToast": "已带入参数至细胞离心重悬",
+    "res1MicroWarn": "移液提醒：需取细胞液体积小于 1 µL（{vol}），细胞易沉降且移液误差较大，建议先稀释或混匀后用小量程移液器。",
+    "res2Title": "分配汇总",
+    "res2TotalCellVol": "共需取细胞液",
+    "res2Remaining": "分配后剩余",
+    "res2TotalCells": "共需细胞数",
+    "res2RemainingVol": "剩余体积：{vol}",
+    "res2UnitSuffix": "份",
+    "res2RowTake": "取液 {vol}",
+    "res2RowTooDilute": "（太稀需离心）",
+    "res2RowMedia": " + 补液 {vol}",
+    "res2ShortageBody": "共需 {need}，现有 {avail}，缺口 {short}。",
+    "res2AnyTooDilute": "部分去向的目标浓度高于当前悬浮液浓度，无法直接补液稀释，建议先离心浓缩。",
+    "res3Title": "离心后重悬方案",
+    "res3ResuspendVol": "需加入重悬液",
+    "res3Batches": "预计可分份数",
+    "res3BatchesUnit": "{n} 份",
+    "res3TotalCells": "总细胞数",
+    "res3TargetConc": "折合目标浓度",
+    "res3LowVolWarn": "低体积提醒：重悬体积小于 20 µL（{vol}），管壁挂液与吸取损耗占比较高，操作需格外注意。",
+    "res4Title": "试剂配制方案",
+    "res4StockVol": "需取母液",
+    "res4DiluentVol": "需加稀释液",
+    "res4TotalVol": "配制总体积",
+    "res4MicroTitle": "微量移液提醒：",
+    "res4MicroBody": "母液取样量小于 0.5 µL（{vol}），直接吸取误差较大。",
+    "res4SerialTitle": "推荐两步梯度稀释：",
+    "res4SerialStep1": "第 1 步（1:{factor} 中间液）：取母液 {stock} + 稀释液 {diluent}",
+    "res4SerialStep2": "第 2 步：取第 1 步中间液 {stock} + 稀释液 {diluent}",
+    "res5Title": "预混液配制清单",
+    "res5RxnBadge": "{n} 反应",
+    "res5MixTotal": "预混液总配制量",
+    "res5MixPerWell": "每孔分装预混液",
+    "res5PerWellTotal": "单孔总体系：{vol}",
+    "res5MixTag": "[预混]",
+    "res5SepTag": "[单加]",
+    "res5PerWellSuffix": "/孔",
+    "res5NetShort": "(净 {vol})",
+    "res5SepRef": "单加参考 {vol}",
+    "res5MicroWarn": "部分组分总加样量小于 0.5 µL，请注意小量程移液误差。",
+    "tplTitle": "实验模板",
+    "tplSubtitle": "支持空白新建自定义模板，或在计算结果页一键存为模板",
+    "tplNewBtn": "+ 新建空白模板",
+    "tplEmpty": "暂无模板，可点击上方「新建空白模板」或从计算结果页「存为模板」。",
+    "tplApply": "应用",
+    "tplEdit": "编辑",
+    "tplCopy": "复制",
+    "tplEdNewTitle": "新建空白/自定义模板",
+    "tplEdEditTitle": "编辑模板",
+    "tplEdCancel": "取消",
+    "tplEdName": "模板名称",
+    "tplEdNamePlaceholder": "例如：6孔板铺板 20万/孔",
+    "tplEdCalc": "所属算式",
+    "tplEdDesc": "说明备注（可选）",
+    "tplEdDescPlaceholder": "简短记录用途或体系说明",
+    "tplEdSave": "保存模板",
+    "tplNeedName": "请输入模板名称",
+    "tplCreatedToast": "已创建模板",
+    "tplUpdatedToast": "模板已更新",
+    "tplAppliedToast": "已应用模板「{name}」",
+    "tplDupSuffix": " (副本)",
+    "tplDupToast": "已复制模板",
+    "tplDelToast": "已删除模板",
+    "tplDefaultDesc": "{label} 模板",
+    "histTitle": "计算记录与备份",
+    "histSubtitle": "本地离线保存，支持一键复制与导出恢复",
+    "histExport": "导出备份",
+    "histImport": "导入备份",
+    "histClear": "清空",
+    "histClearConfirm": "再点确认清空",
+    "histClearedToast": "已清空计算记录",
+    "histEmpty": "暂无计算记录。在任意计算结果下方点击「保存记录」即可留存。",
+    "histNotePrefix": "备注：",
+    "histCopyOne": "一键复制",
+    "histSavedToast": "已保存到计算记录",
+    "histCopiedToast": "已复制计算结果",
+    "histCopyFailToast": "复制失败，请手动复制",
+    "histDelToast": "已删除记录",
+    "copyTitleC1": "【细胞取液与稀释】",
+    "copyC1Source": "当前浓度：{conc}",
+    "copyC1SourceVol": "，体积 {vol}",
+    "copyC1CellVol": "需取细胞液：{vol}",
+    "copyC1CellVolOverage": "（净量 {net}，含 +{pct}% 余量）",
+    "copyC1MediaVol": "需补培养基：{vol}",
+    "copyC1MediaVolOverage": "（净量 {net}）",
+    "copyC1CellsNeeded": "所需总细胞数：{cells}",
+    "copyTitleC2": "【细胞多去向分配】",
+    "copyC2Source": "来源浓度：{conc}",
+    "copyC2SourceVol": "，总体积 {vol}",
+    "copyC2Row": "- {name}（{count}份）：取细胞液 {cellVol}",
+    "copyC2RowTooDilute": " [太稀需离心]",
+    "copyC2RowMedia": " + 培养基 {mediaVol}",
+    "copyC2Total": "共需细胞液：{vol}（{cells}）",
+    "copyC2Remain": "剩余：{cells} / {vol}",
+    "copyTitleC3": "【细胞离心重悬】",
+    "copyC3Total": "总细胞数：{cells}",
+    "copyC3Target": "目标浓度：{conc}",
+    "copyC3Vol": "需加入重悬液：{vol}",
+    "copyC3Batches": "预计可分装份数：{n} 份",
+    "copyTitleR1": "【通用试剂稀释】",
+    "copyR1Stock": "需取母液：{vol}",
+    "copyR1Diluent": "需加稀释液：{vol}",
+    "copyR1Total": "配制总体积：{vol}",
+    "copyR1Serial": "两步梯度稀释参考：第1步 {s1} 母液 + {d1} 稀释液（1:{factor}）；第2步取第1步液 {s2} + {d2} 稀释液",
+    "copyTitleMM": "【预混液放大】",
+    "copyMMRxn": "反应数：{rxn}（含 +{pct}% 余量按 {eff} 份配制）",
+    "copyMMMix": "预混液每孔分装：{perWell}（预混总配制量 {total}）",
+    "copyMMMixItem": "- [预混] {name}：{actual}（净 {net}）",
+    "copyMMSepItem": "- [单加] {name}：每孔 {perWell}，参考总量 {actual}",
+    "copyNoteLine": "备注：{note}",
+    "errHemoCount": "请输入有效的细胞计数",
+    "errHemoSquares": "大格数必须大于 0",
+    "errHemoDilution": "稀释倍数必须大于 0",
+    "errStockConc": "当前细胞浓度必须大于 0",
+    "errOverageNeg": "移液余量比例不能为负数",
+    "errStockVolNeg": "当前悬浮液体积不能为负数",
+    "errTargetConc": "目标浓度必须大于 0",
+    "errTargetVol": "目标总体积必须大于 0",
+    "errCellsPerWell": "每孔/单位目标细胞数必须大于 0",
+    "errWells": "孔数/份数必须大于 0",
+    "errVolPerWell": "每孔目标体积必须大于 0",
+    "errUnknownMode": "未知的计算方式",
+    "errSplitEmpty": "请至少添加一个分配去向",
+    "errSplitCells": "第 {index} 个去向的每份细胞数必须大于 0",
+    "errSplitCount": "第 {index} 个去向的份数/孔数必须大于 0",
+    "errSplitVol": "第 {index} 个去向的每份体积必须大于 0",
+    "errTotalCells": "总细胞数必须大于 0",
+    "errPreConc": "离心前细胞浓度必须大于 0",
+    "errPreVol": "离心前细胞液体积必须大于 0",
+    "errTargetBatchCells": "目标细胞数必须大于 0",
+    "errTargetBatchVol": "目标对应体积必须大于 0",
+    "errReagentTargetVol": "目标配制总体积必须大于 0",
+    "errUnsupportedUnit": "不支持的浓度单位",
+    "errUnitMismatch": "单位量纲不匹配（{u1} 与 {u2} 不能直接换算）",
+    "errC1Pos": "母液浓度必须大于 0",
+    "errC2Pos": "目标浓度必须大于 0",
+    "errC2GtC1": "目标浓度不能高于母液浓度",
+    "errFold1Pos": "母液倍数必须大于 0",
+    "errFold2Pos": "目标倍数必须大于 0",
+    "errFold2GtFold1": "目标倍数不能高于母液倍数",
+    "errRatioMin": "稀释比例（1:N 中的 N）必须 ≥ 1",
+    "errMmReactions": "反应数必须大于 0",
+    "errMmEmpty": "请至少添加一个反应组分",
+    "errMmCompVol": "第 {index} 个组分的单反应体积不能为负数"
+  },
+  "en": {
+    "appTitle": "LabCalc",
+    "appSubtitle": "Offline · Cell & Reagent",
+    "pageTitle": "Cell & Reagent Lab Calculator",
+    "langToggleBtn": "中文",
+    "langSwitchedToast": "Switched to English",
+    "modeCell": "Cell Culture",
+    "modeReagent": "Reagents",
+    "subCellDilution": "Dilute / Seed",
+    "subCellSplit": "Multi-Split",
+    "subCellResuspend": "Resuspend",
+    "subReagentDilution": "Dilution",
+    "subMasterMix": "Master Mix",
+    "navCalc": "Calculate",
+    "navTemplates": "Templates",
+    "navHistory": "History",
+    "unitCells": "cells",
+    "unitCellsPerMl": "cells/mL",
+    "c1CardSource": "Current Cell Suspension",
+    "hemoToggle": "Hemocytometer",
+    "hemoCount": "Total Cells Counted",
+    "hemoSquares": "Large Squares",
+    "hemoDilution": "Dilution Factor (2 for 1:1 Trypan Blue)",
+    "hemoResultPrefix": "Concentration: ",
+    "hemoApply": "Use Concentration",
+    "hemoAppliedToast": "Concentration filled in",
+    "c1ConcLabel": "Current Live Cell Concentration",
+    "c1VolLabel": "Current Volume (optional, checks remaining & shortage)",
+    "c1CardTarget": "Target Setup",
+    "c1ModeByWell": "By Wells",
+    "c1ModeByConc": "By Conc.",
+    "c1CellsPerWell": "Target Cells per Well / Unit",
+    "c1Wells": "Wells / Units",
+    "c1VolPerWell": "Vol / Well (optional)",
+    "c1VolPerWellPlaceholder": "Blank = cell vol only",
+    "c1TargetConc": "Target Concentration",
+    "c1TargetVol": "Target Total Volume",
+    "c2CardSource": "Source Suspension Tube",
+    "c2Conc": "Current Concentration",
+    "c2Vol": "Total Volume (optional)",
+    "c2CardTargets": "Destinations",
+    "c2AddTarget": "+ Add Target",
+    "c2TargetDefaultName": "Target {n}",
+    "c2TargetUnnamed": "Unnamed Target",
+    "c2TargetNamePlaceholder": "Destination name",
+    "c2TargetCells": "Cells / Unit",
+    "c2TargetCount": "Units / Wells",
+    "c2TargetVol": "Vol / Unit (optional, blank = cell vol only)",
+    "c2TargetVolPlaceholder": "e.g. 200",
+    "c3CardSource": "Total Cell Count Source",
+    "c3SrcSuspension": "Conc. × Vol",
+    "c3SrcDirect": "Direct Total",
+    "c3PreConc": "Pre-spin Concentration",
+    "c3PreVol": "Pre-spin Volume",
+    "c3TotalCells": "Total Cells",
+    "c3CardTarget": "Target Resuspension",
+    "c3TgtPerVol": "Y cells / X µL",
+    "c3TgtPerMl": "cells / mL",
+    "c3BatchCells": "Target Cells",
+    "c3BatchVol": "Per Volume",
+    "c3TargetConc": "Target Concentration",
+    "r1CardMode": "Dilution Mode",
+    "r1ModeConc": "Conc.",
+    "r1ModeFold": "Fold (×)",
+    "r1ModeRatio": "Ratio (1:N)",
+    "r1C1": "Stock Concentration (C₁)",
+    "r1C2": "Target Concentration (C₂)",
+    "r1F1": "Stock Fold (×)",
+    "r1F2": "Target Fold (×)",
+    "r1RatioN": "Dilution Ratio 1 : N (e.g. 500 for 1:500)",
+    "r1Vol": "Target Total Volume (V₂)",
+    "mmCardRxn": "Reactions & Overage",
+    "mmRxnDirect": "Total Count",
+    "mmRxnGrid": "Samples × Reps",
+    "mmReactions": "Total Reactions (tubes / wells)",
+    "mmSamples": "Samples",
+    "mmReps": "Replicates",
+    "mmCardComps": "Per-Reaction Components (µL)",
+    "mmAddComp": "+ Add Row",
+    "mmCompDefaultName": "Reagent {n}",
+    "mmCompUnnamed": "Unnamed Reagent",
+    "mmCompNamePlaceholder": "Reagent name",
+    "mmCompVol": "Vol / Rxn (µL)",
+    "mmCompMode": "Handling",
+    "mmCompInMix": "In Master Mix",
+    "mmCompSeparate": "Add Separately",
+    "overageLabel": "Pipetting Overage",
+    "overageNetChip": "0% Net",
+    "overageCustomPlaceholder": "Custom%",
+    "overageCustomAria": "Custom pipetting overage percentage",
+    "badgeOverage": "+{pct}% Overage",
+    "badgeNet": "Net Amount",
+    "notePlaceholder": "Sample / experiment note (optional, e.g. Sample A)",
+    "btnSaveHist": "Save",
+    "btnCopyRes": "Copy",
+    "btnSaveTpl": "Save Tpl",
+    "btnDelete": "Delete",
+    "res1Title": "Preparation Plan",
+    "res1CellVol": "Cell Suspension",
+    "res1MediaVol": "Media to Add",
+    "res1NoVolPerWell": "No vol/well set",
+    "res1NeedResuspend": "Centrifuge first",
+    "res1NetPrefix": "Net: ",
+    "res1CellsNeeded": "Total Cells Needed",
+    "res1NetInline": " (net {val})",
+    "res1TotalVol": "Total Volume",
+    "res1AvailCells": "Available Cells",
+    "res1ShortageTitle": "Insufficient Cells!",
+    "res1ShortageBody": "Need {need}, available {avail}, short by {short}.",
+    "res1MaxWellsNet": "Max feasible wells (net): {n}",
+    "res1MaxWellsOverage": " (with overage: {n})",
+    "res1MaxTargetVol": "Max feasible target volume: {vol}.",
+    "res1NetEnoughHint": "Note: Net amount fits without overage.",
+    "res1TooDiluteTitle": "Suspension Too Dilute: ",
+    "res1TooDiluteBody": "Cell volume needed ({needVol}) exceeds target volume ({targetVol}). Centrifuge and resuspend first.",
+    "res1JumpResuspend": "Send to Resuspension",
+    "res1JumpToast": "Parameters sent to Resuspension",
+    "res1MicroWarn": "Pipetting alert: Cell suspension < 1 µL ({vol}). Cells settle quickly; mix well and use a low-volume pipette or pre-dilute.",
+    "res2Title": "Split Summary",
+    "res2TotalCellVol": "Total Cell Vol",
+    "res2Remaining": "Remaining",
+    "res2TotalCells": "Total Cells Needed",
+    "res2RemainingVol": "Remaining vol: {vol}",
+    "res2UnitSuffix": " units",
+    "res2RowTake": "Cells {vol}",
+    "res2RowTooDilute": " (Too dilute)",
+    "res2RowMedia": " + Media {vol}",
+    "res2ShortageBody": "Need {need}, available {avail}, short by {short}.",
+    "res2AnyTooDilute": "Some targets exceed your stock concentration; centrifuge and concentrate first.",
+    "res3Title": "Resuspension Plan",
+    "res3ResuspendVol": "Resuspension Vol",
+    "res3Batches": "Est. Aliquots",
+    "res3BatchesUnit": "{n}",
+    "res3TotalCells": "Total Cells",
+    "res3TargetConc": "Target Conc.",
+    "res3LowVolWarn": "Low volume alert: Resuspension < 20 µL ({vol}). Tube-wall retention may cause significant loss.",
+    "res4Title": "Dilution Plan",
+    "res4StockVol": "Stock Volume",
+    "res4DiluentVol": "Diluent Volume",
+    "res4TotalVol": "Total Volume",
+    "res4MicroTitle": "Micro-volume alert: ",
+    "res4MicroBody": "Stock volume < 0.5 µL ({vol}); direct pipetting has high error.",
+    "res4SerialTitle": "Suggested 2-step serial dilution:",
+    "res4SerialStep1": "Step 1 (1:{factor} intermediate): {stock} stock + {diluent} diluent",
+    "res4SerialStep2": "Step 2: {stock} of Step 1 + {diluent} diluent",
+    "res5Title": "Master Mix Recipe",
+    "res5RxnBadge": "{n} rxns",
+    "res5MixTotal": "Master Mix Total",
+    "res5MixPerWell": "Dispense / Well",
+    "res5PerWellTotal": "Total / well: {vol}",
+    "res5MixTag": "[Mix]",
+    "res5SepTag": "[Sep]",
+    "res5PerWellSuffix": "/well",
+    "res5NetShort": "(net {vol})",
+    "res5SepRef": "Sep. total {vol}",
+    "res5MicroWarn": "Some components total < 0.5 µL; mind low-volume pipetting accuracy.",
+    "tplTitle": "Templates",
+    "tplSubtitle": "Create custom templates or save any calculation result as a template",
+    "tplNewBtn": "+ New Template",
+    "tplEmpty": "No templates yet. Tap \"+ New Template\" above or \"Save Tpl\" from a calculation result.",
+    "tplApply": "Apply",
+    "tplEdit": "Edit",
+    "tplCopy": "Duplicate",
+    "tplEdNewTitle": "New Custom Template",
+    "tplEdEditTitle": "Edit Template",
+    "tplEdCancel": "Cancel",
+    "tplEdName": "Template Name",
+    "tplEdNamePlaceholder": "e.g. 6-well seeding 200k/well",
+    "tplEdCalc": "Calculator",
+    "tplEdDesc": "Description (optional)",
+    "tplEdDescPlaceholder": "Short note on usage or setup",
+    "tplEdSave": "Save Template",
+    "tplNeedName": "Please enter a template name",
+    "tplCreatedToast": "Template created",
+    "tplUpdatedToast": "Template updated",
+    "tplAppliedToast": "Applied \"{name}\"",
+    "tplDupSuffix": " (Copy)",
+    "tplDupToast": "Template duplicated",
+    "tplDelToast": "Template deleted",
+    "tplDefaultDesc": "{label} template",
+    "histTitle": "History & Backup",
+    "histSubtitle": "Saved offline locally; copy as text or export/import JSON",
+    "histExport": "Export",
+    "histImport": "Import",
+    "histClear": "Clear",
+    "histClearConfirm": "Tap again to clear",
+    "histClearedToast": "History cleared",
+    "histEmpty": "No saved records yet. Tap \"Save\" below any result to keep it.",
+    "histNotePrefix": "Note: ",
+    "histCopyOne": "Copy",
+    "histSavedToast": "Saved to history",
+    "histCopiedToast": "Copied to clipboard",
+    "histCopyFailToast": "Copy failed, please copy manually",
+    "histDelToast": "Record deleted",
+    "copyTitleC1": "[Cell Dilution & Seeding]",
+    "copyC1Source": "Stock: {conc}",
+    "copyC1SourceVol": ", vol {vol}",
+    "copyC1CellVol": "Cell suspension: {vol}",
+    "copyC1CellVolOverage": " (net {net}, +{pct}% overage)",
+    "copyC1MediaVol": "Media to add: {vol}",
+    "copyC1MediaVolOverage": " (net {net})",
+    "copyC1CellsNeeded": "Cells needed: {cells}",
+    "copyTitleC2": "[Cell Multi-Split]",
+    "copyC2Source": "Source: {conc}",
+    "copyC2SourceVol": ", total {vol}",
+    "copyC2Row": "- {name} ({count}): Cells {cellVol}",
+    "copyC2RowTooDilute": " [Too dilute]",
+    "copyC2RowMedia": " + Media {mediaVol}",
+    "copyC2Total": "Total cells vol: {vol} ({cells})",
+    "copyC2Remain": "Remaining: {cells} / {vol}",
+    "copyTitleC3": "[Cell Resuspension]",
+    "copyC3Total": "Total cells: {cells}",
+    "copyC3Target": "Target conc.: {conc}",
+    "copyC3Vol": "Resuspension vol: {vol}",
+    "copyC3Batches": "Est. aliquots: {n}",
+    "copyTitleR1": "[Reagent Dilution]",
+    "copyR1Stock": "Stock: {vol}",
+    "copyR1Diluent": "Diluent: {vol}",
+    "copyR1Total": "Total volume: {vol}",
+    "copyR1Serial": "2-step serial: Step 1 = {s1} stock + {d1} diluent (1:{factor}); Step 2 = {s2} of Step 1 + {d2} diluent",
+    "copyTitleMM": "[Master Mix]",
+    "copyMMRxn": "Reactions: {rxn} (+{pct}% overage = {eff}x)",
+    "copyMMMix": "Dispense mix/well: {perWell} (Mix total {total})",
+    "copyMMMixItem": "- [Mix] {name}: {actual} (net {net})",
+    "copyMMSepItem": "- [Sep] {name}: {perWell}/well, total {actual}",
+    "copyNoteLine": "Note: {note}",
+    "errHemoCount": "Enter a valid cell count",
+    "errHemoSquares": "Squares must be > 0",
+    "errHemoDilution": "Dilution factor must be > 0",
+    "errStockConc": "Current cell concentration must be > 0",
+    "errOverageNeg": "Overage percentage cannot be negative",
+    "errStockVolNeg": "Current volume cannot be negative",
+    "errTargetConc": "Target concentration must be > 0",
+    "errTargetVol": "Target total volume must be > 0",
+    "errCellsPerWell": "Target cells per well/unit must be > 0",
+    "errWells": "Wells/units must be > 0",
+    "errVolPerWell": "Volume per well must be > 0",
+    "errUnknownMode": "Unknown calculation mode",
+    "errSplitEmpty": "Add at least one destination",
+    "errSplitCells": "Cells per unit for target #{index} must be > 0",
+    "errSplitCount": "Units/wells for target #{index} must be > 0",
+    "errSplitVol": "Volume per unit for target #{index} must be > 0",
+    "errTotalCells": "Total cells must be > 0",
+    "errPreConc": "Pre-spin concentration must be > 0",
+    "errPreVol": "Pre-spin volume must be > 0",
+    "errTargetBatchCells": "Target cells must be > 0",
+    "errTargetBatchVol": "Target batch volume must be > 0",
+    "errReagentTargetVol": "Target total volume must be > 0",
+    "errUnsupportedUnit": "Unsupported concentration unit",
+    "errUnitMismatch": "Incompatible units ({u1} vs {u2})",
+    "errC1Pos": "Stock concentration must be > 0",
+    "errC2Pos": "Target concentration must be > 0",
+    "errC2GtC1": "Target concentration cannot exceed stock concentration",
+    "errFold1Pos": "Stock fold must be > 0",
+    "errFold2Pos": "Target fold must be > 0",
+    "errFold2GtFold1": "Target fold cannot exceed stock fold",
+    "errRatioMin": "Dilution ratio N (in 1:N) must be ≥ 1",
+    "errMmReactions": "Reaction count must be > 0",
+    "errMmEmpty": "Add at least one component",
+    "errMmCompVol": "Volume for component #{index} cannot be negative"
+  }
+};
+/* LOCALES_END */
+
+let currentLang = null;
+
+function getLang() {
+  if (currentLang) return currentLang;
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'zh' || saved === 'en') {
+      currentLang = saved;
+      return currentLang;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  const nav = typeof navigator !== 'undefined' ? String(navigator.language || '') : 'zh';
+  currentLang = nav.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  return currentLang;
+}
+
+function setLang(lang) {
+  currentLang = lang === 'en' ? 'en' : 'zh';
+  try {
+    localStorage.setItem(LANG_KEY, currentLang);
+  } catch {
+    // Ignore storage access errors
+  }
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+  }
+  return currentLang;
+}
+
+function t(key, vars = {}) {
+  const lang = getLang();
+  const dict = LOCALES[lang] || LOCALES.zh || {};
+  let str = dict[key] ?? LOCALES.zh?.[key] ?? key;
+  for (const [k, v] of Object.entries(vars)) {
+    str = str.replaceAll(`{${k}}`, String(v ?? ''));
+  }
+  return str;
+}
+
+function applyStaticI18n(root = document) {
+  if (typeof document === 'undefined') return;
+  const lang = getLang();
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = t('pageTitle');
+
+  root.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  root.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+}
+
+// --- calc.js ---
+/**
+ * Pure calculation engine for cell culture and wet-lab reagent workflows.
+ * Zero DOM or storage dependencies; shared by Web, Android WebView, and tests.
+ */
+
+const REAGENT_UNITS = {
+  M: { dim: 'molar', factor: 1, label: 'M' },
+  mM: { dim: 'molar', factor: 1e-3, label: 'mM' },
+  uM: { dim: 'molar', factor: 1e-6, label: 'µM' },
+  nM: { dim: 'molar', factor: 1e-9, label: 'nM' },
+  'g/L': { dim: 'mass', factor: 1, label: 'g/L' },
+  'mg/mL': { dim: 'mass', factor: 1, label: 'mg/mL' },
+  'ug/mL': { dim: 'mass', factor: 1e-3, label: 'µg/mL' },
+  'ng/uL': { dim: 'mass', factor: 1e-3, label: 'ng/µL' },
+  'ng/mL': { dim: 'mass', factor: 1e-6, label: 'ng/mL' },
+  '%': { dim: 'percent', factor: 1, label: '%' },
+};
+
+function isFinitePositive(n) {
+  return typeof n === 'number' && Number.isFinite(n) && n > 0;
+}
+
+function isFiniteNonNeg(n) {
+  return typeof n === 'number' && Number.isFinite(n) && n >= 0;
+}
+
+function num(v) {
+  if (v === null || v === undefined || v === '') return NaN;
+  return Number(v);
+}
+
+function toUl(val, unit = 'uL') {
+  const n = num(val);
+  if (!Number.isFinite(n)) return NaN;
+  return unit === 'mL' ? n * 1000 : n;
+}
+
+function toConcPerMl(val, scale = 'e5') {
+  const n = num(val);
+  if (!Number.isFinite(n)) return NaN;
+  if (scale === 'e5') return n * 1e5;
+  if (scale === 'e6') return n * 1e6;
+  return n;
+}
+
+function toCellCount(val, scale = 'k') {
+  const n = num(val);
+  if (!Number.isFinite(n)) return NaN;
+  if (scale === 'k') return n * 1e3;
+  if (scale === 'e5') return n * 1e5;
+  if (scale === 'e6') return n * 1e6;
+  return n;
+}
+
+function roundClean(n, maxDecimals = 4) {
+  if (!Number.isFinite(n)) return n;
+  const factor = Math.pow(10, maxDecimals);
+  return Math.round((n + Number.EPSILON) * factor) / factor;
+}
+
+function formatNumber(n, maxDecimals = 2) {
+  if (!Number.isFinite(n)) return '—';
+  if (Math.abs(n) < 1e-12) return '0';
+  const abs = Math.abs(n);
+  let decimals = maxDecimals;
+  if (abs < 0.01) decimals = Math.max(maxDecimals, 4);
+  else if (abs < 1) decimals = Math.max(maxDecimals, 3);
+  const rounded = roundClean(n, decimals);
+  return String(rounded);
+}
+
+function formatVolume(uL) {
+  if (!Number.isFinite(uL)) return '—';
+  if (Math.abs(uL) >= 1000) {
+    return `${formatNumber(uL / 1000, 3)} mL`;
+  }
+  return `${formatNumber(uL, 2)} µL`;
+}
+
+function formatCells(count) {
+  if (!Number.isFinite(count)) return '—';
+  const abs = Math.abs(count);
+  if (abs >= 1e6) return `${formatNumber(count / 1e6, 2)}×10⁶`;
+  if (abs >= 1e5) return `${formatNumber(count / 1e5, 2)}×10⁵`;
+  if (abs >= 1e3) return `${formatNumber(count / 1e3, 2)}k`;
+  return `${formatNumber(count, 0)}`;
+}
+
+function formatConc(concPerMl) {
+  if (!Number.isFinite(concPerMl)) return '—';
+  const abs = Math.abs(concPerMl);
+  if (abs >= 1e6) return `${formatNumber(concPerMl / 1e6, 2)}×10⁶ cells/mL`;
+  if (abs >= 1e5) return `${formatNumber(concPerMl / 1e5, 2)}×10⁵ cells/mL`;
+  return `${formatNumber(concPerMl, 0)} cells/mL`;
+}
+
+/**
+ * Hemocytometer: (totalCount / squares) * dilutionFactor * 10^4 cells/mL
+ */
+function calcHemocytometer({ count, squares = 4, dilutionFactor = 2 }) {
+  const c = num(count);
+  const sq = num(squares);
+  const df = num(dilutionFactor);
+  if (!isFiniteNonNeg(c)) return { ok: false, errorKey: 'errHemoCount', error: '请输入有效的细胞计数' };
+  if (!isFinitePositive(sq)) return { ok: false, errorKey: 'errHemoSquares', error: '大格数必须大于 0' };
+  if (!isFinitePositive(df)) return { ok: false, errorKey: 'errHemoDilution', error: '稀释倍数必须大于 0' };
+
+  const concPerMl = (c / sq) * df * 1e4;
+  return {
+    ok: true,
+    concPerMl,
+    inE5: concPerMl / 1e5,
+    inE6: concPerMl / 1e6,
+  };
+}
+
+/**
+ * Calculator 1: Cell suspension dilution & seeding
+ */
+function calcCellDilution({
+  stockConcPerMl,
+  stockVolUl = null,
+  mode = 'byConc',
+  targetConcPerMl,
+  targetVolUl,
+  cellsPerWell,
+  wells,
+  volPerWellUl = null,
+  overagePct = 0,
+}) {
+  const c1 = num(stockConcPerMl);
+  const ov = num(overagePct);
+  if (!isFinitePositive(c1)) return { ok: false, errorKey: 'errStockConc', error: '当前细胞浓度必须大于 0' };
+  if (!isFiniteNonNeg(ov)) return { ok: false, errorKey: 'errOverageNeg', error: '移液余量比例不能为负数' };
+
+  const hasStockVol = stockVolUl !== null && stockVolUl !== undefined && stockVolUl !== '' && Number(stockVolUl) > 0;
+  const vStock = hasStockVol ? num(stockVolUl) : null;
+  if (stockVolUl !== null && stockVolUl !== undefined && stockVolUl !== '' && (!Number.isFinite(Number(stockVolUl)) || Number(stockVolUl) < 0)) {
+    return { ok: false, errorKey: 'errStockVolNeg', error: '当前悬浮液体积不能为负数' };
+  }
+
+  const factor = 1 + ov / 100;
+  let netCellVolUl = 0;
+  let netMediaVolUl = null;
+  let netTotalVolUl = null;
+  let netCellsNeeded = 0;
+  let resolvedTargetConcPerMl = null;
+
+  if (mode === 'byConc') {
+    const c2 = num(targetConcPerMl);
+    const v2 = num(targetVolUl);
+    if (!isFinitePositive(c2)) return { ok: false, errorKey: 'errTargetConc', error: '目标浓度必须大于 0' };
+    if (!isFinitePositive(v2)) return { ok: false, errorKey: 'errTargetVol', error: '目标总体积必须大于 0' };
+
+    netTotalVolUl = v2;
+    netCellVolUl = (c2 * v2) / c1;
+    netMediaVolUl = v2 - netCellVolUl;
+    netCellsNeeded = (c2 * v2) / 1000;
+    resolvedTargetConcPerMl = c2;
+  } else if (mode === 'byWell') {
+    const cpw = num(cellsPerWell);
+    const w = num(wells);
+    if (!isFinitePositive(cpw)) return { ok: false, errorKey: 'errCellsPerWell', error: '每孔/单位目标细胞数必须大于 0' };
+    if (!isFinitePositive(w)) return { ok: false, errorKey: 'errWells', error: '孔数/份数必须大于 0' };
+
+    netCellsNeeded = cpw * w;
+    netCellVolUl = (netCellsNeeded / c1) * 1000;
+
+    const hasVolPerWell = volPerWellUl !== null && volPerWellUl !== undefined && volPerWellUl !== '';
+    if (hasVolPerWell) {
+      const vpw = num(volPerWellUl);
+      if (!isFinitePositive(vpw)) return { ok: false, errorKey: 'errVolPerWell', error: '每孔目标体积必须大于 0' };
+      netTotalVolUl = vpw * w;
+      netMediaVolUl = netTotalVolUl - netCellVolUl;
+      resolvedTargetConcPerMl = (cpw / vpw) * 1000;
+    }
+  } else {
+    return { ok: false, errorKey: 'errUnknownMode', error: '未知的计算方式' };
+  }
+
+  const actualCellVolUl = netCellVolUl * factor;
+  const actualMediaVolUl = netMediaVolUl === null ? null : netMediaVolUl * factor;
+  const actualTotalVolUl = netTotalVolUl === null ? null : netTotalVolUl * factor;
+  const actualCellsNeeded = netCellsNeeded * factor;
+
+  const tooDilute = netMediaVolUl !== null && netMediaVolUl < -1e-9;
+  const resuspensionHandoff = tooDilute
+    ? {
+        totalCells: netCellsNeeded,
+        preConcPerMl: c1,
+        preVolUl: vStock,
+        targetConcPerMl: resolvedTargetConcPerMl,
+        targetVolUl: netTotalVolUl,
+      }
+    : null;
+
+  let insufficientCells = false;
+  let netEnough = true;
+  let availableCells = null;
+  let shortageCells = 0;
+  let maxWellsNet = null;
+  let maxWellsWithOverage = null;
+  let maxTargetVolUl = null;
+
+  if (hasStockVol) {
+    availableCells = (c1 * vStock) / 1000;
+    netEnough = availableCells + 1e-6 >= netCellsNeeded;
+    if (actualCellsNeeded > availableCells + 1e-6) {
+      insufficientCells = true;
+      shortageCells = actualCellsNeeded - availableCells;
+      if (mode === 'byWell') {
+        const cpw = num(cellsPerWell);
+        maxWellsNet = Math.floor(availableCells / cpw);
+        maxWellsWithOverage = Math.floor(availableCells / (cpw * factor));
+      } else {
+        maxTargetVolUl = (availableCells / num(targetConcPerMl)) * 1000;
+      }
+    }
+  }
+
+  const microVolume = actualCellVolUl > 0 && actualCellVolUl < 1;
+
+  return {
+    ok: true,
+    mode,
+    overagePct: ov,
+    factor,
+    net: {
+      cellVolUl: netCellVolUl,
+      mediaVolUl: netMediaVolUl,
+      totalVolUl: netTotalVolUl,
+      cellsNeeded: netCellsNeeded,
+    },
+    actual: {
+      cellVolUl: actualCellVolUl,
+      mediaVolUl: actualMediaVolUl,
+      totalVolUl: actualTotalVolUl,
+      cellsNeeded: actualCellsNeeded,
+    },
+    warnings: {
+      tooDilute,
+      resuspensionHandoff,
+      insufficientCells,
+      netEnough,
+      availableCells,
+      shortageCells,
+      maxWellsNet,
+      maxWellsWithOverage,
+      maxTargetVolUl,
+      microVolume,
+    },
+  };
+}
+
+/**
+ * Calculator 2: Multi-destination split from one cell suspension tube
+ */
+function calcCellMultiSplit({ stockConcPerMl, stockVolUl = null, overagePct = 0, targets = [] }) {
+  const c1 = num(stockConcPerMl);
+  const ov = num(overagePct);
+  if (!isFinitePositive(c1)) return { ok: false, errorKey: 'errStockConc', error: '当前细胞浓度必须大于 0' };
+  if (!isFiniteNonNeg(ov)) return { ok: false, errorKey: 'errOverageNeg', error: '移液余量比例不能为负数' };
+  if (!Array.isArray(targets) || targets.length === 0) return { ok: false, errorKey: 'errSplitEmpty', error: '请至少添加一个分配去向' };
+
+  const hasStockVol = stockVolUl !== null && stockVolUl !== undefined && stockVolUl !== '' && Number(stockVolUl) > 0;
+  const vStock = hasStockVol ? num(stockVolUl) : null;
+  if (stockVolUl !== null && stockVolUl !== undefined && stockVolUl !== '' && (!Number.isFinite(Number(stockVolUl)) || Number(stockVolUl) < 0)) {
+    return { ok: false, errorKey: 'errStockVolNeg', error: '当前悬浮液体积不能为负数' };
+  }
+
+  const factor = 1 + ov / 100;
+  const items = [];
+  let totalNetCells = 0;
+  let totalActualCells = 0;
+  let totalNetCellVolUl = 0;
+  let totalActualCellVolUl = 0;
+
+  for (let i = 0; i < targets.length; i += 1) {
+    const t = targets[i];
+    const cpw = num(t.cellsPerUnit);
+    const cnt = num(t.count);
+    if (!isFinitePositive(cpw)) return { ok: false, errorKey: 'errSplitCells', errorParams: { index: i + 1 }, error: `第 ${i + 1} 个去向的每份细胞数必须大于 0` };
+    if (!isFinitePositive(cnt)) return { ok: false, errorKey: 'errSplitCount', errorParams: { index: i + 1 }, error: `第 ${i + 1} 个去向的份数/孔数必须大于 0` };
+
+    const netCells = cpw * cnt;
+    const actualCells = netCells * factor;
+    const netCellVolUl = (netCells / c1) * 1000;
+    const actualCellVolUl = netCellVolUl * factor;
+
+    const hasVol = t.volPerUnitUl !== null && t.volPerUnitUl !== undefined && t.volPerUnitUl !== '';
+    let netTotalVolUl = null;
+    let actualTotalVolUl = null;
+    let netMediaVolUl = null;
+    let actualMediaVolUl = null;
+    let tooDilute = false;
+
+    if (hasVol) {
+      const vpu = num(t.volPerUnitUl);
+      if (!isFinitePositive(vpu)) return { ok: false, errorKey: 'errSplitVol', errorParams: { index: i + 1 }, error: `第 ${i + 1} 个去向的每份体积必须大于 0` };
+      netTotalVolUl = vpu * cnt;
+      actualTotalVolUl = netTotalVolUl * factor;
+      netMediaVolUl = netTotalVolUl - netCellVolUl;
+      actualMediaVolUl = netMediaVolUl * factor;
+      tooDilute = netMediaVolUl < -1e-9;
+    }
+
+    totalNetCells += netCells;
+    totalActualCells += actualCells;
+    totalNetCellVolUl += netCellVolUl;
+    totalActualCellVolUl += actualCellVolUl;
+
+    items.push({
+      id: t.id ?? `target-${i + 1}`,
+      name: t.name || `去向 ${i + 1}`,
+      cellsPerUnit: cpw,
+      count: cnt,
+      volPerUnitUl: hasVol ? num(t.volPerUnitUl) : null,
+      net: {
+        cells: netCells,
+        cellVolUl: netCellVolUl,
+        mediaVolUl: netMediaVolUl,
+        totalVolUl: netTotalVolUl,
+      },
+      actual: {
+        cells: actualCells,
+        cellVolUl: actualCellVolUl,
+        mediaVolUl: actualMediaVolUl,
+        totalVolUl: actualTotalVolUl,
+      },
+      tooDilute,
+      microVolume: actualCellVolUl > 0 && actualCellVolUl < 1,
+    });
+  }
+
+  let availableCells = null;
+  let remainingCells = null;
+  let remainingVolUl = null;
+  let insufficientCells = false;
+  let netEnough = true;
+  let shortageCells = 0;
+
+  if (hasStockVol) {
+    availableCells = (c1 * vStock) / 1000;
+    remainingCells = availableCells - totalActualCells;
+    remainingVolUl = vStock - totalActualCellVolUl;
+    netEnough = availableCells + 1e-6 >= totalNetCells;
+    if (totalActualCells > availableCells + 1e-6) {
+      insufficientCells = true;
+      shortageCells = totalActualCells - availableCells;
+    }
+  }
+
+  return {
+    ok: true,
+    overagePct: ov,
+    factor,
+    items,
+    totals: {
+      netCells: totalNetCells,
+      actualCells: totalActualCells,
+      netCellVolUl: totalNetCellVolUl,
+      actualCellVolUl: totalActualCellVolUl,
+      availableCells,
+      remainingCells,
+      remainingVolUl,
+    },
+    warnings: {
+      insufficientCells,
+      netEnough,
+      shortageCells,
+      anyTooDilute: items.some((x) => x.tooDilute),
+      anyMicroVolume: items.some((x) => x.microVolume),
+    },
+  };
+}
+
+/**
+ * Calculator 3: Cell centrifugation & resuspension volume
+ */
+function calcCellResuspension({
+  sourceMode = 'fromSuspension',
+  totalCells,
+  preConcPerMl,
+  preVolUl,
+  targetMode = 'perVol',
+  targetConcPerMl,
+  targetCellsPerBatch,
+  targetBatchVolUl,
+}) {
+  let resolvedTotalCells = 0;
+  if (sourceMode === 'direct') {
+    resolvedTotalCells = num(totalCells);
+    if (!isFinitePositive(resolvedTotalCells)) return { ok: false, errorKey: 'errTotalCells', error: '总细胞数必须大于 0' };
+  } else {
+    const pc = num(preConcPerMl);
+    const pv = num(preVolUl);
+    if (!isFinitePositive(pc)) return { ok: false, errorKey: 'errPreConc', error: '离心前细胞浓度必须大于 0' };
+    if (!isFinitePositive(pv)) return { ok: false, errorKey: 'errPreVol', error: '离心前细胞液体积必须大于 0' };
+    resolvedTotalCells = (pc * pv) / 1000;
+  }
+
+  let resolvedTargetConcPerMl = 0;
+  let batchesPossible = null;
+  if (targetMode === 'perMl') {
+    resolvedTargetConcPerMl = num(targetConcPerMl);
+    if (!isFinitePositive(resolvedTargetConcPerMl)) return { ok: false, errorKey: 'errTargetConc', error: '目标浓度必须大于 0' };
+  } else {
+    const tc = num(targetCellsPerBatch);
+    const tv = num(targetBatchVolUl);
+    if (!isFinitePositive(tc)) return { ok: false, errorKey: 'errTargetBatchCells', error: '目标细胞数必须大于 0' };
+    if (!isFinitePositive(tv)) return { ok: false, errorKey: 'errTargetBatchVol', error: '目标对应体积必须大于 0' };
+    resolvedTargetConcPerMl = (tc / tv) * 1000;
+    batchesPossible = resolvedTotalCells / tc;
+  }
+
+  const resuspendVolUl = (resolvedTotalCells / resolvedTargetConcPerMl) * 1000;
+  const lowVolumeWarning = resuspendVolUl < 20;
+
+  return {
+    ok: true,
+    totalCells: resolvedTotalCells,
+    targetConcPerMl: resolvedTargetConcPerMl,
+    resuspendVolUl,
+    batchesPossible,
+    warnings: {
+      lowVolumeWarning,
+    },
+  };
+}
+
+/**
+ * Build a practical 2-step serial dilution when direct stock pipetting < 0.5 uL.
+ */
+function buildSerialDilution(actualStockVolUl, actualTotalVolUl) {
+  const niceFactors = [10, 20, 50, 100, 200, 500, 1000];
+  let step1Factor = niceFactors.find(
+    (f) => actualStockVolUl * f >= 2 && actualStockVolUl * f <= actualTotalVolUl * 0.5
+  );
+  if (!step1Factor) {
+    step1Factor = niceFactors.find(
+      (f) => actualStockVolUl * f >= 1 && actualStockVolUl * f < actualTotalVolUl
+    );
+  }
+  if (!step1Factor) {
+    step1Factor = Math.max(2, Math.ceil(1 / actualStockVolUl));
+  }
+
+  const step2StockVolUl = actualStockVolUl * step1Factor;
+  const step2DiluentVolUl = actualTotalVolUl - step2StockVolUl;
+  if (step2DiluentVolUl <= 0) return null;
+
+  // Prepare enough intermediate solution for step 2 with >= 1 uL stock in step 1
+  const minStep1Vol = Math.max(20, step2StockVolUl + 10);
+  const step1StockVolUl = Math.max(1, Math.ceil((minStep1Vol / step1Factor) * 10) / 10);
+  const step1TotalVolUl = step1StockVolUl * step1Factor;
+  const step1DiluentVolUl = step1TotalVolUl - step1StockVolUl;
+
+  return {
+    step1Factor,
+    step1StockVolUl,
+    step1DiluentVolUl,
+    step1TotalVolUl,
+    step2StockVolUl,
+    step2DiluentVolUl,
+    finalTotalVolUl: actualTotalVolUl,
+  };
+}
+
+/**
+ * Calculator 4: General reagent dilution (concentration / fold / ratio)
+ */
+function calcReagentDilution({
+  mode = 'conc',
+  targetVolUl,
+  overagePct = 0,
+  c1,
+  c1Unit = 'mM',
+  c2,
+  c2Unit = 'uM',
+  stockFold,
+  targetFold,
+  ratioN,
+}) {
+  const v2 = num(targetVolUl);
+  const ov = num(overagePct);
+  if (!isFinitePositive(v2)) return { ok: false, errorKey: 'errReagentTargetVol', error: '目标配制总体积必须大于 0' };
+  if (!isFiniteNonNeg(ov)) return { ok: false, errorKey: 'errOverageNeg', error: '移液余量比例不能为负数' };
+
+  const factor = 1 + ov / 100;
+  let netStockVolUl = 0;
+
+  if (mode === 'conc') {
+    const u1 = REAGENT_UNITS[c1Unit];
+    const u2 = REAGENT_UNITS[c2Unit];
+    if (!u1 || !u2) return { ok: false, errorKey: 'errUnsupportedUnit', error: '不支持的浓度单位' };
+    if (u1.dim !== u2.dim) return { ok: false, errorKey: 'errUnitMismatch', errorParams: { u1: u1.label, u2: u2.label }, error: `单位量纲不匹配（${u1.label} 与 ${u2.label} 不能直接换算）` };
+
+    const vC1 = num(c1);
+    const vC2 = num(c2);
+    if (!isFinitePositive(vC1)) return { ok: false, errorKey: 'errC1Pos', error: '母液浓度必须大于 0' };
+    if (!isFinitePositive(vC2)) return { ok: false, errorKey: 'errC2Pos', error: '目标浓度必须大于 0' };
+
+    const c1Base = vC1 * u1.factor;
+    const c2Base = vC2 * u2.factor;
+    if (c2Base > c1Base + 1e-15) return { ok: false, errorKey: 'errC2GtC1', error: '目标浓度不能高于母液浓度' };
+
+    netStockVolUl = v2 * (c2Base / c1Base);
+  } else if (mode === 'fold') {
+    const f1 = num(stockFold);
+    const f2 = num(targetFold);
+    if (!isFinitePositive(f1)) return { ok: false, errorKey: 'errFold1Pos', error: '母液倍数必须大于 0' };
+    if (!isFinitePositive(f2)) return { ok: false, errorKey: 'errFold2Pos', error: '目标倍数必须大于 0' };
+    if (f2 > f1 + 1e-15) return { ok: false, errorKey: 'errFold2GtFold1', error: '目标倍数不能高于母液倍数' };
+
+    netStockVolUl = v2 * (f2 / f1);
+  } else if (mode === 'ratio') {
+    const r = num(ratioN);
+    if (!Number.isFinite(r) || r < 1) return { ok: false, errorKey: 'errRatioMin', error: '稀释比例（1:N 中的 N）必须 ≥ 1' };
+    netStockVolUl = v2 / r;
+  } else {
+    return { ok: false, errorKey: 'errUnknownMode', error: '未知的稀释计算模式' };
+  }
+
+  const netDiluentVolUl = v2 - netStockVolUl;
+  const actualStockVolUl = netStockVolUl * factor;
+  const actualDiluentVolUl = netDiluentVolUl * factor;
+  const actualTotalVolUl = v2 * factor;
+
+  const microVolumeWarning = actualStockVolUl > 0 && actualStockVolUl < 0.5;
+  const serialDilution = microVolumeWarning ? buildSerialDilution(actualStockVolUl, actualTotalVolUl) : null;
+
+  return {
+    ok: true,
+    mode,
+    overagePct: ov,
+    factor,
+    net: {
+      stockVolUl: netStockVolUl,
+      diluentVolUl: netDiluentVolUl,
+      totalVolUl: v2,
+    },
+    actual: {
+      stockVolUl: actualStockVolUl,
+      diluentVolUl: actualDiluentVolUl,
+      totalVolUl: actualTotalVolUl,
+    },
+    warnings: {
+      microVolumeWarning,
+      serialDilution,
+    },
+  };
+}
+
+/**
+ * Calculator 5: Master Mix scaling for multi-tube / multi-well reactions
+ */
+function calcMasterMix({ reactions, overagePct = 10, components = [] }) {
+  const rxn = num(reactions);
+  const ov = num(overagePct);
+  if (!isFinitePositive(rxn)) return { ok: false, errorKey: 'errMmReactions', error: '反应数必须大于 0' };
+  if (!isFiniteNonNeg(ov)) return { ok: false, errorKey: 'errOverageNeg', error: '移液余量比例不能为负数' };
+  if (!Array.isArray(components) || components.length === 0) return { ok: false, errorKey: 'errMmEmpty', error: '请至少添加一个反应组分' };
+
+  const factor = 1 + ov / 100;
+  const effectiveReactions = rxn * factor;
+
+  let mixPerRxnUl = 0;
+  let separatePerRxnUl = 0;
+  const items = [];
+
+  for (let i = 0; i < components.length; i += 1) {
+    const c = components[i];
+    const vol = num(c.volPerRxnUl);
+    if (!isFiniteNonNeg(vol)) return { ok: false, errorKey: 'errMmCompVol', errorParams: { index: i + 1 }, error: `第 ${i + 1} 个组分的单反应体积不能为负数` };
+
+    const inMasterMix = c.inMasterMix !== false;
+    if (inMasterMix) mixPerRxnUl += vol;
+    else separatePerRxnUl += vol;
+
+    const netTotalUl = vol * rxn;
+    const actualTotalUl = vol * effectiveReactions;
+
+    items.push({
+      id: c.id ?? `comp-${i + 1}`,
+      name: c.name || `组分 ${i + 1}`,
+      volPerRxnUl: vol,
+      inMasterMix,
+      netTotalUl,
+      actualTotalUl,
+      microVolume: actualTotalUl > 0 && actualTotalUl < 0.5,
+    });
+  }
+
+  const totalPerRxnUl = mixPerRxnUl + separatePerRxnUl;
+
+  return {
+    ok: true,
+    reactions: rxn,
+    overagePct: ov,
+    factor,
+    effectiveReactions,
+    mixPerRxnUl,
+    separatePerRxnUl,
+    totalPerRxnUl,
+    mixNetTotalUl: mixPerRxnUl * rxn,
+    mixActualTotalUl: mixPerRxnUl * effectiveReactions,
+    separateNetTotalUl: separatePerRxnUl * rxn,
+    separateActualTotalUl: separatePerRxnUl * effectiveReactions,
+    items,
+    warnings: {
+      anyMicroVolume: items.some((x) => x.microVolume),
+    },
+  };
+}
+
+// --- storage.js ---
+/**
+ * Local persistence (templates, history, UI state), clipboard & JSON backup helpers.
+ */
+
+const KEYS = {
+  templates: 'labcalc_v1_templates',
+  templatesSeeded: 'labcalc_v1_templates_seeded',
+  history: 'labcalc_v1_history',
+  state: 'labcalc_v1_state',
+};
+
+const DEFAULT_TEMPLATES = [];
+
+function safeReadJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function safeWriteJson(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function loadTemplates() {
+  const list = safeReadJson(KEYS.templates, []);
+  return Array.isArray(list) ? list : [];
+}
+
+function saveTemplates(list) {
+  localStorage.setItem(KEYS.templatesSeeded, '1');
+  return safeWriteJson(KEYS.templates, list);
+}
+
+function upsertTemplate(tpl) {
+  const list = loadTemplates();
+  const id = tpl.id || `tpl-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  const entry = { ...tpl, id };
+  const idx = list.findIndex((item) => item.id === id);
+  if (idx >= 0) list[idx] = entry;
+  else list.unshift(entry);
+  saveTemplates(list);
+  return entry;
+}
+
+function deleteTemplate(id) {
+  const list = loadTemplates().filter((t) => t.id !== id);
+  saveTemplates(list);
+  return list;
+}
+
+function loadHistory() {
+  const list = safeReadJson(KEYS.history, []);
+  return Array.isArray(list) ? list : [];
+}
+
+function addHistoryEntry(entry) {
+  const list = loadHistory();
+  const item = {
+    id: `hist-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    createdAt: new Date().toISOString(),
+    ...entry,
+  };
+  list.unshift(item);
+  if (list.length > 200) list.length = 200;
+  safeWriteJson(KEYS.history, list);
+  return item;
+}
+
+function deleteHistoryEntry(id) {
+  const list = loadHistory().filter((h) => h.id !== id);
+  safeWriteJson(KEYS.history, list);
+  return list;
+}
+
+function clearHistory() {
+  safeWriteJson(KEYS.history, []);
+  return [];
+}
+
+function loadUiState() {
+  return safeReadJson(KEYS.state, null);
+}
+
+function saveUiState(state) {
+  return safeWriteJson(KEYS.state, state);
+}
+
+async function copyToClipboard(text) {
+  if (window.AndroidBridge && typeof window.AndroidBridge.copyText === 'function') {
+    try {
+      const res = window.AndroidBridge.copyText(text);
+      if (res === 'ok') return true;
+    } catch {
+      // Fallback below
+    }
+  }
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback below
+    }
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+function buildBackupJson() {
+  return JSON.stringify(
+    {
+      app: 'LabCalc',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      templates: loadTemplates(),
+      history: loadHistory(),
+    },
+    null,
+    2
+  );
+}
+
+function exportBackup(onResult) {
+  const json = buildBackupJson();
+  const datePart = new Date().toISOString().slice(0, 10);
+  const filename = `labcalc-backup-${datePart}.json`;
+
+  if (window.AndroidBridge && typeof window.AndroidBridge.exportBackup === 'function') {
+    window.__onAndroidBackupExported = (ok, msg) => {
+      onResult?.(Boolean(ok), msg || (ok ? '备份已保存' : '导出取消或失败'));
+    };
+    window.AndroidBridge.exportBackup(filename, json);
+    return;
+  }
+
+  const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  onResult?.(true, `已导出 ${filename}`);
+}
+
+function parseAndImportBackup(jsonText) {
+  const data = JSON.parse(jsonText);
+  if (!data || typeof data !== 'object' || data.app !== 'LabCalc') {
+    throw new Error('不是有效的实验计算器备份文件');
+  }
+  const incomingTemplates = Array.isArray(data.templates) ? data.templates : [];
+  const incomingHistory = Array.isArray(data.history) ? data.history : [];
+
+  const existingTpls = loadTemplates();
+  const tplMap = new Map(existingTpls.map((t) => [t.id, t]));
+  for (const t of incomingTemplates) {
+    if (t && t.id && t.name && t.calcId) tplMap.set(t.id, t);
+  }
+  saveTemplates([...tplMap.values()]);
+
+  const existingHist = loadHistory();
+  const histMap = new Map(existingHist.map((h) => [h.id, h]));
+  for (const h of incomingHistory) {
+    if (h && h.id && h.calcType) histMap.set(h.id, h);
+  }
+  const mergedHist = [...histMap.values()].sort((a, b) =>
+    String(b.createdAt || '').localeCompare(String(a.createdAt || ''))
+  );
+  if (mergedHist.length > 200) mergedHist.length = 200;
+  safeWriteJson(KEYS.history, mergedHist);
+
+  return {
+    templateCount: tplMap.size,
+    historyCount: mergedHist.length,
+  };
+}
+
+function triggerImportBackup(onResult) {
+  if (window.AndroidBridge && typeof window.AndroidBridge.importBackup === 'function') {
+    window.__onAndroidBackupImported = (jsonText, errMsg) => {
+      if (!jsonText) {
+        onResult?.(false, errMsg || '未选择备份文件');
+        return;
+      }
+      try {
+        const stats = parseAndImportBackup(jsonText);
+        onResult?.(true, `导入成功：共 ${stats.templateCount} 个模板、${stats.historyCount} 条记录`);
+      } catch (e) {
+        onResult?.(false, e.message || '备份文件解析失败');
+      }
+    };
+    window.AndroidBridge.importBackup();
+    return;
+  }
+
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.onchange = async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const stats = parseAndImportBackup(text);
+      onResult?.(true, `导入成功：共 ${stats.templateCount} 个模板、${stats.historyCount} 条记录`);
+    } catch (e) {
+      onResult?.(false, e.message || '备份文件解析失败');
+    }
+  };
+  input.click();
+}
+
+// --- app.js ---
+const CALC_META = {
+  'cell-dilution': { mode: 'cell', labelKey: 'subCellDilution' },
+  'cell-split': { mode: 'cell', labelKey: 'subCellSplit' },
+  'cell-resuspend': { mode: 'cell', labelKey: 'subCellResuspend' },
+  'reagent-dilution': { mode: 'reagent', labelKey: 'subReagentDilution' },
+  'master-mix': { mode: 'reagent', labelKey: 'subMasterMix' },
+};
+
+const state = {
+  tab: 'calc',
+  mode: 'cell',
+  calcId: 'cell-dilution',
+  c1Mode: 'byWell',
+  c3Src: 'fromSuspension',
+  c3Tgt: 'perVol',
+  r1Mode: 'conc',
+  mmRxnMode: 'direct',
+  overages: { c1: 10, c2: 10, r1: 0, mm: 10 },
+  c2Targets: [
+    { id: 't-1', name: 'Target 1', cellsVal: '100', cellsScale: 'k', count: '2', volVal: '500', volUnit: 'uL' },
+    { id: 't-2', name: 'Target 2', cellsVal: '50', cellsScale: 'k', count: '4', volVal: '200', volUnit: 'uL' },
+  ],
+  mmComponents: [
+    { id: 'm-1', name: '2× Master Mix', volPerRxnUl: '10.0', inMasterMix: true },
+    { id: 'm-2', name: 'Primer Mix', volPerRxnUl: '1.0', inMasterMix: true },
+    { id: 'm-3', name: 'Nuclease-free Water', volPerRxnUl: '7.0', inMasterMix: true },
+    { id: 'm-4', name: 'Template', volPerRxnUl: '2.0', inMasterMix: false },
+  ],
+  clearConfirm: false,
+};
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+function esc(str) {
+  return String(str ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function getCalcLabel(calcId) {
+  const meta = CALC_META[calcId];
+  return meta ? t(meta.labelKey) : calcId;
+}
+
+function getErrText(res) {
+  if (res.errorKey) return t(res.errorKey, res.errorParams || {});
+  return res.error || '';
+}
+
+function getTplName(tpl) {
+  return tpl.nameKey ? t(tpl.nameKey) : tpl.name;
+}
+
+function getTplDesc(tpl) {
+  return tpl.descKey ? t(tpl.descKey) : tpl.description || '';
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2200);
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  document.body.dataset.mode = mode;
+  $$('[data-mode-btn]').forEach((btn) => {
+    const active = btn.dataset.modeBtn === mode;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  $$('[data-subnav]').forEach((grp) => {
+    grp.classList.toggle('is-hidden', grp.dataset.subnav !== mode);
+  });
+  if (CALC_META[state.calcId]?.mode !== mode) {
+    const first = mode === 'cell' ? 'cell-dilution' : 'reagent-dilution';
+    setCalc(first);
+  }
+  persistState();
+}
+
+function setCalc(calcId) {
+  state.calcId = calcId;
+  const meta = CALC_META[calcId];
+  if (meta && meta.mode !== state.mode) {
+    state.mode = meta.mode;
+    document.body.dataset.mode = meta.mode;
+    $$('[data-mode-btn]').forEach((btn) => {
+      const active = btn.dataset.modeBtn === meta.mode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    $$('[data-subnav]').forEach((grp) => {
+      grp.classList.toggle('is-hidden', grp.dataset.subnav !== meta.mode);
+    });
+  }
+
+  $$('.sub-btn').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.calc === calcId));
+  $$('.calc-pane').forEach((pane) => pane.classList.toggle('is-hidden', pane.id !== `calc-${calcId}`));
+  renderActiveCalc();
+  persistState();
+}
+
+function setTab(tab) {
+  state.tab = tab;
+  $$('.nav-btn').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.tab === tab));
+  $('#view-calc').classList.toggle('is-hidden', tab !== 'calc');
+  $('#view-templates').classList.toggle('is-hidden', tab !== 'templates');
+  $('#view-history').classList.toggle('is-hidden', tab !== 'history');
+  $('#subnav-calc').classList.toggle('is-hidden', tab !== 'calc');
+  if (tab === 'templates') renderTemplates();
+  if (tab === 'history') renderHistory();
+  persistState();
+}
+
+function renderOverageBars() {
+  const presets = [0, 10, 15];
+  $$('.overage-bar').forEach((bar) => {
+    const owner = bar.dataset.overageOwner;
+    const val = state.overages[owner] ?? 0;
+    const isCustom = !presets.includes(val);
+    bar.innerHTML = `
+      <div class="field-label">${esc(t('overageLabel'))}</div>
+      <div class="overage-chips">
+        ${presets
+          .map(
+            (p) =>
+              `<button type="button" class="chip-btn ${val === p ? 'is-active' : ''}" data-ov-owner="${owner}" data-ov-val="${p}">${
+                p === 0 ? esc(t('overageNetChip')) : `+${p}%`
+              }</button>`
+          )
+          .join('')}
+        <input type="text" inputmode="decimal" class="overage-custom" data-ov-custom="${owner}" placeholder="${esc(t('overageCustomPlaceholder'))}" value="${isCustom ? val : ''}" aria-label="${esc(t('overageCustomAria'))}" />
+      </div>
+    `;
+  });
+}
+
+function renderHemoDrawers() {
+  const configs = [
+    { id: 'hemo-1', concId: '#c1-conc', scaleId: '#c1-conc-scale' },
+    { id: 'hemo-2', concId: '#c2-conc', scaleId: '#c2-conc-scale' },
+  ];
+  for (const cfg of configs) {
+    const host = $(`#${cfg.id}`);
+    const prevCount = $('.js-hemo-count', host)?.value ?? '120';
+    const prevSq = $('.js-hemo-sq', host)?.value ?? '4';
+    const prevDf = $('.js-hemo-df', host)?.value ?? '2';
+
+    host.innerHTML = `
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label">${esc(t('hemoCount'))}</label>
+          <input type="text" inputmode="decimal" class="input js-hemo-count" value="${esc(prevCount)}" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">${esc(t('hemoSquares'))}</label>
+          <input type="text" inputmode="decimal" class="input js-hemo-sq" value="${esc(prevSq)}" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">${esc(t('hemoDilution'))}</label>
+        <input type="text" inputmode="decimal" class="input js-hemo-df" value="${esc(prevDf)}" />
+      </div>
+      <div class="hemo-result">
+        <span class="muted-text js-hemo-preview"></span>
+        <button type="button" class="secondary-btn js-hemo-apply">${esc(t('hemoApply'))}</button>
+      </div>
+    `;
+
+    const updatePreview = () => {
+      const r = calcHemocytometer({
+        count: $('.js-hemo-count', host).value,
+        squares: $('.js-hemo-sq', host).value,
+        dilutionFactor: $('.js-hemo-df', host).value,
+      });
+      const prev = $('.js-hemo-preview', host);
+      prev.textContent = r.ok ? `${t('hemoResultPrefix')}${formatConc(r.concPerMl)}` : getErrText(r);
+      return r;
+    };
+
+    updatePreview();
+
+    if (!host.dataset.bound) {
+      host.dataset.bound = '1';
+      host.addEventListener('input', updatePreview);
+      host.addEventListener('click', (e) => {
+        if (!e.target.closest('.js-hemo-apply')) return;
+        const r = calcHemocytometer({
+          count: $('.js-hemo-count', host).value,
+          squares: $('.js-hemo-sq', host).value,
+          dilutionFactor: $('.js-hemo-df', host).value,
+        });
+        if (!r.ok) return showToast(getErrText(r));
+        if (r.concPerMl >= 1e6) {
+          $(cfg.concId).value = formatNumber(r.inE6, 3);
+          $(cfg.scaleId).value = 'e6';
+        } else {
+          $(cfg.concId).value = formatNumber(r.inE5, 3);
+          $(cfg.scaleId).value = 'e5';
+        }
+        host.classList.add('is-hidden');
+        renderActiveCalc();
+        showToast(t('hemoAppliedToast'));
+      });
+    }
+  }
+}
+
+function renderResultActionsHtml(calcId) {
+  return `
+    <div class="result-actions">
+      <input type="text" class="input js-note-input" data-note-for="${calcId}" placeholder="${esc(t('notePlaceholder'))}" />
+      <div class="action-btn-row">
+        <button type="button" class="primary-btn js-save-hist" data-calc-id="${calcId}">${esc(t('btnSaveHist'))}</button>
+        <button type="button" class="secondary-btn js-copy-res" data-calc-id="${calcId}">${esc(t('btnCopyRes'))}</button>
+        <button type="button" class="ghost-btn js-save-tpl" data-calc-id="${calcId}">${esc(t('btnSaveTpl'))}</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderErrorCard(host, msg) {
+  host.innerHTML = `<div class="alert alert-danger">${esc(msg)}</div>`;
+}
+
+const lastResults = {};
+
+// 1. Cell dilution
+function renderCalc1() {
+  const host = $('#c1-result');
+  const stockConcPerMl = toConcPerMl($('#c1-conc').value, $('#c1-conc-scale').value);
+  const volRaw = $('#c1-vol').value.trim();
+  const stockVolUl = volRaw === '' ? null : toUl(volRaw, $('#c1-vol-unit').value);
+  const overagePct = state.overages.c1 ?? 0;
+
+  let params;
+  if (state.c1Mode === 'byWell') {
+    const vpwRaw = $('#c1-vol-per-well').value.trim();
+    params = {
+      stockConcPerMl,
+      stockVolUl,
+      mode: 'byWell',
+      cellsPerWell: toCellCount($('#c1-cells-per-well').value, $('#c1-cells-scale').value),
+      wells: $('#c1-wells').value,
+      volPerWellUl: vpwRaw === '' ? null : toUl(vpwRaw, $('#c1-vol-per-well-unit').value),
+      overagePct,
+    };
+  } else {
+    params = {
+      stockConcPerMl,
+      stockVolUl,
+      mode: 'byConc',
+      targetConcPerMl: toConcPerMl($('#c1-target-conc').value, $('#c1-target-conc-scale').value),
+      targetVolUl: toUl($('#c1-target-vol').value, $('#c1-target-vol-unit').value),
+      overagePct,
+    };
+  }
+
+  const res = calcCellDilution(params);
+  if (!res.ok) return renderErrorCard(host, getErrText(res));
+
+  const hasOverage = res.overagePct > 0;
+  const mediaText =
+    res.actual.mediaVolUl === null
+      ? t('res1NoVolPerWell')
+      : res.warnings.tooDilute
+        ? t('res1NeedResuspend')
+        : formatVolume(res.actual.mediaVolUl);
+
+  const copyLines = [
+    t('copyTitleC1'),
+    `${t('copyC1Source', { conc: formatConc(stockConcPerMl) })}${stockVolUl ? t('copyC1SourceVol', { vol: formatVolume(stockVolUl) }) : ''}`,
+    `${t('copyC1CellVol', { vol: formatVolume(res.actual.cellVolUl) })}${hasOverage ? t('copyC1CellVolOverage', { net: formatVolume(res.net.cellVolUl), pct: res.overagePct }) : ''}`,
+    res.actual.mediaVolUl !== null && !res.warnings.tooDilute
+      ? `${t('copyC1MediaVol', { vol: formatVolume(res.actual.mediaVolUl) })}${hasOverage ? t('copyC1MediaVolOverage', { net: formatVolume(res.net.mediaVolUl) }) : ''}`
+      : null,
+    t('copyC1CellsNeeded', { cells: formatCells(res.actual.cellsNeeded) }),
+  ].filter(Boolean);
+
+  lastResults['cell-dilution'] = {
+    calcType: 'cell-dilution',
+    title: getCalcLabel('cell-dilution'),
+    summaryLines: copyLines.slice(1),
+    copyText: copyLines.join('\n'),
+    res,
+  };
+
+  host.innerHTML = `
+    <div class="result-card">
+      <div class="result-title">
+        <span>${esc(t('res1Title'))}</span>
+        <span class="badge">${hasOverage ? esc(t('badgeOverage', { pct: res.overagePct })) : esc(t('badgeNet'))}</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box is-primary">
+          <div class="kpi-label">${esc(t('res1CellVol'))}</div>
+          <div class="kpi-value">${formatVolume(res.actual.cellVolUl)}</div>
+          ${hasOverage ? `<div class="kpi-sub">${esc(t('res1NetPrefix'))}${formatVolume(res.net.cellVolUl)}</div>` : ''}
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">${esc(t('res1MediaVol'))}</div>
+          <div class="kpi-value">${esc(mediaText)}</div>
+          ${hasOverage && res.net.mediaVolUl !== null && !res.warnings.tooDilute ? `<div class="kpi-sub">${esc(t('res1NetPrefix'))}${formatVolume(res.net.mediaVolUl)}</div>` : ''}
+        </div>
+      </div>
+
+      <ul class="detail-list">
+        <li><span>${esc(t('res1CellsNeeded'))}</span><strong>${formatCells(res.actual.cellsNeeded)}${hasOverage ? esc(t('res1NetInline', { val: formatCells(res.net.cellsNeeded) })) : ''}</strong></li>
+        ${res.actual.totalVolUl !== null ? `<li><span>${esc(t('res1TotalVol'))}</span><strong>${formatVolume(res.actual.totalVolUl)}</strong></li>` : ''}
+        ${res.warnings.availableCells !== null ? `<li><span>${esc(t('res1AvailCells'))}</span><strong>${formatCells(res.warnings.availableCells)}</strong></li>` : ''}
+      </ul>
+
+      ${
+        res.warnings.insufficientCells
+          ? `<div class="alert alert-danger">
+              <strong>${esc(t('res1ShortageTitle'))}</strong>${esc(t('res1ShortageBody', { need: formatCells(res.actual.cellsNeeded), avail: formatCells(res.warnings.availableCells), short: formatCells(res.warnings.shortageCells) }))}
+              ${res.warnings.maxWellsNet !== null ? `<br/>${esc(t('res1MaxWellsNet', { n: res.warnings.maxWellsNet }))}${hasOverage ? esc(t('res1MaxWellsOverage', { n: res.warnings.maxWellsWithOverage })) : ''}` : ''}
+              ${res.warnings.maxTargetVolUl !== null ? `<br/>${esc(t('res1MaxTargetVol', { vol: formatVolume(res.warnings.maxTargetVolUl) }))}` : ''}
+              ${!res.warnings.netEnough ? '' : `<br/>${esc(t('res1NetEnoughHint'))}`}
+            </div>`
+          : ''
+      }
+
+      ${
+        res.warnings.tooDilute
+          ? `<div class="alert alert-warn">
+              <strong>${esc(t('res1TooDiluteTitle'))}</strong>${esc(t('res1TooDiluteBody', { needVol: formatVolume(res.net.cellVolUl), targetVol: formatVolume(res.net.totalVolUl) }))}
+              <div class="alert-actions">
+                <button type="button" id="c1-jump-resuspend" class="secondary-btn">${esc(t('res1JumpResuspend'))}</button>
+              </div>
+            </div>`
+          : ''
+      }
+
+      ${
+        res.warnings.microVolume
+          ? `<div class="alert alert-warn">${esc(t('res1MicroWarn', { vol: formatVolume(res.actual.cellVolUl) }))}</div>`
+          : ''
+      }
+
+      ${renderResultActionsHtml('cell-dilution')}
+    </div>
+  `;
+
+  const jumpBtn = $('#c1-jump-resuspend', host);
+  if (jumpBtn && res.warnings.resuspensionHandoff) {
+    jumpBtn.addEventListener('click', () => {
+      const h = res.warnings.resuspensionHandoff;
+      if (h.preVolUl) {
+        state.c3Src = 'fromSuspension';
+        $('#c3-pre-conc').value = h.preConcPerMl >= 1e6 ? formatNumber(h.preConcPerMl / 1e6, 3) : formatNumber(h.preConcPerMl / 1e5, 3);
+        $('#c3-pre-conc-scale').value = h.preConcPerMl >= 1e6 ? 'e6' : 'e5';
+        $('#c3-pre-vol').value = h.preVolUl >= 1000 ? formatNumber(h.preVolUl / 1000, 3) : formatNumber(h.preVolUl, 2);
+        $('#c3-pre-vol-unit').value = h.preVolUl >= 1000 ? 'mL' : 'uL';
+      } else {
+        state.c3Src = 'direct';
+        $('#c3-total-cells').value = formatNumber(h.totalCells / 1e5, 3);
+        $('#c3-total-scale').value = 'e5';
+      }
+      state.c3Tgt = 'perMl';
+      $('#c3-target-conc').value = h.targetConcPerMl >= 1e6 ? formatNumber(h.targetConcPerMl / 1e6, 3) : formatNumber(h.targetConcPerMl / 1e5, 3);
+      $('#c3-target-conc-scale').value = h.targetConcPerMl >= 1e6 ? 'e6' : 'e5';
+      syncC3Toggles();
+      setCalc('cell-resuspend');
+      showToast(t('res1JumpToast'));
+    });
+  }
+}
+
+// 2. Multi-split
+function renderC2Targets() {
+  const list = $('#c2-targets-list');
+  list.innerHTML = state.c2Targets
+    .map(
+      (tgt, idx) => `
+      <div class="row-card" data-target-idx="${idx}">
+        <div class="row-card-head">
+          <input type="text" class="input js-t-name" value="${esc(tgt.name)}" placeholder="${esc(t('c2TargetNamePlaceholder'))}" style="min-height:40px;" />
+          ${state.c2Targets.length > 1 ? `<button type="button" class="danger-ghost-btn js-t-del">${esc(t('btnDelete'))}</button>` : ''}
+        </div>
+        <div class="field-group">
+          <label class="field-label">${esc(t('c2TargetCells'))}</label>
+          <div class="input-row">
+            <input type="text" inputmode="decimal" class="input js-t-cells" value="${esc(tgt.cellsVal)}" />
+            <select class="select select-sm js-t-scale">
+              <option value="k" ${tgt.cellsScale === 'k' ? 'selected' : ''}>k (×10³)</option>
+              <option value="e5" ${tgt.cellsScale === 'e5' ? 'selected' : ''}>×10⁵</option>
+              <option value="e6" ${tgt.cellsScale === 'e6' ? 'selected' : ''}>×10⁶</option>
+              <option value="raw" ${tgt.cellsScale === 'raw' ? 'selected' : ''}>${esc(t('unitCells'))}</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-asym">
+          <div class="field-group">
+            <label class="field-label">${esc(t('c2TargetCount'))}</label>
+            <input type="text" inputmode="decimal" class="input js-t-count" value="${esc(tgt.count)}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">${esc(t('c2TargetVol'))}</label>
+            <div class="input-row">
+              <input type="text" inputmode="decimal" class="input js-t-vol" value="${esc(tgt.volVal)}" placeholder="${esc(t('c2TargetVolPlaceholder'))}" />
+              <select class="select select-xs js-t-vol-unit">
+                <option value="uL" ${tgt.volUnit === 'uL' ? 'selected' : ''}>µL</option>
+                <option value="mL" ${tgt.volUnit === 'mL' ? 'selected' : ''}>mL</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+
+  $$('.row-card', list).forEach((card, idx) => {
+    const tgt = state.c2Targets[idx];
+    const sync = () => {
+      tgt.name = $('.js-t-name', card).value;
+      tgt.cellsVal = $('.js-t-cells', card).value;
+      tgt.cellsScale = $('.js-t-scale', card).value;
+      tgt.count = $('.js-t-count', card).value;
+      tgt.volVal = $('.js-t-vol', card).value;
+      tgt.volUnit = $('.js-t-vol-unit', card).value;
+      renderCalc2();
+    };
+    card.addEventListener('input', sync);
+    card.addEventListener('change', sync);
+    const delBtn = $('.js-t-del', card);
+    if (delBtn) {
+      delBtn.addEventListener('click', () => {
+        state.c2Targets.splice(idx, 1);
+        renderC2Targets();
+        renderCalc2();
+      });
+    }
+  });
+}
+
+function renderCalc2() {
+  const host = $('#c2-result');
+  const stockConcPerMl = toConcPerMl($('#c2-conc').value, $('#c2-conc-scale').value);
+  const volRaw = $('#c2-vol').value.trim();
+  const stockVolUl = volRaw === '' ? null : toUl(volRaw, $('#c2-vol-unit').value);
+  const overagePct = state.overages.c2 ?? 0;
+
+  const targets = state.c2Targets.map((tgt) => ({
+    id: tgt.id,
+    name: tgt.name.trim() || t('c2TargetUnnamed'),
+    cellsPerUnit: toCellCount(tgt.cellsVal, tgt.cellsScale),
+    count: tgt.count,
+    volPerUnitUl: tgt.volVal.trim() === '' ? null : toUl(tgt.volVal, tgt.volUnit),
+  }));
+
+  const res = calcCellMultiSplit({ stockConcPerMl, stockVolUl, overagePct, targets });
+  if (!res.ok) return renderErrorCard(host, getErrText(res));
+
+  const hasOverage = res.overagePct > 0;
+  const copyLines = [
+    t('copyTitleC2'),
+    `${t('copyC2Source', { conc: formatConc(stockConcPerMl) })}${stockVolUl ? t('copyC2SourceVol', { vol: formatVolume(stockVolUl) }) : ''}`,
+    ...res.items.map(
+      (it) =>
+        `${t('copyC2Row', { name: it.name, count: `${it.count}${t('res2UnitSuffix')}`, cellVol: formatVolume(it.actual.cellVolUl) })}${
+          it.actual.mediaVolUl !== null ? (it.tooDilute ? t('copyC2RowTooDilute') : t('copyC2RowMedia', { mediaVol: formatVolume(it.actual.mediaVolUl) })) : ''
+        }`
+    ),
+    t('copyC2Total', { vol: formatVolume(res.totals.actualCellVolUl), cells: formatCells(res.totals.actualCells) }),
+    res.totals.remainingCells !== null
+      ? t('copyC2Remain', { cells: formatCells(Math.max(0, res.totals.remainingCells)), vol: formatVolume(Math.max(0, res.totals.remainingVolUl)) })
+      : null,
+  ].filter(Boolean);
+
+  lastResults['cell-split'] = {
+    calcType: 'cell-split',
+    title: getCalcLabel('cell-split'),
+    summaryLines: copyLines.slice(1),
+    copyText: copyLines.join('\n'),
+  };
+
+  host.innerHTML = `
+    <div class="result-card">
+      <div class="result-title">
+        <span>${esc(t('res2Title'))}</span>
+        <span class="badge">${hasOverage ? esc(t('badgeOverage', { pct: res.overagePct })) : esc(t('badgeNet'))}</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box is-primary">
+          <div class="kpi-label">${esc(t('res2TotalCellVol'))}</div>
+          <div class="kpi-value">${formatVolume(res.totals.actualCellVolUl)}</div>
+          ${hasOverage ? `<div class="kpi-sub">${esc(t('res1NetPrefix'))}${formatVolume(res.totals.netCellVolUl)}</div>` : ''}
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">${res.totals.remainingCells !== null ? esc(t('res2Remaining')) : esc(t('res2TotalCells'))}</div>
+          <div class="kpi-value">${res.totals.remainingCells !== null ? formatCells(res.totals.remainingCells) : formatCells(res.totals.actualCells)}</div>
+          ${res.totals.remainingVolUl !== null ? `<div class="kpi-sub">${esc(t('res2RemainingVol', { vol: formatVolume(res.totals.remainingVolUl) }))}</div>` : ''}
+        </div>
+      </div>
+
+      <ul class="detail-list">
+        ${res.items
+          .map(
+            (it) => `
+          <li>
+            <span>${esc(it.name)} × ${formatNumber(it.count, 1)}</span>
+            <strong>${esc(t('res2RowTake', { vol: formatVolume(it.actual.cellVolUl) }))}${
+              it.actual.mediaVolUl !== null ? (it.tooDilute ? esc(t('res2RowTooDilute')) : esc(t('res2RowMedia', { vol: formatVolume(it.actual.mediaVolUl) }))) : ''
+            }</strong>
+          </li>
+        `
+          )
+          .join('')}
+      </ul>
+
+      ${
+        res.warnings.insufficientCells
+          ? `<div class="alert alert-danger"><strong>${esc(t('res1ShortageTitle'))}</strong>${esc(t('res2ShortageBody', { need: formatCells(res.totals.actualCells), avail: formatCells(res.totals.availableCells), short: formatCells(res.warnings.shortageCells) }))}</div>`
+          : ''
+      }
+      ${
+        res.warnings.anyTooDilute
+          ? `<div class="alert alert-warn">${esc(t('res2AnyTooDilute'))}</div>`
+          : ''
+      }
+
+      ${renderResultActionsHtml('cell-split')}
+    </div>
+  `;
+}
+
+// 3. Resuspension
+function syncC3Toggles() {
+  $$('[data-c3-src]').forEach((b) => b.classList.toggle('is-active', b.dataset.c3Src === state.c3Src));
+  $('#c3-src-suspension').classList.toggle('is-hidden', state.c3Src !== 'fromSuspension');
+  $('#c3-src-direct').classList.toggle('is-hidden', state.c3Src !== 'direct');
+
+  $$('[data-c3-tgt]').forEach((b) => b.classList.toggle('is-active', b.dataset.c3Tgt === state.c3Tgt));
+  $('#c3-tgt-pervol').classList.toggle('is-hidden', state.c3Tgt !== 'perVol');
+  $('#c3-tgt-perml').classList.toggle('is-hidden', state.c3Tgt !== 'perMl');
+}
+
+function renderCalc3() {
+  const host = $('#c3-result');
+  const res = calcCellResuspension({
+    sourceMode: state.c3Src,
+    totalCells: toCellCount($('#c3-total-cells').value, $('#c3-total-scale').value),
+    preConcPerMl: toConcPerMl($('#c3-pre-conc').value, $('#c3-pre-conc-scale').value),
+    preVolUl: toUl($('#c3-pre-vol').value, $('#c3-pre-vol-unit').value),
+    targetMode: state.c3Tgt,
+    targetConcPerMl: toConcPerMl($('#c3-target-conc').value, $('#c3-target-conc-scale').value),
+    targetCellsPerBatch: toCellCount($('#c3-batch-cells').value, $('#c3-batch-scale').value),
+    targetBatchVolUl: toUl($('#c3-batch-vol').value, $('#c3-batch-vol-unit').value),
+  });
+  if (!res.ok) return renderErrorCard(host, getErrText(res));
+
+  const copyLines = [
+    t('copyTitleC3'),
+    t('copyC3Total', { cells: formatCells(res.totalCells) }),
+    t('copyC3Target', { conc: formatConc(res.targetConcPerMl) }),
+    t('copyC3Vol', { vol: formatVolume(res.resuspendVolUl) }),
+    res.batchesPossible !== null ? t('copyC3Batches', { n: formatNumber(res.batchesPossible, 2) }) : null,
+  ].filter(Boolean);
+
+  lastResults['cell-resuspend'] = {
+    calcType: 'cell-resuspend',
+    title: getCalcLabel('cell-resuspend'),
+    summaryLines: copyLines.slice(1),
+    copyText: copyLines.join('\n'),
+  };
+
+  host.innerHTML = `
+    <div class="result-card">
+      <div class="result-title"><span>${esc(t('res3Title'))}</span></div>
+      <div class="kpi-grid">
+        <div class="kpi-box is-primary">
+          <div class="kpi-label">${esc(t('res3ResuspendVol'))}</div>
+          <div class="kpi-value">${formatVolume(res.resuspendVolUl)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">${res.batchesPossible !== null ? esc(t('res3Batches')) : esc(t('res3TotalCells'))}</div>
+          <div class="kpi-value">${res.batchesPossible !== null ? esc(t('res3BatchesUnit', { n: formatNumber(res.batchesPossible, 2) })) : formatCells(res.totalCells)}</div>
+        </div>
+      </div>
+      <ul class="detail-list">
+        <li><span>${esc(t('res3TotalCells'))}</span><strong>${formatCells(res.totalCells)}</strong></li>
+        <li><span>${esc(t('res3TargetConc'))}</span><strong>${formatConc(res.targetConcPerMl)}</strong></li>
+      </ul>
+      ${
+        res.warnings.lowVolumeWarning
+          ? `<div class="alert alert-warn">${esc(t('res3LowVolWarn', { vol: formatVolume(res.resuspendVolUl) }))}</div>`
+          : ''
+      }
+      ${renderResultActionsHtml('cell-resuspend')}
+    </div>
+  `;
+}
+
+// 4. Reagent dilution
+function syncR1Toggles() {
+  $$('[data-r1-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.r1Mode === state.r1Mode));
+  $('#r1-conc-fields').classList.toggle('is-hidden', state.r1Mode !== 'conc');
+  $('#r1-fold-fields').classList.toggle('is-hidden', state.r1Mode !== 'fold');
+  $('#r1-ratio-fields').classList.toggle('is-hidden', state.r1Mode !== 'ratio');
+}
+
+function renderCalc4() {
+  const host = $('#r1-result');
+  const overagePct = state.overages.r1 ?? 0;
+  const res = calcReagentDilution({
+    mode: state.r1Mode,
+    targetVolUl: toUl($('#r1-vol').value, $('#r1-vol-unit').value),
+    overagePct,
+    c1: $('#r1-c1').value,
+    c1Unit: $('#r1-c1-unit').value,
+    c2: $('#r1-c2').value,
+    c2Unit: $('#r1-c2-unit').value,
+    stockFold: $('#r1-f1').value,
+    targetFold: $('#r1-f2').value,
+    ratioN: $('#r1-ratio-n').value,
+  });
+  if (!res.ok) return renderErrorCard(host, getErrText(res));
+
+  const hasOverage = res.overagePct > 0;
+  const sd = res.warnings.serialDilution;
+  const copyLines = [
+    t('copyTitleR1'),
+    `${t('copyR1Stock', { vol: formatVolume(res.actual.stockVolUl) })}${hasOverage ? t('copyC1MediaVolOverage', { net: formatVolume(res.net.stockVolUl) }) : ''}`,
+    `${t('copyR1Diluent', { vol: formatVolume(res.actual.diluentVolUl) })}${hasOverage ? t('copyC1MediaVolOverage', { net: formatVolume(res.net.diluentVolUl) }) : ''}`,
+    t('copyR1Total', { vol: formatVolume(res.actual.totalVolUl) }),
+    sd
+      ? t('copyR1Serial', {
+          s1: formatVolume(sd.step1StockVolUl),
+          d1: formatVolume(sd.step1DiluentVolUl),
+          factor: sd.step1Factor,
+          s2: formatVolume(sd.step2StockVolUl),
+          d2: formatVolume(sd.step2DiluentVolUl),
+        })
+      : null,
+  ].filter(Boolean);
+
+  lastResults['reagent-dilution'] = {
+    calcType: 'reagent-dilution',
+    title: getCalcLabel('reagent-dilution'),
+    summaryLines: copyLines.slice(1),
+    copyText: copyLines.join('\n'),
+  };
+
+  host.innerHTML = `
+    <div class="result-card">
+      <div class="result-title">
+        <span>${esc(t('res4Title'))}</span>
+        <span class="badge">${hasOverage ? esc(t('badgeOverage', { pct: res.overagePct })) : esc(t('badgeNet'))}</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box is-primary">
+          <div class="kpi-label">${esc(t('res4StockVol'))}</div>
+          <div class="kpi-value">${formatVolume(res.actual.stockVolUl)}</div>
+          ${hasOverage ? `<div class="kpi-sub">${esc(t('res1NetPrefix'))}${formatVolume(res.net.stockVolUl)}</div>` : ''}
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">${esc(t('res4DiluentVol'))}</div>
+          <div class="kpi-value">${formatVolume(res.actual.diluentVolUl)}</div>
+          ${hasOverage ? `<div class="kpi-sub">${esc(t('res1NetPrefix'))}${formatVolume(res.net.diluentVolUl)}</div>` : ''}
+        </div>
+      </div>
+      <ul class="detail-list">
+        <li><span>${esc(t('res4TotalVol'))}</span><strong>${formatVolume(res.actual.totalVolUl)}</strong></li>
+      </ul>
+      ${
+        res.warnings.microVolumeWarning
+          ? `<div class="alert alert-warn">
+              <strong>${esc(t('res4MicroTitle'))}</strong>${esc(t('res4MicroBody', { vol: formatVolume(res.actual.stockVolUl) }))}
+              ${
+                sd
+                  ? `<br/><strong>${esc(t('res4SerialTitle'))}</strong><br/>${esc(t('res4SerialStep1', { factor: sd.step1Factor, stock: formatVolume(sd.step1StockVolUl), diluent: formatVolume(sd.step1DiluentVolUl) }))}<br/>${esc(t('res4SerialStep2', { stock: formatVolume(sd.step2StockVolUl), diluent: formatVolume(sd.step2DiluentVolUl) }))}`
+                  : ''
+              }
+            </div>`
+          : ''
+      }
+      ${renderResultActionsHtml('reagent-dilution')}
+    </div>
+  `;
+}
+
+// 5. Master Mix
+function syncMmRxnToggle() {
+  $$('[data-mm-rxn]').forEach((b) => b.classList.toggle('is-active', b.dataset.mmRxn === state.mmRxnMode));
+  $('#mm-rxn-direct').classList.toggle('is-hidden', state.mmRxnMode !== 'direct');
+  $('#mm-rxn-grid').classList.toggle('is-hidden', state.mmRxnMode !== 'grid');
+}
+
+function renderMmComponents() {
+  const list = $('#mm-comp-list');
+  list.innerHTML = state.mmComponents
+    .map(
+      (c, idx) => `
+      <div class="row-card" data-comp-idx="${idx}">
+        <div class="row-card-head">
+          <input type="text" class="input js-mm-name" value="${esc(c.name)}" placeholder="${esc(t('mmCompNamePlaceholder'))}" style="min-height:40px;" />
+          ${state.mmComponents.length > 1 ? `<button type="button" class="danger-ghost-btn js-mm-del">${esc(t('btnDelete'))}</button>` : ''}
+        </div>
+        <div class="grid-mm-comp">
+          <div class="field-group">
+            <label class="field-label">${esc(t('mmCompVol'))}</label>
+            <input type="text" inputmode="decimal" class="input js-mm-vol" value="${esc(c.volPerRxnUl)}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">${esc(t('mmCompMode'))}</label>
+            <select class="select js-mm-mix" style="width:100%;">
+              <option value="mix" ${c.inMasterMix ? 'selected' : ''}>${esc(t('mmCompInMix'))}</option>
+              <option value="sep" ${!c.inMasterMix ? 'selected' : ''}>${esc(t('mmCompSeparate'))}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+
+  $$('.row-card', list).forEach((card, idx) => {
+    const c = state.mmComponents[idx];
+    const sync = () => {
+      c.name = $('.js-mm-name', card).value;
+      c.volPerRxnUl = $('.js-mm-vol', card).value;
+      c.inMasterMix = $('.js-mm-mix', card).value === 'mix';
+      renderCalc5();
+    };
+    card.addEventListener('input', sync);
+    card.addEventListener('change', sync);
+    const del = $('.js-mm-del', card);
+    if (del) {
+      del.addEventListener('click', () => {
+        state.mmComponents.splice(idx, 1);
+        renderMmComponents();
+        renderCalc5();
+      });
+    }
+  });
+}
+
+function renderCalc5() {
+  const host = $('#mm-result');
+  const reactions =
+    state.mmRxnMode === 'direct'
+      ? Number($('#mm-reactions').value)
+      : Number($('#mm-samples').value) * Number($('#mm-reps').value);
+  const overagePct = state.overages.mm ?? 10;
+
+  const res = calcMasterMix({
+    reactions,
+    overagePct,
+    components: state.mmComponents.map((c) => ({
+      id: c.id,
+      name: c.name.trim() || t('mmCompUnnamed'),
+      volPerRxnUl: c.volPerRxnUl,
+      inMasterMix: c.inMasterMix,
+    })),
+  });
+  if (!res.ok) return renderErrorCard(host, getErrText(res));
+
+  const hasOverage = res.overagePct > 0;
+  const mixItems = res.items.filter((x) => x.inMasterMix);
+  const sepItems = res.items.filter((x) => !x.inMasterMix);
+
+  const copyLines = [
+    t('copyTitleMM'),
+    t('copyMMRxn', { rxn: formatNumber(res.reactions, 1), pct: res.overagePct, eff: formatNumber(res.effectiveReactions, 2) }),
+    t('copyMMMix', { perWell: formatVolume(res.mixPerRxnUl), total: formatVolume(res.mixActualTotalUl) }),
+    ...mixItems.map((x) => t('copyMMMixItem', { name: x.name, actual: formatVolume(x.actualTotalUl), net: formatVolume(x.netTotalUl) })),
+    ...sepItems.map((x) => t('copyMMSepItem', { name: x.name, perWell: formatVolume(x.volPerRxnUl), actual: formatVolume(x.actualTotalUl) })),
+  ];
+
+  lastResults['master-mix'] = {
+    calcType: 'master-mix',
+    title: getCalcLabel('master-mix'),
+    summaryLines: copyLines.slice(1),
+    copyText: copyLines.join('\n'),
+  };
+
+  host.innerHTML = `
+    <div class="result-card">
+      <div class="result-title">
+        <span>${esc(t('res5Title'))}</span>
+        <span class="badge">${esc(t('res5RxnBadge', { n: formatNumber(res.reactions, 1) }))} ${hasOverage ? `(+${res.overagePct}%)` : ''}</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box is-primary">
+          <div class="kpi-label">${esc(t('res5MixTotal'))}</div>
+          <div class="kpi-value">${formatVolume(res.mixActualTotalUl)}</div>
+          ${hasOverage ? `<div class="kpi-sub">${esc(t('res1NetPrefix'))}${formatVolume(res.mixNetTotalUl)}</div>` : ''}
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">${esc(t('res5MixPerWell'))}</div>
+          <div class="kpi-value">${formatVolume(res.mixPerRxnUl)}</div>
+          <div class="kpi-sub">${esc(t('res5PerWellTotal', { vol: formatVolume(res.totalPerRxnUl) }))}</div>
+        </div>
+      </div>
+
+      <ul class="detail-list">
+        ${mixItems
+          .map(
+            (x) => `
+          <li>
+            <span>${esc(t('res5MixTag'))} ${esc(x.name)} (${formatVolume(x.volPerRxnUl)}${esc(t('res5PerWellSuffix'))})</span>
+            <strong>${formatVolume(x.actualTotalUl)}${hasOverage ? ` <small class="muted-text">${esc(t('res5NetShort', { vol: formatVolume(x.netTotalUl) }))}</small>` : ''}</strong>
+          </li>`
+          )
+          .join('')}
+        ${sepItems
+          .map(
+            (x) => `
+          <li>
+            <span>${esc(t('res5SepTag'))} ${esc(x.name)} (${formatVolume(x.volPerRxnUl)}${esc(t('res5PerWellSuffix'))})</span>
+            <strong>${esc(t('res5SepRef', { vol: formatVolume(x.actualTotalUl) }))}</strong>
+          </li>`
+          )
+          .join('')}
+      </ul>
+
+      ${
+        res.warnings.anyMicroVolume
+          ? `<div class="alert alert-warn">${esc(t('res5MicroWarn'))}</div>`
+          : ''
+      }
+      ${renderResultActionsHtml('master-mix')}
+    </div>
+  `;
+}
+
+function renderActiveCalc() {
+  if (state.calcId === 'cell-dilution') renderCalc1();
+  else if (state.calcId === 'cell-split') renderCalc2();
+  else if (state.calcId === 'cell-resuspend') renderCalc3();
+  else if (state.calcId === 'reagent-dilution') renderCalc4();
+  else if (state.calcId === 'master-mix') renderCalc5();
+}
+
+function captureCurrentTemplateDraft() {
+  if (state.calcId === 'cell-dilution') {
+    return {
+      mode: 'cell',
+      calcId: 'cell-dilution',
+      payload: {
+        targetMode: state.c1Mode,
+        cellsPerWellVal: $('#c1-cells-per-well').value,
+        cellsPerWellScale: $('#c1-cells-scale').value,
+        wells: $('#c1-wells').value,
+        volPerWellUl: $('#c1-vol-per-well').value,
+        targetConcVal: $('#c1-target-conc').value,
+        targetConcScale: $('#c1-target-conc-scale').value,
+        targetVolVal: $('#c1-target-vol').value,
+        targetVolUnit: $('#c1-target-vol-unit').value,
+        overagePct: state.overages.c1 ?? 0,
+      },
+    };
+  }
+  if (state.calcId === 'cell-split') {
+    return {
+      mode: 'cell',
+      calcId: 'cell-split',
+      payload: {
+        overagePct: state.overages.c2 ?? 0,
+        targets: structuredClone(state.c2Targets),
+      },
+    };
+  }
+  if (state.calcId === 'cell-resuspend') {
+    return {
+      mode: 'cell',
+      calcId: 'cell-resuspend',
+      payload: {
+        targetMode: state.c3Tgt,
+        targetCellsVal: $('#c3-batch-cells').value,
+        targetCellsScale: $('#c3-batch-scale').value,
+        targetBatchVolVal: $('#c3-batch-vol').value,
+        targetBatchVolUnit: $('#c3-batch-vol-unit').value,
+        targetConcVal: $('#c3-target-conc').value,
+        targetConcScale: $('#c3-target-conc-scale').value,
+      },
+    };
+  }
+  if (state.calcId === 'reagent-dilution') {
+    return {
+      mode: 'reagent',
+      calcId: 'reagent-dilution',
+      payload: {
+        r1Mode: state.r1Mode,
+        c1: $('#r1-c1').value,
+        c1Unit: $('#r1-c1-unit').value,
+        c2: $('#r1-c2').value,
+        c2Unit: $('#r1-c2-unit').value,
+        stockFold: $('#r1-f1').value,
+        targetFold: $('#r1-f2').value,
+        ratioN: $('#r1-ratio-n').value,
+        volVal: $('#r1-vol').value,
+        volUnit: $('#r1-vol-unit').value,
+        overagePct: state.overages.r1 ?? 0,
+      },
+    };
+  }
+  return {
+    mode: 'reagent',
+    calcId: 'master-mix',
+    payload: {
+      overagePct: state.overages.mm ?? 10,
+      components: structuredClone(state.mmComponents),
+    },
+  };
+}
+
+function applyTemplate(tpl) {
+  const p = tpl.payload || {};
+  if (tpl.calcId === 'cell-dilution') {
+    state.c1Mode = p.targetMode || 'byWell';
+    $$('[data-c1-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.c1Mode === state.c1Mode));
+    $('#c1-by-well-fields').classList.toggle('is-hidden', state.c1Mode !== 'byWell');
+    $('#c1-by-conc-fields').classList.toggle('is-hidden', state.c1Mode !== 'byConc');
+    if (p.cellsPerWellVal !== undefined) $('#c1-cells-per-well').value = p.cellsPerWellVal;
+    if (p.cellsPerWellScale) $('#c1-cells-scale').value = p.cellsPerWellScale;
+    if (p.wells !== undefined) $('#c1-wells').value = p.wells;
+    if (p.volPerWellUl !== undefined) $('#c1-vol-per-well').value = p.volPerWellUl;
+    if (p.targetConcVal !== undefined) $('#c1-target-conc').value = p.targetConcVal;
+    if (p.targetConcScale) $('#c1-target-conc-scale').value = p.targetConcScale;
+    if (p.targetVolVal !== undefined) $('#c1-target-vol').value = p.targetVolVal;
+    if (p.targetVolUnit) $('#c1-target-vol-unit').value = p.targetVolUnit;
+    if (p.overagePct !== undefined) state.overages.c1 = Number(p.overagePct);
+  } else if (tpl.calcId === 'cell-split') {
+    if (Array.isArray(p.targets) && p.targets.length > 0) {
+      state.c2Targets = structuredClone(p.targets);
+      renderC2Targets();
+    }
+    if (p.overagePct !== undefined) state.overages.c2 = Number(p.overagePct);
+  } else if (tpl.calcId === 'cell-resuspend') {
+    state.c3Tgt = p.targetMode || 'perVol';
+    if (p.targetCellsVal !== undefined) $('#c3-batch-cells').value = p.targetCellsVal;
+    if (p.targetCellsScale) $('#c3-batch-scale').value = p.targetCellsScale;
+    if (p.targetBatchVolVal !== undefined) $('#c3-batch-vol').value = p.targetBatchVolVal;
+    if (p.targetBatchVolUnit) $('#c3-batch-vol-unit').value = p.targetBatchVolUnit;
+    if (p.targetConcVal !== undefined) $('#c3-target-conc').value = p.targetConcVal;
+    if (p.targetConcScale) $('#c3-target-conc-scale').value = p.targetConcScale;
+    syncC3Toggles();
+  } else if (tpl.calcId === 'reagent-dilution') {
+    state.r1Mode = p.r1Mode || 'conc';
+    if (p.c1 !== undefined) $('#r1-c1').value = p.c1;
+    if (p.c1Unit) $('#r1-c1-unit').value = p.c1Unit;
+    if (p.c2 !== undefined) $('#r1-c2').value = p.c2;
+    if (p.c2Unit) $('#r1-c2-unit').value = p.c2Unit;
+    if (p.stockFold !== undefined) $('#r1-f1').value = p.stockFold;
+    if (p.targetFold !== undefined) $('#r1-f2').value = p.targetFold;
+    if (p.ratioN !== undefined) $('#r1-ratio-n').value = p.ratioN;
+    if (p.volVal !== undefined) $('#r1-vol').value = p.volVal;
+    if (p.volUnit) $('#r1-vol-unit').value = p.volUnit;
+    if (p.overagePct !== undefined) state.overages.r1 = Number(p.overagePct);
+    syncR1Toggles();
+  } else if (tpl.calcId === 'master-mix') {
+    if (Array.isArray(p.components) && p.components.length > 0) {
+      state.mmComponents = p.components.map((c, i) => ({
+        id: c.id || `m-${Date.now()}-${i}`,
+        name: c.name || '',
+        volPerRxnUl: String(c.volPerRxnUl ?? ''),
+        inMasterMix: c.inMasterMix !== false,
+      }));
+      renderMmComponents();
+    }
+    if (p.overagePct !== undefined) state.overages.mm = Number(p.overagePct);
+  }
+  renderOverageBars();
+  setCalc(tpl.calcId);
+  setTab('calc');
+  showToast(t('tplAppliedToast', { name: getTplName(tpl) }));
+}
+
+function openTemplateEditor(tpl = null) {
+  const host = $('#tpl-editor-host');
+  const isNew = !tpl;
+  const draft = tpl
+    ? { ...tpl, name: getTplName(tpl), description: getTplDesc(tpl) }
+    : {
+        id: null,
+        name: '',
+        description: '',
+        ...captureCurrentTemplateDraft(),
+      };
+
+  host.innerHTML = `
+    <div class="card" style="border-color: var(--accent);">
+      <div class="card-head">
+        <h2>${esc(isNew ? t('tplEdNewTitle') : t('tplEdEditTitle'))}</h2>
+        <button type="button" id="tpl-ed-cancel" class="ghost-btn">${esc(t('tplEdCancel'))}</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="tpl-ed-name">${esc(t('tplEdName'))}</label>
+        <input id="tpl-ed-name" class="input" type="text" value="${esc(draft.name)}" placeholder="${esc(t('tplEdNamePlaceholder'))}" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="tpl-ed-calc">${esc(t('tplEdCalc'))}</label>
+        <select id="tpl-ed-calc" class="select" style="width:100%;">
+          ${Object.entries(CALC_META)
+            .map(([id, m]) => `<option value="${id}" ${draft.calcId === id ? 'selected' : ''}>${esc(t(m.labelKey))}</option>`)
+            .join('')}
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="tpl-ed-desc">${esc(t('tplEdDesc'))}</label>
+        <input id="tpl-ed-desc" class="input" type="text" value="${esc(draft.description)}" placeholder="${esc(t('tplEdDescPlaceholder'))}" />
+      </div>
+      <button type="button" id="tpl-ed-save" class="primary-btn" style="width:100%;">${esc(t('tplEdSave'))}</button>
+    </div>
+  `;
+
+  $('#tpl-ed-cancel', host).addEventListener('click', () => {
+    host.innerHTML = '';
+  });
+
+  $('#tpl-ed-save', host).addEventListener('click', () => {
+    const name = $('#tpl-ed-name', host).value.trim();
+    if (!name) return showToast(t('tplNeedName'));
+    const calcId = $('#tpl-ed-calc', host).value;
+    const mode = CALC_META[calcId]?.mode || 'cell';
+    const description = $('#tpl-ed-desc', host).value.trim() || t('tplDefaultDesc', { label: getCalcLabel(calcId) });
+    const payload =
+      tpl && tpl.calcId === calcId
+        ? tpl.payload
+        : calcId === state.calcId
+          ? captureCurrentTemplateDraft().payload
+          : {};
+
+    // Clear nameKey/descKey once user edits or creates custom text
+    upsertTemplate({ id: draft.id, name, mode, calcId, description, payload });
+    host.innerHTML = '';
+    renderTemplates();
+    showToast(isNew ? t('tplCreatedToast') : t('tplUpdatedToast'));
+  });
+}
+
+function renderTemplates() {
+  const list = loadTemplates();
+  const host = $('#tpl-list');
+  if (list.length === 0) {
+    host.innerHTML = `<div class="card"><p class="muted-text">${esc(t('tplEmpty'))}</p></div>`;
+    return;
+  }
+
+  host.innerHTML = list
+    .map(
+      (tpl) => `
+      <div class="card" data-tpl-id="${esc(tpl.id)}">
+        <div class="row-card-head">
+          <strong>${esc(getTplName(tpl))}</strong>
+          <span class="badge ${tpl.mode === 'reagent' ? 'badge-reagent' : 'badge-cell'}">${esc(getCalcLabel(tpl.calcId))}</span>
+        </div>
+        <p class="muted-text">${esc(getTplDesc(tpl))}</p>
+        <div class="card-actions">
+          <button type="button" class="primary-btn js-tpl-apply">${esc(t('tplApply'))}</button>
+          <button type="button" class="secondary-btn js-tpl-edit">${esc(t('tplEdit'))}</button>
+          <button type="button" class="ghost-btn js-tpl-dup">${esc(t('tplCopy'))}</button>
+          <button type="button" class="danger-ghost-btn js-tpl-del">${esc(t('btnDelete'))}</button>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+
+  $$('[data-tpl-id]', host).forEach((card) => {
+    const tpl = list.find((x) => x.id === card.dataset.tplId);
+    if (!tpl) return;
+    $('.js-tpl-apply', card).addEventListener('click', () => applyTemplate(tpl));
+    $('.js-tpl-edit', card).addEventListener('click', () => openTemplateEditor(tpl));
+    $('.js-tpl-dup', card).addEventListener('click', () => {
+      upsertTemplate({
+        ...tpl,
+        id: null,
+        nameKey: undefined,
+        descKey: undefined,
+        name: `${getTplName(tpl)}${t('tplDupSuffix')}`,
+        description: getTplDesc(tpl),
+        payload: structuredClone(tpl.payload),
+      });
+      renderTemplates();
+      showToast(t('tplDupToast'));
+    });
+    $('.js-tpl-del', card).addEventListener('click', () => {
+      deleteTemplate(tpl.id);
+      renderTemplates();
+      showToast(t('tplDelToast'));
+    });
+  });
+}
+
+function formatTime(iso) {
+  try {
+    const d = new Date(iso);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getMonth() + 1}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  } catch {
+    return iso || '';
+  }
+}
+
+function renderHistory() {
+  const list = loadHistory();
+  const host = $('#hist-list');
+  if (list.length === 0) {
+    host.innerHTML = `<div class="card"><p class="muted-text">${esc(t('histEmpty'))}</p></div>`;
+    return;
+  }
+
+  host.innerHTML = list
+    .map(
+      (h) => `
+      <div class="card" data-hist-id="${esc(h.id)}">
+        <div class="row-card-head">
+          <strong>${esc(h.calcType && CALC_META[h.calcType] ? getCalcLabel(h.calcType) : h.title)}</strong>
+          <span class="muted-text">${esc(formatTime(h.createdAt))}</span>
+        </div>
+        ${h.note ? `<div style="margin-bottom:6px;"><span class="badge">${esc(t('histNotePrefix'))}${esc(h.note)}</span></div>` : ''}
+        <div class="muted-text" style="white-space:pre-line;color:var(--ink);font-size:14px;">${esc((h.summaryLines || []).join('\n'))}</div>
+        <div class="card-actions">
+          <button type="button" class="secondary-btn js-hist-copy">${esc(t('histCopyOne'))}</button>
+          <button type="button" class="danger-ghost-btn js-hist-del">${esc(t('btnDelete'))}</button>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+
+  $$('[data-hist-id]', host).forEach((card) => {
+    const item = list.find((x) => x.id === card.dataset.histId);
+    if (!item) return;
+    $('.js-hist-copy', card).addEventListener('click', async () => {
+      const ok = await copyToClipboard(item.copyText || (item.summaryLines || []).join('\n'));
+      showToast(ok ? t('histCopiedToast') : t('histCopyFailToast'));
+    });
+    $('.js-hist-del', card).addEventListener('click', () => {
+      deleteHistoryEntry(item.id);
+      renderHistory();
+      showToast(t('histDelToast'));
+    });
+  });
+}
+
+function refreshAllUiLanguage() {
+  applyStaticI18n();
+  renderHemoDrawers();
+  renderOverageBars();
+  renderC2Targets();
+  renderMmComponents();
+  renderActiveCalc();
+  if (state.tab === 'templates') renderTemplates();
+  if (state.tab === 'history') renderHistory();
+  if ($('#tpl-editor-host').innerHTML.trim() !== '') $('#tpl-editor-host').innerHTML = '';
+}
+
+function persistState() {
+  saveUiState({
+    mode: state.mode,
+    calcId: state.calcId,
+    overages: state.overages,
+  });
+}
+
+function bindEvents() {
+  $('#lang-toggle-btn').addEventListener('click', () => {
+    const next = getLang() === 'zh' ? 'en' : 'zh';
+    setLang(next);
+    refreshAllUiLanguage();
+    showToast(t('langSwitchedToast'));
+  });
+
+  $$('[data-mode-btn]').forEach((btn) =>
+    btn.addEventListener('click', () => setMode(btn.dataset.modeBtn))
+  );
+  $$('.sub-btn').forEach((btn) =>
+    btn.addEventListener('click', () => setCalc(btn.dataset.calc))
+  );
+  $$('.nav-btn').forEach((btn) =>
+    btn.addEventListener('click', () => setTab(btn.dataset.tab))
+  );
+
+  // Hemo toggles
+  $$('.js-toggle-hemo').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      $(`#${btn.dataset.target}`).classList.toggle('is-hidden');
+    })
+  );
+
+  // Overage bar delegation
+  document.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-ov-owner]');
+    if (!chip) return;
+    const owner = chip.dataset.ovOwner;
+    state.overages[owner] = Number(chip.dataset.ovVal);
+    renderOverageBars();
+    renderActiveCalc();
+    persistState();
+  });
+
+  document.addEventListener('input', (e) => {
+    const custom = e.target.closest('[data-ov-custom]');
+    if (!custom) return;
+    const owner = custom.dataset.ovCustom;
+    const val = custom.value.trim();
+    if (val === '') return;
+    const n = Number(val);
+    if (Number.isFinite(n) && n >= 0) {
+      state.overages[owner] = n;
+      $$(`.chip-btn[data-ov-owner="${owner}"]`).forEach((b) => b.classList.remove('is-active'));
+      renderActiveCalc();
+      persistState();
+    }
+  });
+
+  // Calc 1 toggles & inputs
+  $$('[data-c1-mode]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.c1Mode = btn.dataset.c1Mode;
+      $$('[data-c1-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.c1Mode === state.c1Mode));
+      $('#c1-by-well-fields').classList.toggle('is-hidden', state.c1Mode !== 'byWell');
+      $('#c1-by-conc-fields').classList.toggle('is-hidden', state.c1Mode !== 'byConc');
+      renderCalc1();
+    })
+  );
+  $('#calc-cell-dilution').addEventListener('input', (e) => {
+    if (!e.target.closest('.js-note-input') && !e.target.closest('.hemo-drawer')) renderCalc1();
+  });
+  $('#calc-cell-dilution').addEventListener('change', (e) => {
+    if (!e.target.closest('.hemo-drawer')) renderCalc1();
+  });
+
+  // Calc 2
+  $('#c2-add-target').addEventListener('click', () => {
+    state.c2Targets.push({
+      id: `t-${Date.now()}`,
+      name: t('c2TargetDefaultName', { n: state.c2Targets.length + 1 }),
+      cellsVal: '20',
+      cellsScale: 'k',
+      count: '1',
+      volVal: '',
+      volUnit: 'uL',
+    });
+    renderC2Targets();
+    renderCalc2();
+  });
+  ['#c2-conc', '#c2-conc-scale', '#c2-vol', '#c2-vol-unit'].forEach((sel) => {
+    $(sel).addEventListener('input', renderCalc2);
+    $(sel).addEventListener('change', renderCalc2);
+  });
+
+  // Calc 3
+  $$('[data-c3-src]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.c3Src = btn.dataset.c3Src;
+      syncC3Toggles();
+      renderCalc3();
+    })
+  );
+  $$('[data-c3-tgt]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.c3Tgt = btn.dataset.c3Tgt;
+      syncC3Toggles();
+      renderCalc3();
+    })
+  );
+  $('#calc-cell-resuspend').addEventListener('input', (e) => {
+    if (!e.target.closest('.js-note-input')) renderCalc3();
+  });
+  $('#calc-cell-resuspend').addEventListener('change', renderCalc3);
+
+  // Calc 4
+  $$('[data-r1-mode]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.r1Mode = btn.dataset.r1Mode;
+      syncR1Toggles();
+      renderCalc4();
+    })
+  );
+  $('#calc-reagent-dilution').addEventListener('input', (e) => {
+    if (!e.target.closest('.js-note-input')) renderCalc4();
+  });
+  $('#calc-reagent-dilution').addEventListener('change', renderCalc4);
+
+  // Calc 5
+  $$('[data-mm-rxn]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.mmRxnMode = btn.dataset.mmRxn;
+      syncMmRxnToggle();
+      renderCalc5();
+    })
+  );
+  $('#mm-add-comp').addEventListener('click', () => {
+    state.mmComponents.push({
+      id: `m-${Date.now()}`,
+      name: t('mmCompDefaultName', { n: state.mmComponents.length + 1 }),
+      volPerRxnUl: '1.0',
+      inMasterMix: true,
+    });
+    renderMmComponents();
+    renderCalc5();
+  });
+  ['#mm-reactions', '#mm-samples', '#mm-reps'].forEach((sel) => {
+    $(sel).addEventListener('input', renderCalc5);
+  });
+
+  // Result action buttons (delegation)
+  document.addEventListener('click', async (e) => {
+    const saveBtn = e.target.closest('.js-save-hist');
+    if (saveBtn) {
+      const calcId = saveBtn.dataset.calcId;
+      const item = lastResults[calcId];
+      if (!item) return;
+      const noteInput = $(`.js-note-input[data-note-for="${calcId}"]`);
+      const note = noteInput ? noteInput.value.trim() : '';
+      const copyText = note ? `${item.copyText}\n${t('copyNoteLine', { note })}` : item.copyText;
+      addHistoryEntry({
+        calcType: item.calcType,
+        title: item.title,
+        note,
+        summaryLines: item.summaryLines,
+        copyText,
+      });
+      showToast(t('histSavedToast'));
+      return;
+    }
+
+    const copyBtn = e.target.closest('.js-copy-res');
+    if (copyBtn) {
+      const calcId = copyBtn.dataset.calcId;
+      const item = lastResults[calcId];
+      if (!item) return;
+      const noteInput = $(`.js-note-input[data-note-for="${calcId}"]`);
+      const note = noteInput ? noteInput.value.trim() : '';
+      const copyText = note ? `${item.copyText}\n${t('copyNoteLine', { note })}` : item.copyText;
+      const ok = await copyToClipboard(copyText);
+      showToast(ok ? t('histCopiedToast') : t('histCopyFailToast'));
+      return;
+    }
+
+    const tplBtn = e.target.closest('.js-save-tpl');
+    if (tplBtn) {
+      setTab('templates');
+      openTemplateEditor(null);
+      const nameInput = $('#tpl-ed-name');
+      if (nameInput) nameInput.focus();
+    }
+  });
+
+  // Templates & History toolbars
+  $('#tpl-new-btn').addEventListener('click', () => openTemplateEditor(null));
+  $('#hist-export-btn').addEventListener('click', () => {
+    exportBackup((ok, msg) => showToast(msg));
+  });
+  $('#hist-import-btn').addEventListener('click', () => {
+    triggerImportBackup((ok, msg) => {
+      showToast(msg);
+      if (ok) {
+        renderHistory();
+        renderTemplates();
+      }
+    });
+  });
+  $('#hist-clear-btn').addEventListener('click', () => {
+    if (!state.clearConfirm) {
+      state.clearConfirm = true;
+      $('#hist-clear-btn').textContent = t('histClearConfirm');
+      setTimeout(() => {
+        state.clearConfirm = false;
+        $('#hist-clear-btn').textContent = t('histClear');
+      }, 3000);
+      return;
+    }
+    state.clearConfirm = false;
+    $('#hist-clear-btn').textContent = t('histClear');
+    clearHistory();
+    renderHistory();
+    showToast(t('histClearedToast'));
+  });
+}
+
+function init() {
+  const saved = loadUiState();
+  if (saved?.overages) Object.assign(state.overages, saved.overages);
+
+  applyStaticI18n();
+  renderHemoDrawers();
+  renderOverageBars();
+  renderC2Targets();
+  renderMmComponents();
+  syncC3Toggles();
+  syncR1Toggles();
+  syncMmRxnToggle();
+  bindEvents();
+
+  if (saved?.calcId && CALC_META[saved.calcId]) {
+    setCalc(saved.calcId);
+  } else {
+    setMode('cell');
+    setCalc('cell-dilution');
+  }
+
+  if (location.protocol.startsWith('http') && !window.AndroidBridge && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
+
+init();
+
+})();
+
+</script>
+</body>
+</html>

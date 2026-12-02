@@ -138,5 +138,59 @@
       "description": "A local-first desktop app and Chrome extension for saving full job ads offline (Seek, LinkedIn, Indeed, Trade Me), tracking applications, managing CV versions, and collaborating with local AI tools.",
       "prompt": "Build a local-first job hunting dashboard and Chrome extension to archive full job listings offline, track applications on a Kanban board, manage CV versions, and connect with local AI tools."
     }
+  },
+  {
+    "id": "zotero-remind-me",
+    "slot": "06",
+    "featured": false,
+    "title": "RemindMe · Zotero 悬停论文速览",
+    "shortTitle": "RemindMe",
+    "subtitle": "不用点开条目，悬停即看 Zotero 论文笔记",
+    "description": "Zotero 7+ 学术插件：鼠标悬停在文献条目上即可弹出轻卡片，分「简述」「创新点」「局限性」三栏展示与就地编辑笔记，并支持 AI 基于摘要和 PDF 全文起草、润色与批量生成。",
+    "category": "app",
+    "categoryLabel": "学术工具",
+    "controls": "悬停预览 / 双击编辑",
+    "author": "BeichenZhao",
+    "model": "Vibecoding · Zotero Plugin",
+    "prompt": "做一个 Zotero 7+ 插件：鼠标悬停在文献上自动弹出简述、创新点与局限性三栏笔记卡片，支持 AI 读 PDF 起草、润色和批量生成，并将笔记原生存在 Extra 字段里。",
+    "url": "./demos/zotero-remind-me.html",
+    "repoUrl": "https://github.com/BeichenZhao/zotero-remind-me",
+    "image": "./assets/previews/zotero-remind-me.png",
+    "preview": "pulse",
+    "en": {
+      "title": "RemindMe · Zotero Hover Summary",
+      "shortTitle": "RemindMe",
+      "categoryLabel": "Research Tool",
+      "controls": "Hover Preview / In-Place Edit",
+      "description": "A Zotero 7+ plugin that pops up a 3-tab hover card (Brief, Novelty, Limitation) over any paper in your library, with in-place editing, AI drafting/rephrasing from abstracts & PDFs, and native Extra-field sync.",
+      "prompt": "Build a Zotero 7+ plugin that shows a hover card with Brief, Novelty, and Limitation notes for every paper, supporting AI drafting from PDFs and native Zotero Extra-field storage."
+    }
+  },
+  {
+    "id": "labcalc",
+    "slot": "07",
+    "featured": false,
+    "title": "LabCalc · 离线实验计算器",
+    "shortTitle": "LabCalc",
+    "subtitle": "细胞培养与湿实验试剂纯离线计算工具",
+    "description": "面向细胞房与湿实验的纯离线、中英双语计算器（单文件 Web + 离线安卓 APK），涵盖细胞稀释铺板、血球计数板换算、一管多分配、离心重悬、通用浓度/倍数/比例稀释与 Master Mix 配液。",
+    "category": "app",
+    "categoryLabel": "实验工具",
+    "controls": "表单计算 / 模板与历史",
+    "author": "xxmynz",
+    "model": "Vibecoding · Offline Web & APK",
+    "prompt": "做一个零网络权限、戴手套也能单手操作的细胞培养与试剂配液离线计算器，支持铺板稀释、多管分配、离心重悬、两步梯度稀释与 Master Mix 计算，同时交付单文件网页版和安卓 APK。",
+    "url": "./demos/labcalc.html",
+    "repoUrl": "https://github.com/xxmynz/LabCalc",
+    "image": "./assets/previews/labcalc.png",
+    "preview": "chrono",
+    "en": {
+      "title": "LabCalc · Offline Lab Calculator",
+      "shortTitle": "LabCalc",
+      "categoryLabel": "Lab Tool",
+      "controls": "Calculators / Templates",
+      "description": "An offline-first, bilingual wet-lab calculator (single-file Web + zero-network Android APK) for cell dilution/seeding, hemocytometer conversion, multi-split, resuspension, general dilution, and Master Mix.",
+      "prompt": "Build a 100% offline, glove-friendly cell culture and reagent calculator covering seeding, multi-split, resuspension, 2-step serial dilution, and Master Mix as both a single-file web app and Android APK."
+    }
   }
 ]
