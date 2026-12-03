@@ -1,0 +1,53 @@
+[
+  {
+    "id": "opengame",
+    "category": "tool",
+    "categoryLabel": "Agent 工作台",
+    "title": "OpenGame",
+    "description": "开源本地工作空间与 Harness，将 Claude Code、Codex、DeepSeek 等编程 Agent 变为全栈 AI 游戏工作室，内置 2D/3D/WebGL 小游戏模板、MCP 工具与自动试玩验证。",
+    "source": "GitHub",
+    "author": "nexu-io",
+    "url": "https://github.com/nexu-io/opengame",
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "OpenGame",
+      "categoryLabel": "Agent Harness",
+      "description": "Open-source local workspace and harness turning coding agents (Claude Code, Codex, DeepSeek) into a full-stack AI game studio for 2D/3D/WebGL mini-games, with templates, MCP tools, and automated playtest verification."
+    }
+  },
+  {
+    "id": "ohmygame",
+    "category": "tool",
+    "categoryLabel": "AI 游戏工作室",
+    "title": "OhMyGame",
+    "description": "开源本地优先的「一人 AI 游戏工作室」桌面端应用，提供融合设计文档、2D/3D 美术、音频与代码的统一画布，支持 BYOK Agent、可视化试玩测试以及 Godot/Unity/Unreal/Blender 插件。",
+    "source": "GitHub",
+    "author": "WhiteTowerAI",
+    "url": "https://github.com/WhiteTowerAI/ohmygame",
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "OhMyGame",
+      "categoryLabel": "AI Game Studio",
+      "description": "Open-source local-first desktop app (\"one-person AI game studio\") featuring a unified canvas for design docs, 2D/3D art, audio, and code, with BYOK agents, visual playtesting, and Godot/Unity/Unreal/Blender plugins."
+    }
+  },
+  {
+    "id": "little-prince-3d-ai-workflow",
+    "category": "tutorial",
+    "categoryLabel": "3D 工作流",
+    "title": "用 AI 工作流从零打造《小王子》3D 互动探索游戏",
+    "description": "一步步拆解如何结合 Opus、Tripo、Blender 与 Unity 搭建可互动的《小王子》3D 探索游戏，涵盖 3D 资产生成、场景整合与完整 AI 辅助开发工作流。",
+    "source": "X",
+    "author": "@Saccc_c",
+    "url": "https://x.com/saccc_c/status/2110694725640474759",
+    "image": "",
+    "preview": "guide",
+    "en": {
+      "title": "Build a 3D 'The Little Prince' Game with AI Workflow",
+      "categoryLabel": "3D Workflow",
+      "description": "Step-by-step AI workflow tutorial for building an interactive 3D The Little Prince exploration game using Opus, Tripo, Blender, and Unity."
+    }
+  }
+]

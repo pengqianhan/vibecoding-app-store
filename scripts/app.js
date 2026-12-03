@@ -1,7 +1,12 @@
 const I18N = {
   zh: {
     pageTitle: 'vibe — Vibecoding 应用与游戏商店',
+    pageTitleTools: '开发工具 — vibe',
+    pageTitleTutorials: '教程 — vibe',
+    pageTitleSubmit: '提交作品 — vibe',
     navStore: '应用商店',
+    navTools: '开发工具',
+    navTutorials: '教程',
     navSubmit: '提交作品',
     themeLight: '浅色',
     themeDark: '深色',
@@ -18,24 +23,42 @@ const I18N = {
     catWorld: '3D 世界',
     catApp: '应用',
     searchPlaceholder: '搜索应用或游戏...',
+    toolsKicker: 'DEV TOOLS',
+    toolsHeading: '开发工具',
+    toolsLead: '精选面向 Vibecoding 与 AI 游戏/应用开发的开源工具、工作区与 Agent 框架，点击直达项目主页。',
+    toolsSearchPlaceholder: '搜索开发工具...',
+    tutorialsKicker: 'TUTORIALS',
+    tutorialsHeading: '教程',
+    tutorialsLead: '收录高质量的 Vibecoding 实战工作流、AI 游戏制作复盘与社区热门教程，点击直接阅读原帖。',
+    tutorialsSearchPlaceholder: '搜索教程...',
+    submitKicker: 'CONTRIBUTE',
     submitHeading: '上架你的 Vibecoding 作品',
-    submitDesc: '支持任意 Coding Agent 自动提交（Claude Code、Codex、Antigravity、Cursor、Gemini CLI 等），也可以手动改 JSON 提 PR。',
-    step1: 'Clone 本仓库（内置 <code>.agents/skills/submit-app</code> 与 <code>AGENTS.md</code>），或运行右侧命令安装技能。',
-    step2: '把你的在线 URL（或单文件 HTML）交给 Agent，它会自动截预览图、更新 <code>data/apps.json</code> 并本地校验。',
+    submitDesc: '支持任意 Coding Agent 自动提交应用、开发工具或教程（Claude Code、Codex、Antigravity、Cursor、Gemini CLI 等），也可以手动改 JSON 提 PR。',
+    step1: 'Clone 本仓库（内置 <code>submit-app</code> 与 <code>submit-resource</code> 技能），或运行右侧命令安装对应技能。',
+    step2: '把你的作品 URL（或单文件 HTML）交给 <code>submit-app</code>，或把开发工具/教程链接交给 <code>submit-resource</code>，Agent 会自动更新清单并本地校验。',
     step3: 'Agent 自动提交 Pull Request 到 <code>main</code> 分支，合并后即上线展示。',
     codeWellTitle: 'Coding Agent 一键提交',
     copyBtn: '复制命令',
     copiedBtn: '已复制',
-    snippet: '# 1. 安装提交技能（或直接 clone 仓库自动识别）\nnpx skills add pengqianhan/vibecoding-app-store --skill submit-app\n\n# 2. 对你的任意 Coding Agent 说：\n使用 submit-app 把 https://your-app.com 提交到 vibe app store',
+    snippet: '# 1. 安装提交技能（应用用 submit-app，工具/教程用 submit-resource）\nnpx skills add pengqianhan/vibecoding-app-store --skill submit-app\nnpx skills add pengqianhan/vibecoding-app-store --skill submit-resource\n\n# 2. 对你的任意 Coding Agent 说：\n使用 submit-app 把 https://your-app.com 提交到 vibe app store\n# 或：使用 submit-resource 把 https://github.com/org/repo 提交到 vibe app store',
     launchCta: '启动 →',
+    toolCta: '查看仓库 ↗',
+    tutorialCta: '阅读教程 ↗',
     openExternal: '新窗口打开',
     closeBtn: '关闭',
     emptyState: '没有找到匹配的应用或游戏，试试清空筛选条件。',
+    emptyTools: '没有找到匹配的开发工具，试试更换搜索关键词。',
+    emptyTutorials: '没有找到匹配的教程，试试更换搜索关键词。',
     loadError: '加载 data/apps.json 失败，请通过本地服务器或在线地址访问。',
   },
   en: {
     pageTitle: 'vibe — Vibecoding App Store',
+    pageTitleTools: 'Dev Tools — vibe',
+    pageTitleTutorials: 'Tutorials — vibe',
+    pageTitleSubmit: 'Submit — vibe',
     navStore: 'Store',
+    navTools: 'Dev Tools',
+    navTutorials: 'Tutorials',
     navSubmit: 'Submit',
     themeLight: 'Light',
     themeDark: 'Dark',
@@ -52,19 +75,32 @@ const I18N = {
     catWorld: '3D Worlds',
     catApp: 'Apps',
     searchPlaceholder: 'Search apps or games...',
+    toolsKicker: 'DEV TOOLS',
+    toolsHeading: 'Dev Tools',
+    toolsLead: 'Curated open-source tools, workspaces, and agent harnesses for vibecoding games and apps. Click any card to open the repo.',
+    toolsSearchPlaceholder: 'Search dev tools...',
+    tutorialsKicker: 'TUTORIALS',
+    tutorialsHeading: 'Tutorials',
+    tutorialsLead: 'Hands-on vibecoding workflows, AI game-dev breakdowns, and community guides. Click any card to read the original post.',
+    tutorialsSearchPlaceholder: 'Search tutorials...',
+    submitKicker: 'CONTRIBUTE',
     submitHeading: 'Submit your vibecoded work',
-    submitDesc: 'Submit automatically with any coding agent (Claude Code, Codex, Antigravity, Cursor, Gemini CLI), or open a manual PR.',
-    step1: 'Clone this repo (with built-in <code>.agents/skills/submit-app</code> and <code>AGENTS.md</code>), or install the skill using the command on the right.',
-    step2: 'Give your agent a live URL (or single-file HTML) — it captures a preview, updates <code>data/apps.json</code>, and verifies locally.',
+    submitDesc: 'Submit apps, dev tools, or tutorials automatically with any coding agent (Claude Code, Codex, Antigravity, Cursor, Gemini CLI), or open a manual PR.',
+    step1: 'Clone this repo (with built-in <code>submit-app</code> and <code>submit-resource</code> skills), or install the skill you need using the command on the right.',
+    step2: 'Give a live app URL (or single-file HTML) to <code>submit-app</code>, or a dev tool/tutorial link to <code>submit-resource</code> — your agent updates the manifest and verifies locally.',
     step3: 'Your agent opens a Pull Request to <code>main</code>. Once merged, it deploys automatically.',
     codeWellTitle: 'Submit with any Coding Agent',
     copyBtn: 'Copy',
     copiedBtn: 'Copied',
-    snippet: '# 1. Install the submission skill (or clone the repo directly)\nnpx skills add pengqianhan/vibecoding-app-store --skill submit-app\n\n# 2. Tell your coding agent:\nUse submit-app to submit https://your-app.com to the vibe app store',
+    snippet: '# 1. Install submission skills (submit-app for apps, submit-resource for tools/tutorials)\nnpx skills add pengqianhan/vibecoding-app-store --skill submit-app\nnpx skills add pengqianhan/vibecoding-app-store --skill submit-resource\n\n# 2. Tell your coding agent:\nUse submit-app to submit https://your-app.com to the vibe app store\n# Or: Use submit-resource to submit https://github.com/org/repo to the vibe app store',
     launchCta: 'Launch →',
+    toolCta: 'Open Repo ↗',
+    tutorialCta: 'Read Guide ↗',
     openExternal: 'Open in new tab',
     closeBtn: 'Close',
     emptyState: 'No matching apps or games found. Try clearing your filters.',
+    emptyTools: 'No matching dev tools found. Try a different search query.',
+    emptyTutorials: 'No matching tutorials found. Try a different search query.',
     loadError: 'Failed to load data/apps.json. Please serve over HTTP.',
   },
 };
@@ -77,14 +113,26 @@ function detectInitialLang() {
   return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
 }
 
+const VALID_PAGES = new Set(['store', 'tools', 'tutorials', 'submit']);
+
+function getPageFromHash() {
+  const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+  if (VALID_PAGES.has(raw)) return raw;
+  return 'store';
+}
+
 const state = {
   lang: detectInitialLang(),
+  page: getPageFromHash(),
   apps: [],
+  resources: [],
   featured: [],
   activeFeaturedIdx: 0,
   rotorAngle: 0,
   category: 'all',
   query: '',
+  toolsQuery: '',
+  tutorialsQuery: '',
   sfxEnabled: true,
 };
 
@@ -95,6 +143,15 @@ function t(key) {
 function appField(app, field) {
   if (state.lang === 'en' && app.en && app.en[field]) return app.en[field];
   return app[field] || '';
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 // Elements
@@ -114,9 +171,16 @@ const deckLaunch = document.getElementById('deckLaunch');
 const deckPrev = document.getElementById('deckPrev');
 const deckNext = document.getElementById('deckNext');
 
+const pageViews = [...document.querySelectorAll('[data-page]')];
+const pageNavLinks = [...document.querySelectorAll('.nav-link[data-page-link]')];
+const allPageLinks = [...document.querySelectorAll('[data-page-link]')];
 const tabButtons = [...document.querySelectorAll('[data-category]')];
 const searchInput = document.getElementById('searchInput');
 const appGrid = document.getElementById('appGrid');
+const toolsSearchInput = document.getElementById('toolsSearchInput');
+const toolsGrid = document.getElementById('toolsGrid');
+const tutorialsSearchInput = document.getElementById('tutorialsSearchInput');
+const tutorialsGrid = document.getElementById('tutorialsGrid');
 const copySnippet = document.getElementById('copySnippet');
 const jsonSnippet = document.getElementById('jsonSnippet');
 
@@ -287,9 +351,41 @@ dialog.addEventListener('close', () => {
   dialogFrame.src = 'about:blank';
 });
 
+function updateDocumentTitle() {
+  if (state.page === 'tools') {
+    document.title = t('pageTitleTools');
+  } else if (state.page === 'tutorials') {
+    document.title = t('pageTitleTutorials');
+  } else if (state.page === 'submit') {
+    document.title = t('pageTitleSubmit');
+  } else {
+    document.title = t('pageTitle');
+  }
+}
+
+function setActivePage(page, { scrollTop = true } = {}) {
+  const target = VALID_PAGES.has(page) ? page : 'store';
+  state.page = target;
+  pageViews.forEach((view) => {
+    view.hidden = view.dataset.page !== target;
+  });
+  pageNavLinks.forEach((link) => {
+    if (link.dataset.pageLink === target) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+  updateDocumentTitle();
+  if (scrollTop) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  drawAllPreviews();
+}
+
 function applyLanguage() {
   document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
-  document.title = t('pageTitle');
+  updateDocumentTitle();
   if (langToggle) {
     langToggle.textContent = state.lang === 'zh' ? 'EN' : '中文';
   }
@@ -312,8 +408,8 @@ function applyLanguage() {
     const active = state.featured[state.activeFeaturedIdx];
     if (active) oledTitle.textContent = appField(active, 'shortTitle') || appField(active, 'title');
   }
-  if (state.apps.length) {
-    renderGrid();
+  if (state.apps.length || state.resources.length) {
+    renderAllGrids();
   }
 }
 
@@ -412,6 +508,152 @@ function drawPreview(ctx, width, height, type, tick) {
     ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + sweep); ctx.stroke();
     ctx.fillStyle = '#dee7e7';
     ctx.beginPath(); ctx.arc(cx, cy, 2.5, 0, Math.PI * 2); ctx.fill();
+  } else if (type === 'terminal') {
+    // Subtle OLED dot matrix background
+    ctx.fillStyle = 'rgba(222, 231, 231, 0.08)';
+    for (let x = 16; x < width - 12; x += 18) {
+      for (let y = 16; y < height - 12; y += 18) {
+        ctx.fillRect(x, y, 1.5, 1.5);
+      }
+    }
+    // Recessed terminal frame
+    const padX = 28;
+    const padY = 34;
+    const fw = width - padX * 2;
+    const fh = height - padY * 2;
+    ctx.strokeStyle = 'rgba(222, 231, 231, 0.24)';
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(padX, padY, fw, fh);
+    ctx.fillStyle = 'rgba(222, 231, 231, 0.06)';
+    ctx.fillRect(padX, padY, fw, 20);
+    // Header dots
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = i === 0 ? '#ff6e00' : 'rgba(222, 231, 231, 0.35)';
+      ctx.beginPath();
+      ctx.arc(padX + 12 + i * 10, padY + 10, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Animated command / harness output bars
+    const lines = [0.58, 0.78, 0.44, 0.68, 0.36];
+    const activeLine = Math.floor(tick * 1.4) % lines.length;
+    lines.forEach((ratio, i) => {
+      const ly = padY + 34 + i * 18;
+      // Prompt chevron
+      ctx.fillStyle = i === activeLine ? '#ff6e00' : 'rgba(222, 231, 231, 0.45)';
+      ctx.fillRect(padX + 14, ly, 5, 5);
+      // Code bar
+      const barW = (fw - 48) * ratio;
+      ctx.fillStyle = i === activeLine ? 'rgba(222, 231, 231, 0.85)' : 'rgba(222, 231, 231, 0.26)';
+      ctx.fillRect(padX + 26, ly, barW, 5);
+      if (i === activeLine && Math.sin(tick * 6) > -0.2) {
+        ctx.fillStyle = '#ff6e00';
+        ctx.fillRect(padX + 30 + barW, ly - 1, 5, 7);
+      }
+    });
+  } else if (type === 'canvas') {
+    // Blueprint dot grid
+    ctx.fillStyle = 'rgba(222, 231, 231, 0.09)';
+    for (let x = 14; x < width - 10; x += 16) {
+      for (let y = 14; y < height - 10; y += 16) {
+        ctx.fillRect(x, y, 1.5, 1.5);
+      }
+    }
+    // Spatial studio nodes connected by orthogonal/diagonal traces
+    const nodes = [
+      { x: width * 0.22, y: height * 0.36, w: 62, h: 36 },
+      { x: width * 0.56, y: height * 0.28, w: 72, h: 40 },
+      { x: width * 0.32, y: height * 0.68, w: 66, h: 36 },
+      { x: width * 0.72, y: height * 0.66, w: 64, h: 38 },
+    ];
+    const edges = [[0, 1], [0, 2], [1, 3], [2, 3]];
+    ctx.strokeStyle = 'rgba(222, 231, 231, 0.25)';
+    ctx.lineWidth = 1.2;
+    edges.forEach(([a, b], idx) => {
+      const na = nodes[a];
+      const nb = nodes[b];
+      ctx.beginPath();
+      ctx.moveTo(na.x, na.y);
+      ctx.lineTo(nb.x, nb.y);
+      ctx.stroke();
+      // Traveling signal pulse
+      const p = (tick * 0.45 + idx * 0.27) % 1;
+      ctx.fillStyle = idx === 0 || idx === 2 ? '#ff6e00' : 'rgba(222, 231, 231, 0.8)';
+      ctx.beginPath();
+      ctx.arc(na.x + (nb.x - na.x) * p, na.y + (nb.y - na.y) * p, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    const activeIdx = Math.floor(tick * 0.9) % nodes.length;
+    nodes.forEach((n, i) => {
+      const x = n.x - n.w / 2;
+      const y = n.y - n.h / 2;
+      ctx.fillStyle = '#202423';
+      ctx.fillRect(x, y, n.w, n.h);
+      ctx.strokeStyle = i === activeIdx ? '#ff6e00' : 'rgba(222, 231, 231, 0.35)';
+      ctx.lineWidth = i === activeIdx ? 1.6 : 1.1;
+      ctx.strokeRect(x, y, n.w, n.h);
+      // Mini bars inside panel
+      ctx.fillStyle = i === activeIdx ? 'rgba(255, 110, 0, 0.75)' : 'rgba(222, 231, 231, 0.28)';
+      ctx.fillRect(x + 7, y + 8, n.w * 0.45, 3.5);
+      ctx.fillStyle = 'rgba(222, 231, 231, 0.18)';
+      ctx.fillRect(x + 7, y + 16, n.w * 0.7, 3);
+      ctx.fillRect(x + 7, y + 23, n.w * 0.55, 3);
+    });
+  } else if (type === 'guide') {
+    // Subtle blueprint grid
+    ctx.strokeStyle = 'rgba(222, 231, 231, 0.06)';
+    ctx.lineWidth = 1;
+    for (let x = 24; x < width; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+    }
+    for (let y = 24; y < height; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+    }
+    // 3D wireframe planet / sphere centered slightly above workflow track
+    const gx = cx;
+    const gy = height * 0.44;
+    const r = Math.min(width, height) * 0.24;
+    ctx.strokeStyle = 'rgba(222, 231, 231, 0.36)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(gx, gy, r, 0, Math.PI * 2); ctx.stroke();
+    // Latitude / longitude ellipses
+    for (let i = 1; i <= 2; i++) {
+      ctx.strokeStyle = 'rgba(222, 231, 231, 0.18)';
+      ctx.beginPath();
+      ctx.ellipse(gx, gy, r * (i * 0.38), r, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.ellipse(gx, gy, r, r * 0.34, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    // Tilted orbit ring + satellite
+    ctx.strokeStyle = 'rgba(255, 110, 0, 0.55)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.ellipse(gx, gy, r * 1.62, r * 0.48, -0.26, 0, Math.PI * 2);
+    ctx.stroke();
+    const ang = tick * 1.1;
+    const ex = Math.cos(ang) * r * 1.62;
+    const ey = Math.sin(ang) * r * 0.48;
+    const cosT = Math.cos(-0.26);
+    const sinT = Math.sin(-0.26);
+    ctx.fillStyle = '#ff6e00';
+    ctx.beginPath();
+    ctx.arc(gx + ex * cosT - ey * sinT, gy + ex * sinT + ey * cosT, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+    // 4-step pipeline track at bottom
+    const steps = 4;
+    const trackY = height - 30;
+    const startX = width * 0.2;
+    const spanX = width * 0.6;
+    ctx.strokeStyle = 'rgba(222, 231, 231, 0.22)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(startX, trackY); ctx.lineTo(startX + spanX, trackY); ctx.stroke();
+    const activeStep = Math.floor(tick * 1.1) % steps;
+    for (let s = 0; s < steps; s++) {
+      const sx = startX + (spanX / (steps - 1)) * s;
+      ctx.fillStyle = s === activeStep ? '#ff6e00' : (s < activeStep ? '#dee7e7' : '#3a403e');
+      ctx.beginPath(); ctx.arc(sx, trackY, s === activeStep ? 4.5 : 3.2, 0, Math.PI * 2); ctx.fill();
+    }
   } else {
     ctx.strokeStyle = 'rgba(222, 231, 231, 0.55)';
     ctx.lineWidth = 1.4;
@@ -500,30 +742,118 @@ deckLaunch.addEventListener('click', () => {
 // =========================
 const cardCanvases = [];
 
-function renderGrid() {
+function matchesQuery(item, q) {
+  if (!q) return true;
+  const searchable = [
+    item.id,
+    item.title,
+    item.subtitle,
+    item.description,
+    item.categoryLabel,
+    item.source,
+    item.author,
+    item.en?.title,
+    item.en?.description,
+    item.en?.categoryLabel,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  return searchable.includes(q);
+}
+
+function createAppCard(app) {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'app-card ceramic-surface';
+  const title = escapeHtml(appField(app, 'title'));
+  const catLabel = escapeHtml(appField(app, 'categoryLabel'));
+  const desc = escapeHtml(appField(app, 'description'));
+  const controls = escapeHtml(appField(app, 'controls'));
+  const stageMedia = app.image
+    ? `<img src="${escapeHtml(app.image)}" alt="${title}" loading="lazy" />`
+    : `<canvas width="320" height="200" aria-hidden="true"></canvas>`;
+  card.innerHTML = `
+    <div class="app-stage">
+      ${stageMedia}
+      <span class="app-slot-num">${escapeHtml(app.slot)}</span>
+    </div>
+    <div class="app-card-head">
+      <h3 class="app-card-title">${title}</h3>
+      <span class="app-card-cat">${catLabel}</span>
+    </div>
+    <p class="app-card-desc">${desc}</p>
+    <div class="app-card-foot">
+      <span>${controls}</span>
+      <span class="app-card-cta">${escapeHtml(t('launchCta'))}</span>
+    </div>
+  `;
+  card.addEventListener('click', () => openAppModal(app));
+
+  const canvas = card.querySelector('canvas');
+  if (canvas) {
+    cardCanvases.push({ ctx: canvas.getContext('2d'), w: canvas.width, h: canvas.height, type: app.preview });
+  }
+  return card;
+}
+
+function createResourceCard(item) {
+  const card = document.createElement('a');
+  card.className = 'app-card ceramic-surface resource-card';
+  card.href = item.url || '#';
+  card.target = '_blank';
+  card.rel = 'noreferrer';
+
+  const title = escapeHtml(appField(item, 'title'));
+  const catLabel = escapeHtml(appField(item, 'categoryLabel'));
+  const desc = escapeHtml(appField(item, 'description'));
+  const source = escapeHtml(item.source || '');
+  const author = escapeHtml(item.author || '');
+  const metaLeft = [source, author].filter(Boolean).join(' · ');
+  const isTutorial = item.category === 'tutorial';
+  const typePill = isTutorial ? 'GUIDE' : 'TOOL';
+  const ctaText = escapeHtml(isTutorial ? t('tutorialCta') : t('toolCta'));
+  const sourceBadge = source ? `<span class="resource-source-badge">${escapeHtml(item.source.toUpperCase())}</span>` : '';
+
+  const stageMedia = item.image
+    ? `<img src="${escapeHtml(item.image)}" alt="${title}" loading="lazy" />`
+    : `<canvas width="320" height="200" aria-hidden="true"></canvas>`;
+
+  card.innerHTML = `
+    <div class="app-stage resource-stage">
+      ${stageMedia}
+      <span class="app-slot-num resource-type-pill">${typePill}</span>
+      ${sourceBadge}
+    </div>
+    <div class="app-card-head">
+      <h3 class="app-card-title">${title}</h3>
+      <span class="app-card-cat">${catLabel}</span>
+    </div>
+    <p class="app-card-desc">${desc}</p>
+    <div class="app-card-foot">
+      <span class="resource-meta">${metaLeft}</span>
+      <span class="app-card-cta">${ctaText}</span>
+    </div>
+  `;
+  card.addEventListener('click', () => playClick(740));
+
+  const canvas = card.querySelector('canvas');
+  if (canvas) {
+    const previewType = item.preview || (isTutorial ? 'guide' : 'terminal');
+    cardCanvases.push({ ctx: canvas.getContext('2d'), w: canvas.width, h: canvas.height, type: previewType });
+  }
+  return card;
+}
+
+function renderStoreGrid() {
   const q = state.query.trim().toLowerCase();
-  const filtered = state.apps.filter((app) => {
+  const items = state.apps.filter((app) => {
     const matchCat = state.category === 'all' || app.category === state.category;
-    const searchable = [
-      app.title,
-      app.subtitle,
-      app.description,
-      app.categoryLabel,
-      app.en?.title,
-      app.en?.description,
-      app.en?.categoryLabel,
-    ]
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
-    const matchQ = !q || searchable.includes(q);
-    return matchCat && matchQ;
+    return matchCat && matchesQuery(app, q);
   });
 
   appGrid.innerHTML = '';
-  cardCanvases.length = 0;
-
-  if (filtered.length === 0) {
+  if (items.length === 0) {
     const empty = document.createElement('p');
     empty.className = 'empty-state';
     empty.textContent = t('emptyState');
@@ -531,57 +861,84 @@ function renderGrid() {
     return;
   }
 
-  filtered.forEach((app) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'app-card ceramic-surface';
-    const title = appField(app, 'title');
-    const catLabel = appField(app, 'categoryLabel');
-    const desc = appField(app, 'description');
-    const controls = appField(app, 'controls');
-    const stageMedia = app.image
-      ? `<img src="${app.image}" alt="${title}" loading="lazy" />`
-      : `<canvas width="320" height="200" aria-hidden="true"></canvas>`;
-    card.innerHTML = `
-      <div class="app-stage">
-        ${stageMedia}
-        <span class="app-slot-num">${app.slot}</span>
-      </div>
-      <div class="app-card-head">
-        <h3 class="app-card-title">${title}</h3>
-        <span class="app-card-cat">${catLabel}</span>
-      </div>
-      <p class="app-card-desc">${desc}</p>
-      <div class="app-card-foot">
-        <span>${controls}</span>
-        <span class="app-card-cta">${t('launchCta')}</span>
-      </div>
-    `;
-    card.addEventListener('click', () => openAppModal(app));
-    appGrid.appendChild(card);
-
-    const canvas = card.querySelector('canvas');
-    if (canvas) {
-      cardCanvases.push({ ctx: canvas.getContext('2d'), w: canvas.width, h: canvas.height, type: app.preview });
-    }
+  items.forEach((app) => {
+    appGrid.appendChild(createAppCard(app));
   });
+}
 
+function renderResourceGrid(gridEl, category, query, emptyKey) {
+  if (!gridEl) return;
+  const q = query.trim().toLowerCase();
+  const items = state.resources.filter(
+    (res) => res.category === category && matchesQuery(res, q)
+  );
+
+  gridEl.innerHTML = '';
+  if (items.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-state';
+    empty.textContent = t(emptyKey);
+    gridEl.appendChild(empty);
+    return;
+  }
+
+  items.forEach((item) => {
+    gridEl.appendChild(createResourceCard(item));
+  });
+}
+
+function renderAllGrids() {
+  cardCanvases.length = 0;
+  renderStoreGrid();
+  renderResourceGrid(toolsGrid, 'tool', state.toolsQuery, 'emptyTools');
+  renderResourceGrid(tutorialsGrid, 'tutorial', state.tutorialsQuery, 'emptyTutorials');
   drawAllPreviews();
 }
+
+allPageLinks.forEach((link) => {
+  link.addEventListener('click', (event) => {
+    const targetPage = link.dataset.pageLink;
+    if (!targetPage) return;
+    playClick(640);
+    const targetHash = `#${targetPage}`;
+    if (window.location.hash === targetHash) {
+      event.preventDefault();
+      setActivePage(targetPage);
+    }
+  });
+});
+
+window.addEventListener('hashchange', () => {
+  setActivePage(getPageFromHash());
+});
 
 tabButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     playClick(640);
     state.category = btn.dataset.category;
     tabButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-    renderGrid();
+    renderAllGrids();
   });
 });
 
 searchInput.addEventListener('input', () => {
   state.query = searchInput.value;
-  renderGrid();
+  renderAllGrids();
 });
+
+if (toolsSearchInput) {
+  toolsSearchInput.addEventListener('input', () => {
+    state.toolsQuery = toolsSearchInput.value;
+    renderAllGrids();
+  });
+}
+
+if (tutorialsSearchInput) {
+  tutorialsSearchInput.addEventListener('input', () => {
+    state.tutorialsQuery = tutorialsSearchInput.value;
+    renderAllGrids();
+  });
+}
 
 copySnippet.addEventListener('click', async () => {
   playClick(720);
@@ -620,14 +977,21 @@ function animatePreviews() {
 // Bootstrap Catalog
 // =========================
 async function init() {
+  setActivePage(getPageFromHash(), { scrollTop: false });
   applyLanguage();
   try {
-    const res = await fetch('./data/apps.json');
-    state.apps = await res.json();
+    const [appsRes, resourcesData] = await Promise.all([
+      fetch('./data/apps.json'),
+      fetch('./data/resources.json')
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => []),
+    ]);
+    state.apps = await appsRes.json();
+    state.resources = Array.isArray(resourcesData) ? resourcesData : [];
     state.featured = state.apps.filter((a) => a.featured).slice(0, 5);
     if (state.featured.length === 0) state.featured = state.apps.slice(0, 5);
     selectFeatured(0);
-    renderGrid();
+    renderAllGrids();
     animatePreviews();
   } catch (err) {
     appGrid.innerHTML = `<p class="empty-state">${t('loadError')}</p>`;

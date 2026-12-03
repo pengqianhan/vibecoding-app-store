@@ -23,7 +23,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <nav class="nav-left" aria-label="主导航">
-        <a href="#" class="brand-mark" aria-label="vibe 首页">
+        <a href="#store" class="brand-mark" data-page-link="store" aria-label="vibe 首页">
           <svg class="brand-svg" viewBox="0 0 112 42" fill="none" aria-hidden="true">
             <path d="M8 13 L18 32 L28 13" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
             <circle cx="40" cy="9" r="2.4" fill="#ff6e00" />
@@ -33,8 +33,12 @@
             <path d="M84 23.5 H101 A8.5 8.5 0 1 0 98.5 30" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
           </svg>
         </a>
-        <a href="#store" class="nav-link" data-i18n="navStore">应用商店</a>
-        <a href="#submit" class="nav-link" data-i18n="navSubmit">提交作品</a>
+        <div class="nav-pages">
+          <a href="#store" class="nav-link" data-page-link="store" aria-current="page" data-i18n="navStore">应用商店</a>
+          <a href="#tools" class="nav-link" data-page-link="tools" data-i18n="navTools">开发工具</a>
+          <a href="#tutorials" class="nav-link" data-page-link="tutorials" data-i18n="navTutorials">教程</a>
+          <a href="#submit" class="nav-link" data-page-link="submit" data-i18n="navSubmit">提交作品</a>
+        </div>
       </nav>
 
       <div class="nav-right">
@@ -55,8 +59,10 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero container">
+    <!-- Page 1: App Store -->
+    <div class="page-view" data-page="store">
+      <!-- Hero Section -->
+      <section class="hero container">
       <svg class="hero-wordmark" viewBox="0 0 220 76" fill="none" aria-hidden="true">
         <path d="M18 22 L38 58 L58 22" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
         <circle cx="80" cy="14" r="4.5" fill="#ff6e00" />
@@ -171,33 +177,89 @@
 
       <div id="appGrid" class="app-grid" aria-live="polite"></div>
     </section>
+    </div>
 
-    <!-- Submit Section -->
-    <section id="submit" class="docs-section container">
-      <div class="docs-grid">
-        <div class="docs-copy">
-          <h2 class="section-heading" data-i18n="submitHeading">上架你的 Vibecoding 作品</h2>
-          <p data-i18n="submitDesc">支持任意 Coding Agent 自动提交（Claude Code、Codex、Antigravity、Cursor、Gemini CLI 等），也可以手动改 JSON 提 PR。</p>
-          <ol class="steps-list">
-            <li><span class="step-num">01</span><span data-i18n="step1">Clone 本仓库（内置 <code>.agents/skills/submit-app</code> 与 <code>AGENTS.md</code>），或运行右侧命令安装技能。</span></li>
-            <li><span class="step-num">02</span><span data-i18n="step2">把你的在线 URL（或单文件 HTML）交给 Agent，它会自动截预览图、更新 <code>data/apps.json</code> 并本地校验。</span></li>
-            <li><span class="step-num">03</span><span data-i18n="step3">Agent 自动提交 Pull Request 到 <code>main</code> 分支，合并后即上线展示。</span></li>
-          </ol>
+    <!-- Page 2: Dev Tools -->
+    <div class="page-view" data-page="tools" hidden>
+      <section id="tools" class="store-section page-section container">
+        <div class="page-header">
+          <div class="page-header-copy">
+            <span class="page-kicker" data-i18n="toolsKicker">DEV TOOLS</span>
+            <h1 class="page-title" data-i18n="toolsHeading">开发工具</h1>
+            <p class="page-lead" data-i18n="toolsLead">精选面向 Vibecoding 与 AI 游戏/应用开发的开源工具、工作区与 Agent 框架，点击直达项目主页。</p>
+          </div>
+          <label class="search-recess recess-track">
+            <span class="sr-only">搜索开发工具</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="toolsSearchInput" type="search" placeholder="搜索开发工具..." data-i18n-placeholder="toolsSearchPlaceholder" autocomplete="off" />
+          </label>
         </div>
 
-        <div class="code-well recess-track">
-          <div class="code-well-head">
-            <span data-i18n="codeWellTitle">Coding Agent 一键提交</span>
-            <button id="copySnippet" class="ceramic-btn" type="button" data-i18n="copyBtn">复制命令</button>
+        <div id="toolsGrid" class="app-grid" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- Page 3: Tutorials -->
+    <div class="page-view" data-page="tutorials" hidden>
+      <section id="tutorials" class="store-section page-section container">
+        <div class="page-header">
+          <div class="page-header-copy">
+            <span class="page-kicker" data-i18n="tutorialsKicker">TUTORIALS</span>
+            <h1 class="page-title" data-i18n="tutorialsHeading">教程</h1>
+            <p class="page-lead" data-i18n="tutorialsLead">收录高质量的 Vibecoding 实战工作流、AI 游戏制作复盘与社区热门教程，点击直接阅读原帖。</p>
           </div>
-          <pre id="jsonSnippet"># 1. 安装提交技能（或直接 clone 仓库自动识别）
+          <label class="search-recess recess-track">
+            <span class="sr-only">搜索教程</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="tutorialsSearchInput" type="search" placeholder="搜索教程..." data-i18n-placeholder="tutorialsSearchPlaceholder" autocomplete="off" />
+          </label>
+        </div>
+
+        <div id="tutorialsGrid" class="app-grid" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- Page 4: Submit -->
+    <div class="page-view" data-page="submit" hidden>
+      <section id="submit" class="docs-section page-section container">
+        <div class="page-header page-header--compact">
+          <div class="page-header-copy">
+            <span class="page-kicker" data-i18n="submitKicker">CONTRIBUTE</span>
+            <h1 class="page-title" data-i18n="submitHeading">上架你的 Vibecoding 作品</h1>
+          </div>
+        </div>
+        <div class="docs-grid">
+          <div class="docs-copy">
+            <p data-i18n="submitDesc">支持任意 Coding Agent 自动提交应用、开发工具或教程（Claude Code、Codex、Antigravity、Cursor、Gemini CLI 等），也可以手动改 JSON 提 PR。</p>
+            <ol class="steps-list">
+              <li><span class="step-num">01</span><span data-i18n="step1">Clone 本仓库（内置 <code>submit-app</code> 与 <code>submit-resource</code> 技能），或运行右侧命令安装对应技能。</span></li>
+              <li><span class="step-num">02</span><span data-i18n="step2">把你的作品 URL（或单文件 HTML）交给 <code>submit-app</code>，或把开发工具/教程链接交给 <code>submit-resource</code>，Agent 会自动更新清单并本地校验。</span></li>
+              <li><span class="step-num">03</span><span data-i18n="step3">Agent 自动提交 Pull Request 到 <code>main</code> 分支，合并后即上线展示。</span></li>
+            </ol>
+          </div>
+
+          <div class="code-well recess-track">
+            <div class="code-well-head">
+              <span data-i18n="codeWellTitle">Coding Agent 一键提交</span>
+              <button id="copySnippet" class="ceramic-btn" type="button" data-i18n="copyBtn">复制命令</button>
+            </div>
+            <pre id="jsonSnippet"># 1. 安装提交技能（应用用 submit-app，工具/教程用 submit-resource）
 npx skills add pengqianhan/vibecoding-app-store --skill submit-app
+npx skills add pengqianhan/vibecoding-app-store --skill submit-resource
 
 # 2. 对你的任意 Coding Agent 说：
-使用 submit-app 把 https://your-app.com 提交到 vibe app store</pre>
+使用 submit-app 把 https://your-app.com 提交到 vibe app store
+# 或：使用 submit-resource 把 https://github.com/org/repo 提交到 vibe app store</pre>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer container">

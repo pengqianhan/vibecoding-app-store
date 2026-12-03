@@ -1,0 +1,35 @@
+---
+name: submit-resource
+description: Submit a dev tool or tutorial to the vibe app store by adding an entry to data/resources.json and opening a PR. Use when submitting a dev tool (e.g. GitHub repo) or tutorial link (e.g. X post, article, video).
+---
+
+Submit one dev tool or tutorial resource to `pengqianhan/vibecoding-app-store` via a clean pull request (full review rules live in `SUBMISSION.md`).
+
+## Steps
+
+1. **Gather inputs.** Confirm or fetch from the target URL: `category` (`tool` | `tutorial`), `title`, `categoryLabel`, a 1–2 sentence `description`, `source` (platform name, e.g. `GitHub`, `X`, `YouTube`, `Blog`), `author` (org or `@handle`), `url` (any `https://` URL, including `github.com` and `x.com`), `preview` (`terminal` | `canvas` | `guide`), and bilingual `en` fields (`title`, `categoryLabel`, `description`).
+   - *Done when*: every required field is known and `url` is a valid `https://` URL (verified reachable with HTTP 200, or confirmed valid for bot-blocked social hosts like `x.com`).
+
+2. **Choose a cover image (optional).** Leave `"image": ""` to use the built-in stylized cover selected by `preview`, or save a custom 16:10 image at `assets/previews/<id>.<ext>` (`.png`, `.jpg`, `.jpeg`, or `.webp`, <= 1.5 MB).
+   - *Done when*: `"image"` is either `""` or points to an existing non-empty file <= 1.5 MB at `assets/previews/<id>.<ext>`.
+
+3. **Append the manifest entry.** Read `data/resources.json` as the source of truth for formatting, then append one object at the end of the array following the rules below.
+   - *Done when*: `data/resources.json` parses as valid JSON and `id` is unique lowercase kebab-case.
+
+4. **Verify locally.** Serve the repo root over HTTP (e.g. `python -m http.server 4173`), open `#tools` or `#tutorials`, and confirm the new card renders cleanly in both ZH and EN, matches search queries, and opens `url` in a new tab.
+   - *Done when*: JSON parses cleanly, the card and any custom cover load with HTTP 200, and the external link targets the exact `url`.
+
+5. **Open the pull request.** Create branch `add-<id>`, commit only `data/resources.json` and any optional `assets/previews/<id>.<ext>`, push, and open a PR against `main` titled `Add <title>` filling out the PR checklist.
+   - *Done when*: PR URL is returned to the contributor and the automated review check passes.
+
+## Manifest rules (`data/resources.json`)
+
+Read `data/resources.json` as the source of truth for field formatting. Apply these conventions:
+
+- **`id`**: lowercase kebab-case slug, unique across `data/resources.json` (used for optional cover filename and branch name).
+- **`category` & `categoryLabel`**: pick `"tool"` or `"tutorial"` and a concise Chinese badge (`"Agent 工作台"`, `"AI 游戏工作室"`, `"3D 工作流"`).
+- **`source` & `author`**: platform name (`"GitHub"`, `"X"`) and org or `@handle`.
+- **`url`**: live `https://` link (`github.com` repositories and `x.com` / `twitter.com` posts are accepted).
+- **`image`**: `""` for the built-in stylized cover, or `"./assets/previews/<id>.<ext>"`.
+- **`preview`**: stylized cover variant (`"terminal"` for CLI/agent harnesses, `"canvas"` for studio/GUI tools, `"guide"` for tutorials).
+- **`en`**: object with English `title`, `categoryLabel`, and `description`.

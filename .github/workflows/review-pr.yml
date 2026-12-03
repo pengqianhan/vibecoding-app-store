@@ -21,10 +21,10 @@ jobs:
           echo "$CHANGED"
           for file in $CHANGED; do
             case "$file" in
-              data/apps.json|assets/previews/*|demos/*)
+              data/apps.json|data/resources.json|assets/previews/*|demos/*)
                 ;;
               *)
-                echo "::error::Submission PRs may only modify data/apps.json, assets/previews/*, or demos/*. Disallowed file: $file"
+                echo "::error::Submission PRs may only modify data/apps.json, data/resources.json, assets/previews/*, or demos/*. Disallowed file: $file"
                 exit 1
                 ;;
             esac
@@ -106,6 +106,69 @@ jobs:
               }
             }
             console.log(`Validated ${apps.length} app entries successfully.`);
+
+            if (fs.existsSync('data/resources.json')) {
+              const rawResources = fs.readFileSync('data/resources.json', 'utf8');
+              const resources = JSON.parse(rawResources);
+              if (!Array.isArray(resources)) {
+                throw new Error('data/resources.json must be a JSON array.');
+              }
+
+              const validResourceCategories = new Set(['tool', 'tutorial']);
+              const requiredResourceFields = ['id', 'category', 'categoryLabel', 'title', 'description', 'source', 'author', 'url'];
+              const seenResourceIds = new Set();
+              const skipFetchHosts = new Set(['x.com', 'www.x.com', 'twitter.com', 'www.twitter.com', 'mobile.twitter.com']);
+
+              for (const [i, resItem] of resources.entries()) {
+                const label = `resources:${resItem.id || `index ${i}`}`;
+                for (const field of requiredResourceFields) {
+                  if (!resItem[field] || typeof resItem[field] !== 'string' || !resItem[field].trim()) {
+                    throw new Error(`[${label}] Missing required string field: ${field}`);
+                  }
+                }
+
+                if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(resItem.id)) {
+                  throw new Error(`[${label}] id must be lowercase kebab-case.`);
+                }
+                if (seenResourceIds.has(resItem.id)) throw new Error(`[${label}] Duplicate id.`);
+                seenResourceIds.add(resItem.id);
+
+                if (!validResourceCategories.has(resItem.category)) {
+                  throw new Error(`[${label}] Invalid category "${resItem.category}". Allowed: tool, tutorial.`);
+                }
+
+                // Optional preview image check
+                if (resItem.image !== undefined && resItem.image !== '') {
+                  if (typeof resItem.image !== 'string') {
+                    throw new Error(`[${label}] image must be a string.`);
+                  }
+                  const imgPath = path.resolve(resItem.image);
+                  if (!fs.existsSync(imgPath)) {
+                    throw new Error(`[${label}] Preview image not found: ${resItem.image}`);
+                  }
+                  if (!/\.(png|jpe?g|webp)$/i.test(resItem.image)) {
+                    throw new Error(`[${label}] Preview image must be .png, .jpg, .jpeg, or .webp.`);
+                  }
+                  const stat = fs.statSync(imgPath);
+                  if (stat.size === 0 || stat.size > maxImageBytes) {
+                    throw new Error(`[${label}] Preview image size must be > 0 and <= 1.5 MB.`);
+                  }
+                }
+
+                // URL check: must start with https://; allow github.com & other hosts; skip fetch on bot-blocked social hosts
+                if (!/^https:\/\//.test(resItem.url)) {
+                  throw new Error(`[${label}] url must start with https://`);
+                }
+                const parsed = new URL(resItem.url);
+                if (!skipFetchHosts.has(parsed.hostname)) {
+                  const res = await fetch(resItem.url, { method: 'GET', redirect: 'follow' });
+                  if (!res.ok) {
+                    throw new Error(`[${label}] Resource url returned HTTP ${res.status}: ${resItem.url}`);
+                  }
+                }
+              }
+              console.log(`Validated ${resources.length} resource entries successfully.`);
+            }
           })().catch((err) => {
             console.error(`::error::${err.message}`);
             process.exit(1);
