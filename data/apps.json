@@ -192,5 +192,30 @@
       "description": "An offline-first, bilingual wet-lab calculator (single-file Web + zero-network Android APK) for cell dilution/seeding, hemocytometer conversion, multi-split, resuspension, general dilution, and Master Mix.",
       "prompt": "Build a 100% offline, glove-friendly cell culture and reagent calculator covering seeding, multi-split, resuspension, 2-step serial dilution, and Master Mix as both a single-file web app and Android APK."
     }
+  },
+  {
+    "id": "chemdose",
+    "slot": "08",
+    "featured": false,
+    "title": "ChemDose · 有机反应投料与收率计算",
+    "shortTitle": "ChemDose",
+    "description": "面向有机合成的网页计算器。输入反应规模与当量，换算投料质量与常见液体的量取体积，并根据实际分离质量计算产物收率，支持 101 个可编辑反应示例和 CSV 导出。",
+    "category": "app",
+    "categoryLabel": "效率工具",
+    "controls": "编辑投料表 / 载入反应示例 / 导出 CSV",
+    "author": "Liyizhou-1412",
+    "prompt": "做一个在浏览器里完成有机反应投料换算和分离收率计算的工具。",
+    "url": "https://liyizhou-1412.github.io/chemdose/",
+    "repoUrl": "https://github.com/Liyizhou-1412/chemdose",
+    "image": "./assets/previews/chemdose.png",
+    "en": {
+      "title": "ChemDose · Reaction Stoichiometry and Yield",
+      "shortTitle": "ChemDose",
+      "categoryLabel": "Lab Tool",
+      "controls": "Edit Reagents / Load Examples / Export CSV",
+      "description": "A browser calculator for organic synthesis that converts reaction scale and equivalents into reagent masses and liquid volumes, calculates isolated yields, and includes 101 editable reaction examples and CSV export.",
+      "prompt": "Build a browser tool for organic reaction stoichiometry and isolated yield calculations."
+    },
+    "subtitle": "有机合成投料换算与分离收率计算"
   }
 ]
