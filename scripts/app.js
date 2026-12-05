@@ -27,6 +27,22 @@ const I18N = {
     toolsHeading: '开发工具',
     toolsLead: '精选面向 Vibecoding 与 AI 游戏/应用开发的开源工具、工作区与 Agent 框架，点击直达项目主页。',
     toolsSearchPlaceholder: '搜索开发工具...',
+    toolGroupAll: '全部',
+    toolGroupStudioTab: 'AI 工作室',
+    toolGroupMcpTab: '引擎 MCP',
+    toolGroupSkillsTab: 'Agent Skills',
+    toolGroupAssetsTab: '美术与音频',
+    toolGroupFoundationTab: '基础引擎与框架',
+    toolGroupStudioTitle: 'AI 工作室与工作台',
+    toolGroupStudioDesc: '开箱即用的 AI 游戏工作室与 Agent 开发工作区，集成模板、美术与自动试玩。',
+    toolGroupMcpTitle: '引擎 MCP',
+    toolGroupMcpDesc: '让 Coding Agent 直接操控 Unity、Godot、Unreal 与 Blender 等专业编辑器。',
+    toolGroupSkillsTitle: 'Agent Skills',
+    toolGroupSkillsDesc: '可装进 Claude Code、Codex 与 Antigravity 的游戏开发与二创技能包。',
+    toolGroupAssetsTitle: '美术、特效与音频',
+    toolGroupAssetsDesc: '用于生成 3D 资产、像素特效与背景音乐的开源本地/代码工具。',
+    toolGroupFoundationTitle: '基础引擎与底层框架',
+    toolGroupFoundationDesc: '主流游戏引擎、物理与自动测试框架（Coding Agent 通常已内置熟悉，也可在提示词中按需指定）。',
     tutorialsKicker: 'TUTORIALS',
     tutorialsHeading: '教程',
     tutorialsLead: '收录高质量的 Vibecoding 实战工作流、AI 游戏制作复盘与社区热门教程，点击直接阅读原帖。',
@@ -79,6 +95,22 @@ const I18N = {
     toolsHeading: 'Dev Tools',
     toolsLead: 'Curated open-source tools, workspaces, and agent harnesses for vibecoding games and apps. Click any card to open the repo.',
     toolsSearchPlaceholder: 'Search dev tools...',
+    toolGroupAll: 'All',
+    toolGroupStudioTab: 'AI Studios',
+    toolGroupMcpTab: 'Engine MCP',
+    toolGroupSkillsTab: 'Agent Skills',
+    toolGroupAssetsTab: 'Art & Audio',
+    toolGroupFoundationTab: 'Engines & Foundations',
+    toolGroupStudioTitle: 'AI Studios & Harnesses',
+    toolGroupStudioDesc: 'Turnkey AI game studios and agent workspaces with templates, art pipelines, and auto-playtesting.',
+    toolGroupMcpTitle: 'Engine MCP',
+    toolGroupMcpDesc: 'Open-source MCP bridges letting coding agents directly control Unity, Godot, Unreal, and Blender.',
+    toolGroupSkillsTitle: 'Agent Skills',
+    toolGroupSkillsDesc: 'Installable game-dev and modding skill packs for Claude Code, Codex, and Antigravity.',
+    toolGroupAssetsTitle: 'Art, VFX & Audio',
+    toolGroupAssetsDesc: 'Open-source generators for 3D models, pixel-art VFX, and game soundtracks.',
+    toolGroupFoundationTitle: 'Engines & Foundations',
+    toolGroupFoundationDesc: 'Core game engines, physics, and browser-test frameworks (coding agents already know these well; reference as needed).',
     tutorialsKicker: 'TUTORIALS',
     tutorialsHeading: 'Tutorials',
     tutorialsLead: 'Hands-on vibecoding workflows, AI game-dev breakdowns, and community guides. Click any card to read the original post.',
@@ -121,6 +153,16 @@ function getPageFromHash() {
   return 'store';
 }
 
+const TOOL_GROUPS = [
+  { id: 'studio', titleKey: 'toolGroupStudioTitle', descKey: 'toolGroupStudioDesc' },
+  { id: 'mcp', titleKey: 'toolGroupMcpTitle', descKey: 'toolGroupMcpDesc' },
+  { id: 'skills', titleKey: 'toolGroupSkillsTitle', descKey: 'toolGroupSkillsDesc' },
+  { id: 'assets', titleKey: 'toolGroupAssetsTitle', descKey: 'toolGroupAssetsDesc' },
+  { id: 'foundation', titleKey: 'toolGroupFoundationTitle', descKey: 'toolGroupFoundationDesc' },
+];
+
+const VALID_TOOL_GROUPS = new Set(TOOL_GROUPS.map((g) => g.id));
+
 const state = {
   lang: detectInitialLang(),
   page: getPageFromHash(),
@@ -130,6 +172,7 @@ const state = {
   activeFeaturedIdx: 0,
   rotorAngle: 0,
   category: 'all',
+  toolGroup: 'all',
   query: '',
   toolsQuery: '',
   tutorialsQuery: '',
@@ -175,6 +218,7 @@ const pageViews = [...document.querySelectorAll('[data-page]')];
 const pageNavLinks = [...document.querySelectorAll('.nav-link[data-page-link]')];
 const allPageLinks = [...document.querySelectorAll('[data-page-link]')];
 const tabButtons = [...document.querySelectorAll('[data-category]')];
+const toolGroupButtons = [...document.querySelectorAll('[data-tool-group]')];
 const searchInput = document.getElementById('searchInput');
 const appGrid = document.getElementById('appGrid');
 const toolsSearchInput = document.getElementById('toolsSearchInput');
@@ -927,19 +971,95 @@ function renderStoreGrid() {
   });
 }
 
+function inferToolGroup(item) {
+  if (item.toolGroup && VALID_TOOL_GROUPS.has(item.toolGroup)) {
+    return item.toolGroup;
+  }
+  const label = `${item.categoryLabel || ''} ${item.en?.categoryLabel || ''}`.toLowerCase();
+  if (label.includes('工作室') || label.includes('工作台') || label.includes('studio') || label.includes('harness')) {
+    return 'studio';
+  }
+  if (label.includes('mcp')) {
+    return 'mcp';
+  }
+  if (label.includes('skill') || label.includes('mod')) {
+    return 'skills';
+  }
+  if (label.includes('配乐') || label.includes('音频') || label.includes('美术') || label.includes('特效') || label.includes('3d 资产') || label.includes('music') || label.includes('audio') || label.includes('vfx') || label.includes('asset')) {
+    return 'assets';
+  }
+  return 'foundation';
+}
+
+function renderToolsSections() {
+  if (!toolsGrid) return;
+  const q = state.toolsQuery.trim().toLowerCase();
+  const activeGroup = state.toolGroup;
+
+  const matchingTools = state.resources.filter((res) => {
+    if (res.category !== 'tool') return false;
+    if (activeGroup !== 'all' && inferToolGroup(res) !== activeGroup) return false;
+    return matchesQuery(res, q);
+  });
+
+  toolsGrid.innerHTML = '';
+  if (matchingTools.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-state';
+    empty.textContent = t('emptyTools');
+    toolsGrid.appendChild(empty);
+    return;
+  }
+
+  const buckets = new Map(TOOL_GROUPS.map((g) => [g.id, []]));
+  matchingTools.forEach((item) => {
+    const gid = inferToolGroup(item);
+    if (!buckets.has(gid)) buckets.set(gid, []);
+    buckets.get(gid).push(item);
+  });
+
+  TOOL_GROUPS.forEach((group) => {
+    const list = buckets.get(group.id) || [];
+    if (list.length === 0) return;
+
+    list.sort((a, b) => {
+      const sa = typeof a.stars === 'number' ? a.stars : -1;
+      const sb = typeof b.stars === 'number' ? b.stars : -1;
+      return sb - sa;
+    });
+
+    const section = document.createElement('section');
+    section.className = 'tool-group';
+    section.dataset.group = group.id;
+
+    const head = document.createElement('div');
+    head.className = 'tool-group-head';
+    head.innerHTML = `
+      <div class="tool-group-title-row">
+        <h2 class="tool-group-title">${escapeHtml(t(group.titleKey))}</h2>
+        <span class="tool-group-count">${list.length}</span>
+      </div>
+      <p class="tool-group-desc">${escapeHtml(t(group.descKey))}</p>
+    `;
+
+    const grid = document.createElement('div');
+    grid.className = 'app-grid';
+    list.forEach((item) => {
+      grid.appendChild(createResourceCard(item));
+    });
+
+    section.appendChild(head);
+    section.appendChild(grid);
+    toolsGrid.appendChild(section);
+  });
+}
+
 function renderResourceGrid(gridEl, category, query, emptyKey) {
   if (!gridEl) return;
   const q = query.trim().toLowerCase();
   const items = state.resources.filter(
     (res) => res.category === category && matchesQuery(res, q)
   );
-  if (category === 'tool') {
-    items.sort((a, b) => {
-      const sa = typeof a.stars === 'number' ? a.stars : -1;
-      const sb = typeof b.stars === 'number' ? b.stars : -1;
-      return sb - sa;
-    });
-  }
 
   gridEl.innerHTML = '';
   if (items.length === 0) {
@@ -958,7 +1078,7 @@ function renderResourceGrid(gridEl, category, query, emptyKey) {
 function renderAllGrids() {
   cardCanvases.length = 0;
   renderStoreGrid();
-  renderResourceGrid(toolsGrid, 'tool', state.toolsQuery, 'emptyTools');
+  renderToolsSections();
   renderResourceGrid(tutorialsGrid, 'tutorial', state.tutorialsQuery, 'emptyTutorials');
   drawAllPreviews();
 }
@@ -986,6 +1106,15 @@ tabButtons.forEach((btn) => {
     state.category = btn.dataset.category;
     tabButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
     renderAllGrids();
+  });
+});
+
+toolGroupButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    playClick(640);
+    state.toolGroup = btn.dataset.toolGroup;
+    toolGroupButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+    renderToolsSections();
   });
 });
 

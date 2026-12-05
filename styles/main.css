@@ -1040,6 +1040,69 @@ input {
   gap: clamp(1.25rem, 2.5vw, 2rem);
 }
 
+.tools-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: -0.75rem 0 clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.tools-sections {
+  display: grid;
+  gap: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.tool-group {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.tool-group + .tool-group {
+  padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-top: 1px solid var(--rule);
+}
+
+.tool-group-head {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.tool-group-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tool-group-title {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.tool-group-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.55rem;
+  height: 1.35rem;
+  padding-inline: 0.45rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.tool-group-desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  max-width: 66ch;
+}
+
 .app-card {
   display: flex;
   flex-direction: column;

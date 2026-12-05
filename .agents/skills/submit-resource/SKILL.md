@@ -28,6 +28,7 @@ Read `data/resources.json` as the source of truth for field formatting. Apply th
 
 - **`id`**: lowercase kebab-case slug, unique across `data/resources.json` (used for optional cover filename and branch name).
 - **`category` & `categoryLabel`**: pick `"tool"` or `"tutorial"` and a concise Chinese badge (`"Agent 工作台"`, `"AI 游戏工作室"`, `"3D 工作流"`).
+- **`toolGroup`** *(recommended for `category: "tool"`)*: grouping key on the Dev Tools page — one of `"studio"` (AI studios & harnesses), `"mcp"` (engine MCP bridges), `"skills"` (agent skill packs), `"assets"` (art, VFX & audio generators), or `"foundation"` (core engines, physics & test frameworks).
 - **`source` & `author`**: platform name (`"GitHub"`, `"X"`) and org or `@handle`.
 - **`url`**: live `https://` link (`github.com` repositories and `x.com` / `twitter.com` posts are accepted).
 - **`stars`** *(optional, recommended for GitHub tools)*: integer GitHub star count used to sort and display stars on dev tool cards.

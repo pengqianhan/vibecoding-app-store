@@ -198,7 +198,18 @@
           </label>
         </div>
 
-        <div id="toolsGrid" class="app-grid" aria-live="polite"></div>
+        <div class="tools-toolbar">
+          <div class="segmented recess-track tools-segmented" role="tablist" aria-label="按类型筛选开发工具">
+            <button class="segmented-item" type="button" role="tab" data-tool-group="all" aria-selected="true" data-i18n="toolGroupAll">全部</button>
+            <button class="segmented-item" type="button" role="tab" data-tool-group="studio" aria-selected="false" data-i18n="toolGroupStudioTab">AI 工作室</button>
+            <button class="segmented-item" type="button" role="tab" data-tool-group="mcp" aria-selected="false" data-i18n="toolGroupMcpTab">引擎 MCP</button>
+            <button class="segmented-item" type="button" role="tab" data-tool-group="skills" aria-selected="false" data-i18n="toolGroupSkillsTab">Agent Skills</button>
+            <button class="segmented-item" type="button" role="tab" data-tool-group="assets" aria-selected="false" data-i18n="toolGroupAssetsTab">美术与音频</button>
+            <button class="segmented-item" type="button" role="tab" data-tool-group="foundation" aria-selected="false" data-i18n="toolGroupFoundationTab">基础引擎与框架</button>
+          </div>
+        </div>
+
+        <div id="toolsGrid" class="tools-sections" aria-live="polite"></div>
       </section>
     </div>
 
