@@ -12,11 +12,6 @@ const I18N = {
     themeDark: '深色',
     heroTitle: '触手可及的 Vibecoding 应用商店',
     heroLead: '这是一台可操作的桌面精选机。转动左轮切换作品，按下红点键即刻运行网页应用与独立小游戏。',
-    interstitial1Pre: '所有界面都由原生语义 HTML 驱动。关闭陶瓷材质层',
-    interstitial1Post: '即可透视支撑交互与排版的纯结构骨架。',
-    interstitial2Pre: '零构建依赖，纯静态托管。只需在目录里放入单文件网页或外部链接，移除多余的',
-    interstitial2Mid: '与',
-    interstitial2Post: '，即可对外展示你的全部作品。',
     storeHeading: '全部作品',
     catAll: '全部',
     catGame: '游戏',
@@ -80,11 +75,6 @@ const I18N = {
     themeDark: 'Dark',
     heroTitle: 'A tactile store for vibecoded apps & games',
     heroLead: 'Spin the dial to browse featured worlds and apps. Press the red dot key to launch right away.',
-    interstitial1Pre: 'Every control is driven by semantic HTML. Turn off the ceramic layer',
-    interstitial1Post: 'to inspect the pure layout and interaction skeleton underneath.',
-    interstitial2Pre: 'Zero build step, pure static hosting. Drop in a hosted URL or local HTML file without',
-    interstitial2Mid: 'or',
-    interstitial2Post: 'and publish your creations instantly.',
     storeHeading: 'All Apps & Games',
     catAll: 'All',
     catGame: 'Games',
@@ -201,7 +191,6 @@ function escapeHtml(value) {
 const header = document.getElementById('siteHeader');
 const langToggle = document.getElementById('langToggle');
 const themeToggle = document.getElementById('themeToggle');
-const materialSwitch = document.getElementById('materialSwitch');
 const sfxSwitch = document.getElementById('sfxSwitch');
 const rotorWheel = document.getElementById('rotorWheel');
 const oledSlot = document.getElementById('oledSlot');
@@ -306,17 +295,6 @@ window.addEventListener('storage', (e) => {
   if (e.key === 'color-scheme') {
     colorSchemeMeta.content = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : 'light dark';
   }
-});
-
-// =========================
-// Material Layer Wireframe Toggle (oyn homage)
-// =========================
-materialSwitch.addEventListener('click', () => {
-  const isOn = materialSwitch.getAttribute('aria-checked') === 'true';
-  const next = !isOn;
-  materialSwitch.setAttribute('aria-checked', String(next));
-  document.documentElement.dataset.material = next ? 'on' : 'off';
-  playClick(next ? 760 : 420);
 });
 
 sfxSwitch.addEventListener('click', () => {
