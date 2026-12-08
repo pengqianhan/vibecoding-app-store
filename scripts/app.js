@@ -25,13 +25,16 @@ const I18N = {
     toolsLead: '精选面向 Vibecoding 与 AI 游戏/应用开发的开源工具、工作区与 Agent 框架，点击直达项目主页。',
     toolsSearchPlaceholder: '搜索开发工具...',
     toolGroupAll: '全部',
-    toolGroupStudioTab: 'AI 工作室',
+    toolGroupOrchestratorTab: 'Agent 编排',
+    toolGroupStudioTab: 'AI 游戏工作室',
     toolGroupMcpTab: '引擎 MCP',
     toolGroupSkillsTab: 'Agent Skills',
     toolGroupAssetsTab: '美术与音频',
     toolGroupFoundationTab: '基础引擎与框架',
-    toolGroupStudioTitle: 'AI 工作室与工作台',
-    toolGroupStudioDesc: '开箱即用的 AI 游戏工作室与 Agent 开发工作区，集成模板、美术与自动试玩。',
+    toolGroupOrchestratorTitle: 'Coding Agent 编排与调度',
+    toolGroupOrchestratorDesc: '调度与协同本机 Claude Code、Codex、OpenCode 等 Coding Agent 的开源编排工具与桌面工作区，适用于全品类 Vibecoding 开发。',
+    toolGroupStudioTitle: 'AI 游戏工作室',
+    toolGroupStudioDesc: '开箱即用的 AI 游戏工作室与创作工作台，集成游戏模板、美术管线与自动试玩。',
     toolGroupMcpTitle: '引擎 MCP',
     toolGroupMcpDesc: '让 Coding Agent 直接操控 Unity、Godot、Unreal 与 Blender 等专业编辑器。',
     toolGroupSkillsTitle: 'Agent Skills',
@@ -147,13 +150,16 @@ const I18N = {
     toolsLead: 'Curated open-source tools, workspaces, and agent harnesses for vibecoding games and apps. Click any card to open the repo.',
     toolsSearchPlaceholder: 'Search dev tools...',
     toolGroupAll: 'All',
-    toolGroupStudioTab: 'AI Studios',
+    toolGroupOrchestratorTab: 'Orchestrators',
+    toolGroupStudioTab: 'Game Studios',
     toolGroupMcpTab: 'Engine MCP',
     toolGroupSkillsTab: 'Agent Skills',
     toolGroupAssetsTab: 'Art & Audio',
     toolGroupFoundationTab: 'Engines & Foundations',
-    toolGroupStudioTitle: 'AI Studios & Harnesses',
-    toolGroupStudioDesc: 'Turnkey AI game studios and agent workspaces with templates, art pipelines, and auto-playtesting.',
+    toolGroupOrchestratorTitle: 'Coding Agent Orchestrators',
+    toolGroupOrchestratorDesc: 'Open-source orchestrators and desktop workspaces that coordinate local Claude Code, Codex, and OpenCode sessions for general vibecoding.',
+    toolGroupStudioTitle: 'AI Game Studios',
+    toolGroupStudioDesc: 'Turnkey AI game studios and harnesses with templates, art pipelines, and auto-playtesting.',
     toolGroupMcpTitle: 'Engine MCP',
     toolGroupMcpDesc: 'Open-source MCP bridges letting coding agents directly control Unity, Godot, Unreal, and Blender.',
     toolGroupSkillsTitle: 'Agent Skills',
@@ -277,6 +283,7 @@ function getPageFromHash() {
 }
 
 const TOOL_GROUPS = [
+  { id: 'orchestrator', titleKey: 'toolGroupOrchestratorTitle', descKey: 'toolGroupOrchestratorDesc' },
   { id: 'studio', titleKey: 'toolGroupStudioTitle', descKey: 'toolGroupStudioDesc' },
   { id: 'mcp', titleKey: 'toolGroupMcpTitle', descKey: 'toolGroupMcpDesc' },
   { id: 'skills', titleKey: 'toolGroupSkillsTitle', descKey: 'toolGroupSkillsDesc' },
@@ -1173,6 +1180,9 @@ function inferToolGroup(item) {
     return item.toolGroup;
   }
   const label = `${item.categoryLabel || ''} ${item.en?.categoryLabel || ''}`.toLowerCase();
+  if (label.includes('编排') || label.includes('调度') || label.includes('orchestrat') || label.includes('workspace')) {
+    return 'orchestrator';
+  }
   if (label.includes('工作室') || label.includes('工作台') || label.includes('studio') || label.includes('harness')) {
     return 'studio';
   }
