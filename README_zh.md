@@ -18,7 +18,8 @@
 
 - **触感硬件风格界面**：陶瓷倒角、阳极氧化铝纹理、浅/深色切换与「关闭材质层透视原生 HTML」开关，灵感来自 [govizlora/oyn](https://github.com/govizlora/oyn)。
 - **Vibe Deck 01**：首屏交互式旋钮控制台，支持 OLED 真实预览、弹窗直玩与 Web Audio 机械按键音效。
-- **零构建数据驱动**：纯静态 HTML/CSS/JS，全部作品由 `data/apps.json` 驱动，支持外部在线地址与本地 `demos/` 单文件。
+- **零构建数据驱动**：纯静态 HTML/CSS/JS，由 `data/apps.json`、`data/resources.json` 与 `data/wishes.json` 驱动，支持外部在线地址与本地 `demos/` 单文件。
+- **许愿池（`#wishes`）**：基于 GitHub Issues（`wish` 标签）与 GitHub Actions 自动同步的社区需求池。用户可在站内填表预填并发起许愿，开发者在对应 Issue 下评论 `/claim` 即可认领开发，完成后评论 `/fulfill <app-id|url>` 自动结项上线（或 `/unclaim` 取消认领）。
 - **Agent 原生投稿**：内置 `submit-app` 技能 + `AGENTS.md` + PR 自动审核 CI（`.github/workflows/review-pr.yml`）。
 
 ## 提交你的作品

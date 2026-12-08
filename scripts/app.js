@@ -1,10 +1,12 @@
 const I18N = {
   zh: {
     pageTitle: 'vibe — Vibecoding 应用与游戏商店',
+    pageTitleWishes: '许愿池 — vibe',
     pageTitleTools: '开发工具 — vibe',
     pageTitleTutorials: '教程 — vibe',
     pageTitleSubmit: '提交作品 — vibe',
     navStore: '应用商店',
+    navWishes: '许愿池',
     navTools: '开发工具',
     navTutorials: '教程',
     navSubmit: '提交作品',
@@ -61,13 +63,72 @@ const I18N = {
     emptyTools: '没有找到匹配的开发工具，试试更换搜索关键词。',
     emptyTutorials: '没有找到匹配的教程，试试更换搜索关键词。',
     loadError: '加载 data/apps.json 失败，请通过本地服务器或在线地址访问。',
+    wishesKicker: 'WISH POOL',
+    wishesHeading: '许愿池',
+    wishesLead: '写下你想玩的应用或小游戏想法；开发者可认领需求并用 Vibecoding 将它变成现实。',
+    wishCreateBtn: '+ 发起许愿',
+    wishRefreshBtn: '刷新列表',
+    wishRefreshing: '同步中...',
+    wishViewGithub: 'GitHub Issues ↗',
+    wishStatusAll: '全部状态',
+    wishStatusOpen: '待认领',
+    wishStatusClaimed: '开发中',
+    wishStatusFulfilled: '已实现',
+    wishCatAll: '全部类型',
+    wishSearchPlaceholder: '搜索愿望想法或标签...',
+    wishEmpty: '还没有符合条件的愿望，去发起一个新愿望吧！',
+    wishExampleBadge: '示例',
+    wishCtaClaim: '查看 / 认领 →',
+    wishCtaDetails: '查看进度 →',
+    wishCtaPlay: '体验作品 →',
+    wishClaimedBy: '认领开发',
+    wishFulfilledBy: '已由',
+    wishShippedTag: '实现上线',
+    wishCopyPrompt: '复制 Prompt 开工',
+    wishCopiedPrompt: '已复制 Prompt',
+    wishClaimAction: '复制 /claim 并前往认领 ↗',
+    wishClaimCopiedHint: '已复制 "/claim" 到剪贴板，在打开的 GitHub Issue 下粘贴评论即可完成认领！',
+    wishUseExampleAction: '用这个想法作为模板许愿',
+    wishLaunchAppAction: '立即启动体验',
+    wishOpenAppExternal: '打开作品链接 ↗',
+    wishGithubDiscuss: '前往 GitHub Issue 讨论 ↗',
+    wishFormTitle: '发起一个新愿望',
+    wishFormNote: '提交后将打开已预填内容的 GitHub Issue 页面，点击提交即可进入许愿池并自动同步。',
+    wishFieldTitle: '愿望标题',
+    wishFieldTitleHint: '4–80 个字符，简明概括你想实现的应用或游戏',
+    wishFieldTitlePlaceholder: '例如：像素风番茄钟桌宠伴侣',
+    wishFieldTitleErr: '请输入 4–80 个字符的愿望标题。',
+    wishFieldCategory: '作品类型',
+    wishFieldDesc: '想法描述',
+    wishFieldDescHint: '至少 12 个字符，说明核心玩法、功能或使用场景',
+    wishFieldDescPlaceholder: '描述你想玩的玩法、界面风格或希望解决的痛点...',
+    wishFieldDescErr: '请填写至少 12 个字符的想法描述，方便开发者理解并认领。',
+    wishFieldPrompt: '参考 Vibecoding Prompt（可选）',
+    wishFieldPromptHint: '可附上初步提示词或技术偏好（如单文件 HTML、Three.js 等）',
+    wishFieldPromptPlaceholder: '例如：Build a single-file HTML pixel-art Pomodoro timer...',
+    wishFieldTags: '标签（可选）',
+    wishFieldTagsHint: '用逗号分隔，最多 3 个标签',
+    wishFieldTagsPlaceholder: '像素风, 番茄钟, 桌宠',
+    wishCancelBtn: '取消',
+    wishSubmitGithub: '前往 GitHub 提交 ↗',
+    wishRedirectBanner: '已为你打开预填好的 GitHub Issue 页面！在 GitHub 点击「Create」提交后，稍等十几秒点击上方「刷新列表」即可看到你的愿望。',
+    wishStepsTitle: '认领与交付流程',
+    wishStep1: '在 GitHub Issue 下评论 <code>/claim</code>，系统会自动标记为「开发中」。',
+    wishStep2: '点击上方复制参考 Prompt，使用你喜欢的 Coding Agent 本地或在线实现作品。',
+    wishStep3: '完成后通过 <code>submit-app</code> 提交作品，并在 Issue 下评论 <code>/fulfill &lt;app-id 或 URL&gt;</code> 结项。',
+    wishPromptLabel: '参考 VIBECODING PROMPT',
+    wishAuthorLabel: '许愿人',
+    wishVotesLabel: '热度',
+    wishFulfilledAppMissing: '对应作品链接暂未就绪，请前往 GitHub Issue 查看最新进展。',
   },
   en: {
     pageTitle: 'vibe — Vibecoding App Store',
+    pageTitleWishes: 'Wish Pool — vibe',
     pageTitleTools: 'Dev Tools — vibe',
     pageTitleTutorials: 'Tutorials — vibe',
     pageTitleSubmit: 'Submit — vibe',
     navStore: 'Store',
+    navWishes: 'Wish Pool',
     navTools: 'Dev Tools',
     navTutorials: 'Tutorials',
     navSubmit: 'Submit',
@@ -124,6 +185,63 @@ const I18N = {
     emptyTools: 'No matching dev tools found. Try a different search query.',
     emptyTutorials: 'No matching tutorials found. Try a different search query.',
     loadError: 'Failed to load data/apps.json. Please serve over HTTP.',
+    wishesKicker: 'WISH POOL',
+    wishesHeading: 'Wish Pool',
+    wishesLead: 'Drop an idea for a web app or game you wish existed. Developers can claim wishes and build them with vibecoding.',
+    wishCreateBtn: '+ Make a Wish',
+    wishRefreshBtn: 'Refresh',
+    wishRefreshing: 'Syncing...',
+    wishViewGithub: 'GitHub Issues ↗',
+    wishStatusAll: 'All',
+    wishStatusOpen: 'Open',
+    wishStatusClaimed: 'In Progress',
+    wishStatusFulfilled: 'Fulfilled',
+    wishCatAll: 'All Types',
+    wishSearchPlaceholder: 'Search wishes or tags...',
+    wishEmpty: 'No matching wishes yet. Be the first to make a wish!',
+    wishExampleBadge: 'Example',
+    wishCtaClaim: 'View / Claim →',
+    wishCtaDetails: 'Progress →',
+    wishCtaPlay: 'Play App →',
+    wishClaimedBy: 'Claimed by',
+    wishFulfilledBy: 'Built by',
+    wishShippedTag: 'Shipped',
+    wishCopyPrompt: 'Copy Prompt',
+    wishCopiedPrompt: 'Prompt Copied',
+    wishClaimAction: 'Copy /claim & Open Issue ↗',
+    wishClaimCopiedHint: 'Copied "/claim" to your clipboard — paste it as a comment on the GitHub Issue to claim this wish!',
+    wishUseExampleAction: 'Use Idea as Wish Template',
+    wishLaunchAppAction: 'Launch App Now',
+    wishOpenAppExternal: 'Open Live App ↗',
+    wishGithubDiscuss: 'Discuss on GitHub ↗',
+    wishFormTitle: 'Make a New Wish',
+    wishFormNote: 'Submitting opens a pre-filled GitHub Issue. Click Create on GitHub and it will sync back to the Wish Pool.',
+    wishFieldTitle: 'Wish Title',
+    wishFieldTitleHint: '4–80 characters summarizing the app or game you want',
+    wishFieldTitlePlaceholder: 'e.g. Pixel-Art Pomodoro Desk Pet',
+    wishFieldTitleErr: 'Please enter a wish title between 4 and 80 characters.',
+    wishFieldCategory: 'Category',
+    wishFieldDesc: 'Idea Description',
+    wishFieldDescHint: 'At least 12 characters explaining core gameplay, UX, or use case',
+    wishFieldDescPlaceholder: 'Describe how it works, the vibe, or the problem it solves...',
+    wishFieldDescErr: 'Please write at least 12 characters so developers understand what to build.',
+    wishFieldPrompt: 'Suggested Vibecoding Prompt (Optional)',
+    wishFieldPromptHint: 'Include an optional starter prompt or stack hint (e.g. single-file HTML, Three.js)',
+    wishFieldPromptPlaceholder: 'e.g. Build a single-file HTML pixel-art Pomodoro timer...',
+    wishFieldTags: 'Tags (Optional)',
+    wishFieldTagsHint: 'Comma-separated, up to 3 tags',
+    wishFieldTagsPlaceholder: 'Pixel Art, Pomodoro, Desk Pet',
+    wishCancelBtn: 'Cancel',
+    wishSubmitGithub: 'Continue on GitHub ↗',
+    wishRedirectBanner: 'Opened a pre-filled GitHub Issue tab! Once you click Create on GitHub, wait a moment and click Refresh above to see it here.',
+    wishStepsTitle: 'How Claiming & Shipping Works',
+    wishStep1: 'Comment <code>/claim</code> on the GitHub Issue to mark this wish as In Progress.',
+    wishStep2: 'Copy the prompt above and build it with your favorite coding agent.',
+    wishStep3: 'Submit via <code>submit-app</code> and comment <code>/fulfill &lt;app-id or URL&gt;</code> on the issue to close it.',
+    wishPromptLabel: 'SUGGESTED VIBECODING PROMPT',
+    wishAuthorLabel: 'Wished by',
+    wishVotesLabel: 'Votes',
+    wishFulfilledAppMissing: 'The linked app URL is not ready yet. Check the GitHub Issue for details.',
   },
 };
 
@@ -135,7 +253,22 @@ function detectInitialLang() {
   return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
 }
 
-const VALID_PAGES = new Set(['store', 'tools', 'tutorials', 'submit']);
+const VALID_PAGES = new Set(['store', 'wishes', 'tools', 'tutorials', 'submit']);
+
+const GITHUB_REPO = 'pengqianhan/vibecoding-app-store';
+const WISH_ISSUE_CATEGORY_MAP = {
+  game: '游戏 (game)',
+  world: '3D 世界 (world)',
+  app: '应用 (app)',
+};
+const WISH_CATEGORY_LABELS = {
+  game: { zh: '游戏', en: 'Game' },
+  world: { zh: '3D 世界', en: '3D World' },
+  app: { zh: '应用', en: 'App' },
+};
+const WISH_STATUS_ORDER = { open: 0, claimed: 1, fulfilled: 2 };
+const WISH_LIVE_CACHE_KEY = 'vibe-wishes-live-cache';
+const WISH_LIVE_CACHE_TTL_MS = 2 * 60 * 1000;
 
 function getPageFromHash() {
   const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
@@ -158,14 +291,20 @@ const state = {
   page: getPageFromHash(),
   apps: [],
   resources: [],
+  wishes: [],
   featured: [],
   activeFeaturedIdx: 0,
   rotorAngle: 0,
   category: 'all',
   toolGroup: 'all',
+  wishStatus: 'all',
+  wishCategory: 'all',
   query: '',
   toolsQuery: '',
   tutorialsQuery: '',
+  wishesQuery: '',
+  activeWishId: null,
+  wishesLiveSynced: false,
   sfxEnabled: true,
 };
 
@@ -226,6 +365,35 @@ const dialogRepo = document.getElementById('dialogRepo');
 const dialogOpenExternal = document.getElementById('dialogOpenExternal');
 const dialogFrame = document.getElementById('dialogFrame');
 const dialogClose = document.getElementById('dialogClose');
+
+// Wish Pool elements
+const openCreateWishBtn = document.getElementById('openCreateWishBtn');
+const refreshWishesBtn = document.getElementById('refreshWishesBtn');
+const wishCountOpen = document.getElementById('wishCountOpen');
+const wishCountClaimed = document.getElementById('wishCountClaimed');
+const wishCountFulfilled = document.getElementById('wishCountFulfilled');
+const wishStatusButtons = [...document.querySelectorAll('[data-wish-status]')];
+const wishCategoryButtons = [...document.querySelectorAll('[data-wish-category]')];
+const wishesSearchInput = document.getElementById('wishesSearchInput');
+const wishBanner = document.getElementById('wishBanner');
+const wishesGrid = document.getElementById('wishesGrid');
+
+const wishDetailDialog = document.getElementById('wishDetailDialog');
+const wishDetailStatus = document.getElementById('wishDetailStatus');
+const wishDetailCategory = document.getElementById('wishDetailCategory');
+const wishDetailIssueNum = document.getElementById('wishDetailIssueNum');
+const wishDetailTitle = document.getElementById('wishDetailTitle');
+const wishDetailBody = document.getElementById('wishDetailBody');
+const wishDetailClose = document.getElementById('wishDetailClose');
+
+const createWishDialog = document.getElementById('createWishDialog');
+const createWishClose = document.getElementById('createWishClose');
+const createWishCancel = document.getElementById('createWishCancel');
+const createWishForm = document.getElementById('createWishForm');
+const wishTitleInput = document.getElementById('wishTitleInput');
+const wishDescInput = document.getElementById('wishDescInput');
+const wishPromptInput = document.getElementById('wishPromptInput');
+const wishTagsInput = document.getElementById('wishTagsInput');
 
 // =========================
 // Subtle Mechanical Ceramic Click (Web Audio)
@@ -344,37 +512,84 @@ async function closeTopLayer(el) {
   el.close();
 }
 
-// Route cancel (Esc / closedby light dismiss) through smooth exit helper
-dialog.addEventListener('cancel', (event) => {
-  event.preventDefault();
-  closeTopLayer(dialog);
-});
+function setupModalDialog(dialogEl, { onClose } = {}) {
+  if (!dialogEl) return;
 
-// Fallback for browsers without closedby attribute support (e.g. Safari)
-if (!('closedBy' in HTMLDialogElement.prototype)) {
-  dialog.addEventListener('click', (event) => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    const inside =
-      rect.top <= event.clientY &&
-      event.clientY <= rect.top + rect.height &&
-      rect.left <= event.clientX &&
-      event.clientX <= rect.left + rect.width;
-    if (!inside) closeTopLayer(dialog);
+  // Route cancel (Esc / closedby light dismiss) through smooth exit helper
+  dialogEl.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeTopLayer(dialogEl);
+  });
+
+  // Fallback for browsers without closedby attribute support (e.g. Safari)
+  // Require both pointerdown and pointerup outside the dialog rect so text-selection drags do not dismiss
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutside = (e) => {
+      const r = dialogEl.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialogEl.addEventListener('pointerdown', (e) => {
+      pressedOutside = isOutside(e);
+    });
+    dialogEl.addEventListener('pointerup', (e) => {
+      if (pressedOutside && isOutside(e)) {
+        closeTopLayer(dialogEl);
+      }
+      pressedOutside = false;
+    });
+  }
+
+  dialogEl.addEventListener('close', () => {
+    dialogEl.returnValue = '';
+    if (typeof onClose === 'function') onClose();
   });
 }
+
+setupModalDialog(dialog, {
+  onClose: () => {
+    dialogFrame.src = 'about:blank';
+  },
+});
 
 dialogClose.addEventListener('click', () => {
   playClick(480);
   closeTopLayer(dialog);
 });
 
-dialog.addEventListener('close', () => {
-  dialogFrame.src = 'about:blank';
+setupModalDialog(wishDetailDialog, {
+  onClose: () => {
+    state.activeWishId = null;
+  },
 });
 
+if (wishDetailClose) {
+  wishDetailClose.addEventListener('click', () => {
+    playClick(480);
+    closeTopLayer(wishDetailDialog);
+  });
+}
+
+setupModalDialog(createWishDialog);
+
+if (createWishClose) {
+  createWishClose.addEventListener('click', () => {
+    playClick(480);
+    closeTopLayer(createWishDialog);
+  });
+}
+
+if (createWishCancel) {
+  createWishCancel.addEventListener('click', () => {
+    playClick(480);
+    closeTopLayer(createWishDialog);
+  });
+}
+
 function updateDocumentTitle() {
-  if (state.page === 'tools') {
+  if (state.page === 'wishes') {
+    document.title = t('pageTitleWishes');
+  } else if (state.page === 'tools') {
     document.title = t('pageTitleTools');
   } else if (state.page === 'tutorials') {
     document.title = t('pageTitleTutorials');
@@ -430,8 +645,12 @@ function applyLanguage() {
     const active = state.featured[state.activeFeaturedIdx];
     if (active) oledTitle.textContent = appField(active, 'shortTitle') || appField(active, 'title');
   }
-  if (state.apps.length || state.resources.length) {
+  if (state.apps.length || state.resources.length || state.wishes.length) {
     renderAllGrids();
+  }
+  if (wishDetailDialog?.open && state.activeWishId) {
+    const activeWish = state.wishes.find((w) => w.id === state.activeWishId);
+    if (activeWish) openWishDetailModal(activeWish, { silent: true });
   }
 }
 
@@ -1056,9 +1275,793 @@ function renderResourceGrid(gridEl, category, query, emptyKey) {
 function renderAllGrids() {
   cardCanvases.length = 0;
   renderStoreGrid();
+  renderWishesGrid();
   renderToolsSections();
   renderResourceGrid(tutorialsGrid, 'tutorial', state.tutorialsQuery, 'emptyTutorials');
   drawAllPreviews();
+}
+
+// =========================
+// Accessible Form Validation (modern-web-guidance: validate-input-after-interaction + accessible-error-announcement)
+// =========================
+let validationAnnouncer = null;
+let announceTimer = null;
+let announcedField = null;
+
+function ensureValidationAnnouncer() {
+  if (validationAnnouncer) return validationAnnouncer;
+  const el = document.createElement('div');
+  el.setAttribute('aria-live', 'polite');
+  el.classList.add('visually-hidden');
+  document.body.append(el);
+  validationAnnouncer = el;
+  return el;
+}
+
+function setupAccessibleFormValidation(form) {
+  if (!form) return;
+  const announcer = ensureValidationAnnouncer();
+  const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+  const dirtyState = new WeakMap();
+  const flagged = new WeakSet();
+  const announced = new WeakSet();
+
+  const linkError = (el, shown) => {
+    const errorId = el.dataset.error;
+    if (!errorId) return;
+    const ids = (el.getAttribute('aria-describedby') || '')
+      .split(/\s+/)
+      .filter((id) => id && id !== errorId);
+    if (shown) ids.push(errorId);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
+  };
+
+  const spokenText = (node) => {
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+    copy
+      .querySelectorAll('[role="img"][aria-label]')
+      .forEach((n) => n.replaceWith(`${n.getAttribute('aria-label')}: `));
+    return copy.textContent.replace(/\s+/g, ' ').trim();
+  };
+
+  const announceError = (el) => {
+    const error = document.getElementById(el.dataset.error);
+    if (!error) return;
+    const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : '';
+    clearTimeout(announceTimer);
+    announcer.textContent = '';
+    announcedField = el;
+    announceTimer = setTimeout(() => {
+      announcer.textContent = label + spokenText(error);
+    }, 500);
+  };
+
+  const enforceTrimmedValidity = (el) => {
+    if (!el.matches?.('input, textarea')) return;
+    if (el.required && el.value.length > 0 && !el.value.trim()) {
+      el.setCustomValidity('Please enter non-whitespace text.');
+    } else {
+      el.setCustomValidity('');
+    }
+  };
+
+  const syncAria = (el, announce = false) => {
+    if (!el.matches?.('input, select, textarea')) return;
+    enforceTrimmedValidity(el);
+    const invalid = supportsUserInvalid
+      ? el.matches(':user-invalid')
+      : el.classList.contains('user-invalid-fallback');
+
+    if (invalid) {
+      if (announce && !announced.has(el)) {
+        announceError(el);
+        announced.add(el);
+      }
+      el.setAttribute('aria-invalid', 'true');
+      linkError(el, true);
+      flagged.add(el);
+    } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+      el.setAttribute('aria-invalid', 'false');
+      linkError(el, false);
+      flagged.delete(el);
+      announced.delete(el);
+      if (announcedField === el) {
+        clearTimeout(announceTimer);
+        announcer.textContent = '';
+      }
+    }
+  };
+
+  const updateFallbackState = (input, announce = false) => {
+    enforceTrimmedValidity(input);
+    const isValid = input.validity.valid;
+    input.classList.toggle('user-invalid-fallback', !isValid);
+    input.classList.toggle('user-valid-fallback', isValid);
+    syncAria(input, announce);
+  };
+
+  form.querySelectorAll('input, select, textarea').forEach((el) => {
+    el.setAttribute('aria-invalid', 'false');
+    linkError(el, false);
+  });
+
+  form.addEventListener(
+    'blur',
+    (e) => {
+      const el = e.target;
+      if (!el.matches?.('input, select, textarea')) return;
+      if (!supportsUserInvalid) {
+        const st = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+        st.hasBlurred = true;
+        dirtyState.set(el, st);
+        if (st.hasInteracted) updateFallbackState(el, true);
+      } else {
+        syncAria(el, true);
+      }
+    },
+    true
+  );
+
+  form.addEventListener('input', (e) => {
+    const el = e.target;
+    if (!el.matches?.('input, select, textarea')) return;
+    enforceTrimmedValidity(el);
+    if (!supportsUserInvalid) {
+      const st = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+      st.hasInteracted = true;
+      dirtyState.set(el, st);
+      if (st.hasBlurred) updateFallbackState(el, false);
+    } else if (el.hasAttribute('aria-invalid')) {
+      syncAria(el, false);
+    }
+  });
+
+  form.addEventListener(
+    'change',
+    (e) => {
+      const el = e.target;
+      if (!el.matches?.('input, select, textarea')) return;
+      if (!supportsUserInvalid) {
+        const st = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+        st.hasInteracted = true;
+        dirtyState.set(el, st);
+        if (st.hasBlurred) updateFallbackState(el, true);
+      } else {
+        syncAria(el, true);
+      }
+    },
+    true
+  );
+
+  form.addEventListener(
+    'invalid',
+    (e) => {
+      const el = e.target;
+      announced.add(el);
+      if (!supportsUserInvalid) {
+        dirtyState.set(el, { hasInteracted: true, hasBlurred: true });
+        updateFallbackState(el, false);
+      } else {
+        syncAria(el, false);
+      }
+    },
+    true
+  );
+
+  form.addEventListener('reset', () => {
+    setTimeout(() => {
+      for (const el of form.elements) {
+        dirtyState.delete(el);
+        flagged.delete(el);
+        announced.delete(el);
+        el.classList?.remove('user-invalid-fallback', 'user-valid-fallback');
+        if (el.setCustomValidity) el.setCustomValidity('');
+        if (el.matches?.('input, select, textarea')) {
+          el.setAttribute('aria-invalid', 'false');
+          linkError(el, false);
+        }
+      }
+      clearTimeout(announceTimer);
+      announcer.textContent = '';
+    });
+  });
+}
+
+setupAccessibleFormValidation(createWishForm);
+
+// =========================
+// Wish Pool (许愿池) Helpers, Rendering & Modals
+// =========================
+function safeHttpsUrl(value) {
+  if (typeof value !== 'string') return '';
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' ? parsed.toString() : '';
+  } catch {
+    return '';
+  }
+}
+
+function safeAssetOrHttpsUrl(value) {
+  if (typeof value !== 'string') return '';
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('./assets/') || trimmed.startsWith('./demos/')) return trimmed;
+  return safeHttpsUrl(trimmed);
+}
+
+function wishStatusLabel(status) {
+  if (status === 'claimed') return t('wishStatusClaimed');
+  if (status === 'fulfilled') return t('wishStatusFulfilled');
+  return t('wishStatusOpen');
+}
+
+function wishCategoryLabel(wish) {
+  const localized = appField(wish, 'categoryLabel');
+  if (localized) return localized;
+  const entry = WISH_CATEGORY_LABELS[wish.category] || WISH_CATEGORY_LABELS.app;
+  return state.lang === 'en' ? entry.en : entry.zh;
+}
+
+function wishTags(wish) {
+  if (state.lang === 'en' && Array.isArray(wish.en?.tags) && wish.en.tags.length) {
+    return wish.en.tags;
+  }
+  return Array.isArray(wish.tags) ? wish.tags : [];
+}
+
+function matchesWishQuery(wish, q) {
+  if (!q) return true;
+  const hay = [
+    wish.id,
+    wish.title,
+    wish.description,
+    wish.prompt,
+    wish.author,
+    wish.claimedBy,
+    wish.categoryLabel,
+    ...(Array.isArray(wish.tags) ? wish.tags : []),
+    wish.en?.title,
+    wish.en?.description,
+    wish.en?.categoryLabel,
+    ...(Array.isArray(wish.en?.tags) ? wish.en.tags : []),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  return hay.includes(q);
+}
+
+function parseWishBody(body) {
+  const text = String(body || '').replace(/\r\n/g, '\n');
+  const sections = new Map();
+  const matches = [...text.matchAll(/^###\s+(.+)$/gm)];
+  for (let i = 0; i < matches.length; i++) {
+    const heading = matches[i][1].trim().toLowerCase();
+    const start = matches[i].index + matches[i][0].length;
+    const end = i + 1 < matches.length ? matches[i + 1].index : text.length;
+    const val = text.slice(start, end).trim();
+    sections.set(heading, /^_No response_$/i.test(val) ? '' : val);
+  }
+
+  let rawCategory = '';
+  let description = '';
+  let prompt = '';
+  let rawTags = '';
+  for (const [heading, content] of sections.entries()) {
+    if (!rawCategory && (heading.includes('category') || heading.includes('类型'))) {
+      rawCategory = content;
+    } else if (!description && (heading.includes('summary') || heading.includes('idea') || heading.includes('描述'))) {
+      description = content;
+    } else if (!prompt && (heading.includes('prompt') || heading.includes('提示词'))) {
+      prompt = content;
+    } else if (!rawTags && (heading.includes('tag') || heading.includes('标签'))) {
+      rawTags = content;
+    }
+  }
+  if (!description && matches.length === 0) {
+    description = /^_No response_$/i.test(text.trim()) ? '' : text.trim();
+  }
+
+  const catRaw = rawCategory.toLowerCase();
+  let category = 'app';
+  if (catRaw === 'game' || catRaw.includes('(game)') || catRaw.includes('游戏')) category = 'game';
+  else if (catRaw === 'world' || catRaw.includes('(world)') || catRaw.includes('3d')) category = 'world';
+
+  const tags = rawTags
+    ? rawTags
+        .split(/[,，、]+/)
+        .map((tag) => tag.trim())
+        .filter(Boolean)
+        .slice(0, 4)
+    : [];
+
+  return { category, description, prompt, tags };
+}
+
+function normalizeGitHubIssueToWish(issue, existingByNumber) {
+  const labels = new Set((issue.labels || []).map((l) => l.name));
+  const parsed = parseWishBody(issue.body);
+  const prev = existingByNumber.get(issue.number);
+  const catInfo = WISH_CATEGORY_LABELS[parsed.category] || WISH_CATEGORY_LABELS.app;
+  const cleanTitle = String(issue.title || '')
+    .replace(/^\s*(?:\[wish\]|【许愿】|\[许愿\])\s*/i, '')
+    .trim() || `Wish #${issue.number}`;
+
+  let status = 'open';
+  if (labels.has('wish:fulfilled') || issue.state === 'closed') status = 'fulfilled';
+  else if (labels.has('wish:claimed') || prev?.claimedBy) status = 'claimed';
+
+  return {
+    id: `wish-${issue.number}`,
+    issueNumber: issue.number,
+    issueUrl: safeHttpsUrl(issue.html_url),
+    title: cleanTitle,
+    category: parsed.category,
+    categoryLabel: catInfo.zh,
+    status,
+    description: parsed.description || cleanTitle,
+    prompt: parsed.prompt,
+    tags: parsed.tags,
+    author: issue.user?.login || 'community',
+    authorAvatar: safeHttpsUrl(issue.user?.avatar_url || ''),
+    claimedBy: status === 'open' ? '' : (prev?.claimedBy || ''),
+    claimedByAvatar: status === 'open' ? '' : (prev?.claimedByAvatar || ''),
+    claimedAt: status === 'open' ? '' : (prev?.claimedAt || ''),
+    fulfilledAppId: status === 'fulfilled' ? (prev?.fulfilledAppId || '') : '',
+    fulfilledUrl: status === 'fulfilled' ? (prev?.fulfilledUrl || '') : '',
+    votes: Number(issue.reactions?.['+1'] ?? 0) || 0,
+    createdAt: issue.created_at || '',
+    updatedAt: issue.updated_at || '',
+    en: {
+      categoryLabel: catInfo.en,
+    },
+  };
+}
+
+async function hydrateLiveWishes({ force = false } = {}) {
+  const ignoredClose = new Set(['wontfix', 'duplicate', 'invalid']);
+  try {
+    let issues = null;
+    if (!force) {
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(WISH_LIVE_CACHE_KEY) || 'null');
+        if (cached && Date.now() - cached.ts < WISH_LIVE_CACHE_TTL_MS && Array.isArray(cached.issues)) {
+          issues = cached.issues;
+        }
+      } catch {}
+    }
+
+    if (!issues) {
+      const res = await fetch(
+        `https://api.github.com/repos/${GITHUB_REPO}/issues?labels=wish&state=all&per_page=100`,
+        { headers: { Accept: 'application/vnd.github+json' } }
+      );
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!Array.isArray(data)) return;
+      issues = data;
+      try {
+        sessionStorage.setItem(WISH_LIVE_CACHE_KEY, JSON.stringify({ ts: Date.now(), issues }));
+      } catch {}
+    }
+
+    const validIssues = issues.filter((issue) => {
+      if (!issue || issue.pull_request) return false;
+      const labels = new Set((issue.labels || []).map((l) => l.name));
+      if (issue.state === 'closed') {
+        for (const bad of ignoredClose) {
+          if (labels.has(bad)) return false;
+        }
+      }
+      return true;
+    });
+
+    if (validIssues.length === 0) return;
+
+    const existingByNumber = new Map(
+      state.wishes
+        .filter((w) => typeof w.issueNumber === 'number')
+        .map((w) => [w.issueNumber, w])
+    );
+
+    state.wishes = validIssues.map((issue) => normalizeGitHubIssueToWish(issue, existingByNumber));
+    state.wishesLiveSynced = true;
+    renderWishesGrid();
+    if (wishDetailDialog?.open && state.activeWishId) {
+      const activeWish = state.wishes.find((w) => w.id === state.activeWishId);
+      if (activeWish) openWishDetailModal(activeWish, { silent: true });
+    }
+  } catch {}
+}
+
+function createWishCard(wish) {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'app-card ceramic-surface wish-card';
+
+  const status = wish.status || 'open';
+  const title = escapeHtml(appField(wish, 'title'));
+  const desc = escapeHtml(appField(wish, 'description'));
+  const catLabel = escapeHtml(wishCategoryLabel(wish));
+  const statusText = escapeHtml(wishStatusLabel(status));
+  const tags = wishTags(wish);
+  const authorAvatar = safeAssetOrHttpsUrl(wish.authorAvatar);
+  const claimerAvatar = safeAssetOrHttpsUrl(wish.claimedByAvatar);
+  const votes = Number(wish.votes || 0);
+
+  let ctaKey = 'wishCtaClaim';
+  if (status === 'claimed') ctaKey = 'wishCtaDetails';
+  if (status === 'fulfilled') ctaKey = 'wishCtaPlay';
+
+  let claimerHtml = '';
+  if (status === 'claimed' && wish.claimedBy) {
+    claimerHtml = `
+      <div class="wish-claimer-row">
+        ${claimerAvatar ? `<img class="wish-claimer-avatar" src="${escapeHtml(claimerAvatar)}" alt="" loading="lazy" />` : ''}
+        <span>@${escapeHtml(wish.claimedBy)} · ${escapeHtml(t('wishClaimedBy'))}</span>
+      </div>
+    `;
+  } else if (status === 'fulfilled') {
+    const builder = wish.claimedBy || wish.author;
+    claimerHtml = `
+      <div class="wish-claimer-row">
+        ${claimerAvatar ? `<img class="wish-claimer-avatar" src="${escapeHtml(claimerAvatar)}" alt="" loading="lazy" />` : ''}
+        <span>${escapeHtml(t('wishFulfilledBy'))} @${escapeHtml(builder)} ${escapeHtml(t('wishShippedTag'))}</span>
+      </div>
+    `;
+  }
+
+  const tagsHtml = tags.length
+    ? `<div class="wish-tags">${tags.map((tag) => `<span class="wish-tag">${escapeHtml(tag)}</span>`).join('')}</div>`
+    : '';
+
+  const exampleBadge = wish.isExample
+    ? `<span class="wish-example-badge">${escapeHtml(t('wishExampleBadge'))}</span>`
+    : '';
+
+  card.innerHTML = `
+    <div class="wish-card-top">
+      <span class="wish-status-pill wish-status-pill--${escapeHtml(status)}">
+        <span class="wish-status-dot wish-status-dot--${escapeHtml(status)}" aria-hidden="true"></span>
+        <span>${statusText}</span>
+      </span>
+      <div class="wish-card-top-right">
+        ${exampleBadge}
+        <span class="app-card-cat">${catLabel}</span>
+      </div>
+    </div>
+    <h3 class="app-card-title">${title}</h3>
+    <p class="app-card-desc">${desc}</p>
+    ${tagsHtml}
+    ${claimerHtml}
+    <div class="app-card-foot">
+      <span class="wish-author-meta">
+        ${authorAvatar ? `<img class="wish-author-avatar" src="${escapeHtml(authorAvatar)}" alt="" loading="lazy" />` : ''}
+        <span class="wish-author-handle">@${escapeHtml(wish.author || 'community')}</span>
+        <span class="wish-votes-badge" title="${votes} ${escapeHtml(t('wishVotesLabel'))}">▲ ${votes}</span>
+      </span>
+      <span class="app-card-cta">${escapeHtml(t(ctaKey))}</span>
+    </div>
+  `;
+
+  card.addEventListener('click', () => openWishDetailModal(wish));
+  return card;
+}
+
+function renderWishesGrid() {
+  if (!wishesGrid) return;
+
+  const counts = { open: 0, claimed: 0, fulfilled: 0 };
+  state.wishes.forEach((w) => {
+    if (w.status === 'claimed') counts.claimed += 1;
+    else if (w.status === 'fulfilled') counts.fulfilled += 1;
+    else counts.open += 1;
+  });
+  if (wishCountOpen) wishCountOpen.textContent = String(counts.open);
+  if (wishCountClaimed) wishCountClaimed.textContent = String(counts.claimed);
+  if (wishCountFulfilled) wishCountFulfilled.textContent = String(counts.fulfilled);
+
+  const q = state.wishesQuery.trim().toLowerCase();
+  const items = state.wishes
+    .filter((w) => {
+      const matchStatus = state.wishStatus === 'all' || w.status === state.wishStatus;
+      const matchCat = state.wishCategory === 'all' || w.category === state.wishCategory;
+      return matchStatus && matchCat && matchesWishQuery(w, q);
+    })
+    .slice()
+    .sort((a, b) => {
+      const sa = WISH_STATUS_ORDER[a.status] ?? 9;
+      const sb = WISH_STATUS_ORDER[b.status] ?? 9;
+      if (sa !== sb) return sa - sb;
+      if ((b.votes || 0) !== (a.votes || 0)) return (b.votes || 0) - (a.votes || 0);
+      return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+    });
+
+  wishesGrid.innerHTML = '';
+  if (items.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-state';
+    empty.textContent = t('wishEmpty');
+    wishesGrid.appendChild(empty);
+    return;
+  }
+
+  items.forEach((wish) => {
+    wishesGrid.appendChild(createWishCard(wish));
+  });
+}
+
+function openWishDetailModal(wish, { silent = false } = {}) {
+  if (!wish || !wishDetailDialog) return;
+  if (!silent) playClick(720);
+  state.activeWishId = wish.id;
+
+  const status = wish.status || 'open';
+  wishDetailStatus.className = `wish-status-pill wish-status-pill--${status}`;
+  wishDetailStatus.innerHTML = `
+    <span class="wish-status-dot wish-status-dot--${escapeHtml(status)}" aria-hidden="true"></span>
+    <span>${escapeHtml(wishStatusLabel(status))}</span>
+  `;
+  wishDetailCategory.textContent = wishCategoryLabel(wish);
+  wishDetailIssueNum.textContent = wish.issueNumber ? `#${wish.issueNumber}` : t('wishExampleBadge');
+  wishDetailTitle.textContent = appField(wish, 'title');
+
+  const authorAvatar = safeAssetOrHttpsUrl(wish.authorAvatar);
+  const claimerAvatar = safeAssetOrHttpsUrl(wish.claimedByAvatar);
+  const tags = wishTags(wish);
+  const promptText = appField(wish, 'prompt');
+  const issueUrl = safeHttpsUrl(wish.issueUrl);
+  const matchedApp = wish.fulfilledAppId ? state.apps.find((a) => a.id === wish.fulfilledAppId) : null;
+  const fulfilledUrl = safeAssetOrHttpsUrl(wish.fulfilledUrl) || (matchedApp ? safeAssetOrHttpsUrl(matchedApp.url) : '');
+
+  const claimerSection = wish.claimedBy
+    ? `
+      <div class="wish-claimer-row">
+        ${claimerAvatar ? `<img class="wish-claimer-avatar" src="${escapeHtml(claimerAvatar)}" alt="" />` : ''}
+        <span>${
+          status === 'fulfilled'
+            ? `${escapeHtml(t('wishFulfilledBy'))} @${escapeHtml(wish.claimedBy)} ${escapeHtml(t('wishShippedTag'))}`
+            : `@${escapeHtml(wish.claimedBy)} · ${escapeHtml(t('wishClaimedBy'))}`
+        }</span>
+      </div>
+    `
+    : '';
+
+  const tagsSection = tags.length
+    ? `<div class="wish-tags">${tags.map((tag) => `<span class="wish-tag">${escapeHtml(tag)}</span>`).join('')}</div>`
+    : '';
+
+  const promptSection = promptText
+    ? `
+      <div class="wish-detail-section">
+        <div class="code-well recess-track">
+          <div class="code-well-head">
+            <span>${escapeHtml(t('wishPromptLabel'))}</span>
+            <button id="wishCopyPromptBtn" class="ceramic-btn" type="button">${escapeHtml(t('wishCopyPrompt'))}</button>
+          </div>
+          <pre id="wishPromptPre">${escapeHtml(promptText)}</pre>
+        </div>
+      </div>
+    `
+    : '';
+
+  let lifecycleContent = '';
+  if (status === 'fulfilled') {
+    lifecycleContent = `
+      <div class="wish-lifecycle-card recess-track">
+        ${claimerSection}
+        <div class="wish-detail-actions">
+          ${matchedApp ? `<button id="wishLaunchAppBtn" class="ceramic-btn ceramic-btn--accent" type="button">${escapeHtml(t('wishLaunchAppAction'))}</button>` : ''}
+          ${fulfilledUrl ? `<a class="ceramic-btn" href="${escapeHtml(fulfilledUrl)}" target="_blank" rel="noreferrer">${escapeHtml(t('wishOpenAppExternal'))}</a>` : ''}
+          ${issueUrl ? `<a class="ceramic-btn" href="${escapeHtml(issueUrl)}" target="_blank" rel="noreferrer">${escapeHtml(t('wishGithubDiscuss'))}</a>` : ''}
+          ${!matchedApp && !fulfilledUrl ? `<p class="wish-action-hint">${escapeHtml(t('wishFulfilledAppMissing'))}</p>` : ''}
+        </div>
+      </div>
+    `;
+  } else {
+    lifecycleContent = `
+      <div class="wish-lifecycle-card recess-track">
+        <h2 class="wish-detail-section-title">${escapeHtml(t('wishStepsTitle'))}</h2>
+        ${claimerSection}
+        <ol class="wish-steps">
+          <li>${t('wishStep1')}</li>
+          <li>${t('wishStep2')}</li>
+          <li>${t('wishStep3')}</li>
+        </ol>
+        <div class="wish-detail-actions">
+          ${
+            issueUrl
+              ? `
+                ${status === 'open' ? `<button id="wishClaimBtn" class="ceramic-btn ceramic-btn--accent" type="button">${escapeHtml(t('wishClaimAction'))}</button>` : ''}
+                <a class="ceramic-btn" href="${escapeHtml(issueUrl)}" target="_blank" rel="noreferrer">${escapeHtml(t('wishGithubDiscuss'))}</a>
+              `
+              : `<button id="wishUseExampleBtn" class="ceramic-btn ceramic-btn--accent" type="button">${escapeHtml(t('wishUseExampleAction'))}</button>`
+          }
+        </div>
+        <p id="wishClaimFeedback" class="wish-action-hint" hidden></p>
+      </div>
+    `;
+  }
+
+  wishDetailBody.innerHTML = `
+    <div class="wish-detail-meta">
+      <span class="wish-author-meta">
+        ${authorAvatar ? `<img class="wish-author-avatar" src="${escapeHtml(authorAvatar)}" alt="" />` : ''}
+        <span>${escapeHtml(t('wishAuthorLabel'))}: <strong>@${escapeHtml(wish.author || 'community')}</strong></span>
+      </span>
+      <span class="wish-votes-badge">▲ ${Number(wish.votes || 0)} · ${escapeHtml(t('wishVotesLabel'))}</span>
+    </div>
+    <p class="wish-detail-desc">${escapeHtml(appField(wish, 'description'))}</p>
+    ${tagsSection}
+    ${promptSection}
+    ${lifecycleContent}
+  `;
+
+  const copyPromptBtn = document.getElementById('wishCopyPromptBtn');
+  if (copyPromptBtn) {
+    copyPromptBtn.addEventListener('click', async () => {
+      playClick(720);
+      try {
+        await navigator.clipboard.writeText(promptText);
+        copyPromptBtn.textContent = t('wishCopiedPrompt');
+        setTimeout(() => {
+          copyPromptBtn.textContent = t('wishCopyPrompt');
+        }, 1600);
+      } catch {}
+    });
+  }
+
+  const claimBtn = document.getElementById('wishClaimBtn');
+  if (claimBtn && issueUrl) {
+    claimBtn.addEventListener('click', async () => {
+      playClick(740);
+      try {
+        await navigator.clipboard.writeText('/claim');
+        const feedback = document.getElementById('wishClaimFeedback');
+        if (feedback) {
+          feedback.textContent = t('wishClaimCopiedHint');
+          feedback.hidden = false;
+        }
+      } catch {}
+      window.open(`${issueUrl}#new_comment_field`, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  const launchAppBtn = document.getElementById('wishLaunchAppBtn');
+  if (launchAppBtn && matchedApp) {
+    launchAppBtn.addEventListener('click', () => {
+      wishDetailDialog.close();
+      openAppModal(matchedApp);
+    });
+  }
+
+  const useExampleBtn = document.getElementById('wishUseExampleBtn');
+  if (useExampleBtn) {
+    useExampleBtn.addEventListener('click', () => {
+      playClick(680);
+      wishDetailDialog.close();
+      openCreateWishModal({
+        title: appField(wish, 'title'),
+        category: wish.category,
+        summary: appField(wish, 'description'),
+        prompt: promptText,
+        tags: tags.join(', '),
+      });
+    });
+  }
+
+  if (!wishDetailDialog.open) {
+    wishDetailDialog.removeAttribute('data-closing');
+    wishDetailDialog.showModal();
+  }
+}
+
+function openCreateWishModal(prefill = null) {
+  if (!createWishDialog || !createWishForm) return;
+  playClick(700);
+  createWishForm.reset();
+  if (prefill) {
+    if (prefill.title && wishTitleInput) wishTitleInput.value = prefill.title;
+    if (prefill.summary && wishDescInput) wishDescInput.value = prefill.summary;
+    if (prefill.prompt && wishPromptInput) wishPromptInput.value = prefill.prompt;
+    if (prefill.tags && wishTagsInput) wishTagsInput.value = prefill.tags;
+    if (prefill.category) {
+      const radio = createWishForm.querySelector(`input[name="category"][value="${prefill.category}"]`);
+      if (radio) radio.checked = true;
+    }
+  }
+  createWishDialog.removeAttribute('data-closing');
+  createWishDialog.showModal();
+}
+
+if (openCreateWishBtn) {
+  openCreateWishBtn.addEventListener('click', () => openCreateWishModal());
+}
+
+if (refreshWishesBtn) {
+  refreshWishesBtn.addEventListener('click', async () => {
+    playClick(660);
+    refreshWishesBtn.disabled = true;
+    refreshWishesBtn.textContent = t('wishRefreshing');
+    await hydrateLiveWishes({ force: true });
+    refreshWishesBtn.disabled = false;
+    refreshWishesBtn.textContent = t('wishRefreshBtn');
+  });
+}
+
+if (createWishForm) {
+  createWishForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    [wishTitleInput, wishDescInput].forEach((el) => {
+      if (el?.required && el.value.length > 0 && !el.value.trim()) {
+        el.setCustomValidity('Please enter non-whitespace text.');
+      } else {
+        el?.setCustomValidity('');
+      }
+    });
+
+    if (!createWishForm.checkValidity()) {
+      createWishForm.reportValidity();
+      return;
+    }
+
+    playClick(760);
+    const formData = new FormData(createWishForm);
+    const title = String(formData.get('title') || '').trim();
+    const category = String(formData.get('category') || 'app');
+    const summary = String(formData.get('summary') || '').trim();
+    const prompt = String(formData.get('prompt') || '').trim();
+    const tags = String(formData.get('tags') || '').trim();
+
+    const params = new URLSearchParams({
+      template: 'wish.yml',
+      title: `[Wish] ${title}`,
+      category: WISH_ISSUE_CATEGORY_MAP[category] || WISH_ISSUE_CATEGORY_MAP.app,
+      summary,
+    });
+    if (prompt) params.set('prompt', prompt);
+    if (tags) params.set('tags', tags);
+
+    const issueUrl = `https://github.com/${GITHUB_REPO}/issues/new?${params.toString()}`;
+    window.open(issueUrl, '_blank', 'noopener,noreferrer');
+
+    closeTopLayer(createWishDialog);
+    createWishForm.reset();
+    if (wishBanner) {
+      wishBanner.textContent = t('wishRedirectBanner');
+      wishBanner.hidden = false;
+    }
+  });
+}
+
+wishStatusButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    playClick(640);
+    state.wishStatus = btn.dataset.wishStatus;
+    wishStatusButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+    renderWishesGrid();
+  });
+});
+
+wishCategoryButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    playClick(640);
+    state.wishCategory = btn.dataset.wishCategory;
+    wishCategoryButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+    renderWishesGrid();
+  });
+});
+
+if (wishesSearchInput) {
+  wishesSearchInput.addEventListener('input', () => {
+    state.wishesQuery = wishesSearchInput.value;
+    renderWishesGrid();
+  });
 }
 
 allPageLinks.forEach((link) => {
@@ -1155,19 +2158,24 @@ async function init() {
   setActivePage(getPageFromHash(), { scrollTop: false });
   applyLanguage();
   try {
-    const [appsRes, resourcesData] = await Promise.all([
+    const [appsRes, resourcesData, wishesData] = await Promise.all([
       fetch('./data/apps.json'),
       fetch('./data/resources.json')
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => []),
+      fetch('./data/wishes.json')
         .then((r) => (r.ok ? r.json() : []))
         .catch(() => []),
     ]);
     state.apps = await appsRes.json();
     state.resources = Array.isArray(resourcesData) ? resourcesData : [];
+    state.wishes = Array.isArray(wishesData) ? wishesData : [];
     state.featured = state.apps.filter((a) => a.featured).slice(0, 5);
     if (state.featured.length === 0) state.featured = state.apps.slice(0, 5);
     selectFeatured(0);
     renderAllGrids();
     animatePreviews();
+    hydrateLiveWishes();
   } catch (err) {
     appGrid.innerHTML = `<p class="empty-state">${t('loadError')}</p>`;
   }

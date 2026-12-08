@@ -1,0 +1,39 @@
+name: 许愿池 / Wish Pool
+description: 许下你想玩的网页应用、小游戏或 3D 世界想法，等待开发者认领实现
+title: "[Wish] "
+labels: ["wish"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 类型 / Category
+      description: 选择你希望实现的作品类型
+      options:
+        - 游戏 (game)
+        - 3D 世界 (world)
+        - 应用 (app)
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 想法描述 / Idea Description
+      description: 清晰描述核心玩法、交互方式、目标场景或痛点
+      placeholder: 例如：希望有一个像素风的番茄钟，工作时桌宠在屏幕角落学习，休息时可以投喂互动……
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: 参考 Vibecoding Prompt（可选 / Optional）
+      description: 如果你已经有初步的提示词或技术偏好（如单文件 HTML、Three.js 等），可以附在这里方便开发者直接开工
+    validations:
+      required: false
+  - type: input
+    id: tags
+    attributes:
+      label: 标签（可选 / Optional）
+      description: 用逗号分隔，最多 3 个标签（例如：像素风, 番茄钟, 桌宠）
+      placeholder: 像素风, 番茄钟, 桌宠
+    validations:
+      required: false

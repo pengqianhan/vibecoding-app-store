@@ -35,6 +35,7 @@
         </a>
         <div class="nav-pages">
           <a href="#store" class="nav-link" data-page-link="store" aria-current="page" data-i18n="navStore">应用商店</a>
+          <a href="#wishes" class="nav-link" data-page-link="wishes" data-i18n="navWishes">许愿池</a>
           <a href="#tools" class="nav-link" data-page-link="tools" data-i18n="navTools">开发工具</a>
           <a href="#tutorials" class="nav-link" data-page-link="tutorials" data-i18n="navTutorials">教程</a>
           <a href="#submit" class="nav-link" data-page-link="submit" data-i18n="navSubmit">提交作品</a>
@@ -164,7 +165,77 @@
     </section>
     </div>
 
-    <!-- Page 2: Dev Tools -->
+    <!-- Page 2: Wish Pool -->
+    <div class="page-view" data-page="wishes" hidden>
+      <section id="wishes" class="store-section page-section container">
+        <div class="page-header">
+          <div class="page-header-copy">
+            <span class="page-kicker" data-i18n="wishesKicker">WISH POOL</span>
+            <h1 class="page-title" data-i18n="wishesHeading">许愿池</h1>
+            <p class="page-lead" data-i18n="wishesLead">写下你想玩的应用或小游戏想法；开发者可认领需求并用 Vibecoding 将它变成现实。</p>
+          </div>
+          <div class="wish-header-actions">
+            <button id="openCreateWishBtn" class="ceramic-btn ceramic-btn--accent" type="button" data-i18n="wishCreateBtn">+ 发起许愿</button>
+          </div>
+        </div>
+
+        <div class="wish-stats-bar recess-track">
+          <div class="wish-stat-group">
+            <span class="wish-stat-item">
+              <span class="wish-status-dot wish-status-dot--open" aria-hidden="true"></span>
+              <span data-i18n="wishStatusOpen">待认领</span>
+              <strong id="wishCountOpen" class="wish-stat-value">0</strong>
+            </span>
+            <span class="wish-stat-item">
+              <span class="wish-status-dot wish-status-dot--claimed" aria-hidden="true"></span>
+              <span data-i18n="wishStatusClaimed">开发中</span>
+              <strong id="wishCountClaimed" class="wish-stat-value">0</strong>
+            </span>
+            <span class="wish-stat-item">
+              <span class="wish-status-dot wish-status-dot--fulfilled" aria-hidden="true"></span>
+              <span data-i18n="wishStatusFulfilled">已实现</span>
+              <strong id="wishCountFulfilled" class="wish-stat-value">0</strong>
+            </span>
+          </div>
+
+          <div class="wish-sync-actions">
+            <button id="refreshWishesBtn" class="wish-sync-btn" type="button" data-i18n="wishRefreshBtn">刷新列表</button>
+            <a class="wish-sync-link" href="https://github.com/pengqianhan/vibecoding-app-store/issues?q=is%3Aissue+label%3Awish" target="_blank" rel="noreferrer" data-i18n="wishViewGithub">GitHub Issues ↗</a>
+          </div>
+        </div>
+
+        <div class="wish-toolbar">
+          <div class="segmented recess-track" role="tablist" aria-label="按状态筛选愿望">
+            <button class="segmented-item" type="button" role="tab" data-wish-status="all" aria-selected="true" data-i18n="wishStatusAll">全部状态</button>
+            <button class="segmented-item" type="button" role="tab" data-wish-status="open" aria-selected="false" data-i18n="wishStatusOpen">待认领</button>
+            <button class="segmented-item" type="button" role="tab" data-wish-status="claimed" aria-selected="false" data-i18n="wishStatusClaimed">开发中</button>
+            <button class="segmented-item" type="button" role="tab" data-wish-status="fulfilled" aria-selected="false" data-i18n="wishStatusFulfilled">已实现</button>
+          </div>
+
+          <div class="segmented recess-track" role="tablist" aria-label="按类型筛选愿望">
+            <button class="segmented-item" type="button" role="tab" data-wish-category="all" aria-selected="true" data-i18n="wishCatAll">全部类型</button>
+            <button class="segmented-item" type="button" role="tab" data-wish-category="game" aria-selected="false" data-i18n="catGame">游戏</button>
+            <button class="segmented-item" type="button" role="tab" data-wish-category="world" aria-selected="false" data-i18n="catWorld">3D 世界</button>
+            <button class="segmented-item" type="button" role="tab" data-wish-category="app" aria-selected="false" data-i18n="catApp">应用</button>
+          </div>
+
+          <label class="search-recess recess-track wish-search">
+            <span class="sr-only">搜索愿望</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="wishesSearchInput" type="search" placeholder="搜索愿望想法或标签..." data-i18n-placeholder="wishSearchPlaceholder" autocomplete="off" />
+          </label>
+        </div>
+
+        <p id="wishBanner" class="wish-banner" role="status" hidden></p>
+
+        <div id="wishesGrid" class="app-grid wish-grid" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- Page 3: Dev Tools -->
     <div class="page-view" data-page="tools" hidden>
       <section id="tools" class="store-section page-section container">
         <div class="page-header">
@@ -290,6 +361,144 @@ npx skills add pengqianhan/vibecoding-app-store --skill submit-resource
         <span class="dialog-prompt-label">VIBECODING PROMPT</span>
         <p id="dialogPrompt" class="dialog-prompt-text"></p>
       </div>
+    </div>
+  </dialog>
+
+  <!-- Wish Detail Modal (<dialog> with light-dismiss & top-layer animation) -->
+  <dialog id="wishDetailDialog" class="app-dialog wish-dialog" closedby="any" aria-labelledby="wishDetailTitle">
+    <div class="wish-dialog-shell">
+      <div class="dialog-header">
+        <div class="wish-dialog-heading">
+          <div class="wish-dialog-badges">
+            <span id="wishDetailStatus" class="wish-status-pill"></span>
+            <span id="wishDetailCategory" class="app-card-cat"></span>
+            <span id="wishDetailIssueNum" class="wish-issue-num"></span>
+          </div>
+          <h1 id="wishDetailTitle" class="dialog-title">Wish</h1>
+        </div>
+        <div class="dialog-actions">
+          <button id="wishDetailClose" class="ceramic-btn" type="button" autofocus data-i18n="closeBtn">关闭</button>
+        </div>
+      </div>
+
+      <div id="wishDetailBody" class="wish-detail-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Create Wish Modal (<dialog> with form validation) -->
+  <dialog id="createWishDialog" class="app-dialog wish-dialog" closedby="any" aria-labelledby="createWishTitle">
+    <div class="wish-dialog-shell">
+      <div class="dialog-header">
+        <div class="dialog-title-group">
+          <h1 id="createWishTitle" class="dialog-title" data-i18n="wishFormTitle">发起一个新愿望</h1>
+        </div>
+        <div class="dialog-actions">
+          <button id="createWishClose" class="ceramic-btn" type="button" data-i18n="closeBtn">关闭</button>
+        </div>
+      </div>
+
+      <form id="createWishForm" class="wish-form">
+        <div class="form-field">
+          <label class="form-label" for="wishTitleInput" data-i18n="wishFieldTitle">愿望标题</label>
+          <span id="wishTitleHint" class="form-hint" data-i18n="wishFieldTitleHint">4–80 个字符，简明概括你想实现的应用或游戏</span>
+          <input
+            id="wishTitleInput"
+            class="form-input recess-track"
+            name="title"
+            type="text"
+            required
+            minlength="4"
+            maxlength="80"
+            autofocus
+            aria-describedby="wishTitleHint"
+            data-error="wishTitleError"
+            placeholder="例如：像素风番茄钟桌宠伴侣"
+            data-i18n-placeholder="wishFieldTitlePlaceholder"
+          />
+          <div id="wishTitleError" class="error-msg">
+            <span role="img" aria-label="Error">!</span>
+            <span data-i18n="wishFieldTitleErr">请输入 4–80 个字符的愿望标题。</span>
+          </div>
+        </div>
+
+        <fieldset class="form-field form-fieldset">
+          <legend class="form-label" data-i18n="wishFieldCategory">作品类型</legend>
+          <div class="form-radio-group">
+            <label class="form-radio-pill">
+              <input type="radio" name="category" value="game" />
+              <span data-i18n="catGame">游戏</span>
+            </label>
+            <label class="form-radio-pill">
+              <input type="radio" name="category" value="world" />
+              <span data-i18n="catWorld">3D 世界</span>
+            </label>
+            <label class="form-radio-pill">
+              <input type="radio" name="category" value="app" checked />
+              <span data-i18n="catApp">应用</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-field">
+          <label class="form-label" for="wishDescInput" data-i18n="wishFieldDesc">想法描述</label>
+          <span id="wishDescHint" class="form-hint" data-i18n="wishFieldDescHint">至少 12 个字符，说明核心玩法、功能或使用场景</span>
+          <textarea
+            id="wishDescInput"
+            class="form-textarea recess-track"
+            name="summary"
+            rows="4"
+            required
+            minlength="12"
+            maxlength="1200"
+            aria-describedby="wishDescHint"
+            data-error="wishDescError"
+            placeholder="描述你想玩的玩法、界面风格或希望解决的痛点..."
+            data-i18n-placeholder="wishFieldDescPlaceholder"
+          ></textarea>
+          <div id="wishDescError" class="error-msg">
+            <span role="img" aria-label="Error">!</span>
+            <span data-i18n="wishFieldDescErr">请填写至少 12 个字符的想法描述，方便开发者理解并认领。</span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="wishPromptInput" data-i18n="wishFieldPrompt">参考 Vibecoding Prompt（可选）</label>
+          <span id="wishPromptHint" class="form-hint" data-i18n="wishFieldPromptHint">可附上初步提示词或技术偏好（如单文件 HTML、Three.js 等）</span>
+          <textarea
+            id="wishPromptInput"
+            class="form-textarea recess-track"
+            name="prompt"
+            rows="3"
+            maxlength="1200"
+            aria-describedby="wishPromptHint"
+            placeholder="例如：Build a single-file HTML pixel-art Pomodoro timer..."
+            data-i18n-placeholder="wishFieldPromptPlaceholder"
+          ></textarea>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="wishTagsInput" data-i18n="wishFieldTags">标签（可选）</label>
+          <span id="wishTagsHint" class="form-hint" data-i18n="wishFieldTagsHint">用逗号分隔，最多 3 个标签</span>
+          <input
+            id="wishTagsInput"
+            class="form-input recess-track"
+            name="tags"
+            type="text"
+            maxlength="80"
+            aria-describedby="wishTagsHint"
+            placeholder="像素风, 番茄钟, 桌宠"
+            data-i18n-placeholder="wishFieldTagsPlaceholder"
+          />
+        </div>
+
+        <div class="form-footer">
+          <p class="form-note" data-i18n="wishFormNote">提交后将打开已预填内容的 GitHub Issue 页面，点击提交即可进入许愿池并自动同步。</p>
+          <div class="form-footer-actions">
+            <button id="createWishCancel" class="ceramic-btn" type="button" data-i18n="wishCancelBtn">取消</button>
+            <button class="ceramic-btn ceramic-btn--accent" type="submit" data-i18n="wishSubmitGithub">前往 GitHub 提交 ↗</button>
+          </div>
+        </div>
+      </form>
     </div>
   </dialog>
 

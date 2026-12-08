@@ -18,7 +18,8 @@ English | [简体中文](./README_zh.md)
 
 - **Tactile Hardware UI**: Ceramic bevels, anodized aluminum textures, light/dark themes, and an interactive material-layer toggle inspired by [govizlora/oyn](https://github.com/govizlora/oyn).
 - **Vibe Deck 01**: Interactive rotary console with OLED previews, instant modal launch, and optional Web Audio key clicks.
-- **Zero-Build & Data-Driven**: Pure static HTML/CSS/JS driven by `data/apps.json` — supports hosted URLs and local single-file `demos/`.
+- **Zero-Build & Data-Driven**: Pure static HTML/CSS/JS driven by `data/apps.json`, `data/resources.json`, and `data/wishes.json` — supports hosted URLs and local single-file `demos/`.
+- **Wish Pool (`#wishes`)**: Community idea board powered by GitHub Issues (`wish` label) + GitHub Actions auto-sync. Users can submit app/game wishes via a pre-filled form, and developers can comment `/claim`, `/unclaim`, or `/fulfill <app-id|url>` to pick up and ship wishes.
 - **Agent-Native Submissions**: Built-in `submit-app` skill + `AGENTS.md` + automated PR validation (`.github/workflows/review-pr.yml`).
 
 ## Submit Your App or Game

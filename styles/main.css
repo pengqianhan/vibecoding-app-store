@@ -96,9 +96,23 @@ a {
 }
 
 button,
-input {
+input,
+textarea,
+select {
   font: inherit;
   color: inherit;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 :focus-visible {
@@ -1288,6 +1302,516 @@ a.app-card {
 }
 
 /* =========================
+   Wish Pool (许愿池)
+   ========================= */
+.wish-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.wish-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 0.65rem 1rem;
+  border-radius: 14px;
+  margin-bottom: 1.25rem;
+}
+
+.wish-stat-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.5rem;
+}
+
+.wish-stat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.wish-stat-value {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.wish-sync-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.wish-sync-btn {
+  border: 0;
+  background: linear-gradient(155deg, var(--surface-raised-top), var(--surface-raised-bottom));
+  box-shadow:
+    inset 1px 1px 0 var(--rim-light),
+    inset -1px -1px 0 var(--rim-edge),
+    var(--cast-shadow-sm);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition-property: transform, opacity;
+  transition-duration: 120ms;
+  transition-timing-function: var(--ease-tactile);
+}
+
+.wish-sync-btn:hover {
+  transform: translateY(-1px);
+}
+
+.wish-sync-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+.wish-sync-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: color 150ms var(--ease-tactile);
+}
+
+.wish-sync-link:hover {
+  color: var(--accent);
+}
+
+.wish-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.wish-search {
+  margin-left: auto;
+}
+
+.wish-banner {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.wish-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.wish-status-dot--open {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgb(255 110 0 / 0.45);
+}
+
+.wish-status-dot--claimed {
+  background: light-dark(#255ba8, #8dbaff);
+}
+
+.wish-status-dot--fulfilled {
+  background: light-dark(#15803d, #4ade80);
+}
+
+.wish-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.wish-status-pill--open {
+  color: light-dark(#b84800, #ff9d52);
+  background: rgb(255 110 0 / 0.12);
+}
+
+.wish-status-pill--claimed {
+  color: light-dark(#1d4b8f, #8dbaff);
+  background: light-dark(rgb(37 91 168 / 0.12), rgb(141 186 255 / 0.14));
+}
+
+.wish-status-pill--fulfilled {
+  color: light-dark(#15803d, #4ade80);
+  background: light-dark(rgb(21 128 61 / 0.12), rgb(74 222 128 / 0.14));
+}
+
+.wish-card {
+  padding: 1.25rem;
+  gap: 0.75rem;
+}
+
+.wish-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.wish-card-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.wish-example-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.14rem 0.48rem;
+  border-radius: 6px;
+  color: var(--ink-muted);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.wish-card .app-card-desc {
+  -webkit-line-clamp: 3;
+  margin-bottom: 0;
+}
+
+.wish-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.wish-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  color: var(--ink-muted);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.wish-claimer-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.wish-claimer-avatar,
+.wish-author-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.wish-author-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 0.8125rem;
+}
+
+.wish-author-handle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wish-votes-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.1rem 0.42rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+
+/* Wish Dialogs (Detail & Create) */
+dialog.wish-dialog {
+  width: min(44rem, calc(100vw - 2rem));
+}
+
+.wish-dialog-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.wish-dialog-heading {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.wish-dialog-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.wish-issue-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.wish-detail-body {
+  padding: 1.25rem 1.35rem 1.45rem;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.wish-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.wish-detail-desc {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.wish-detail-section {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.wish-detail-section-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.wish-lifecycle-card {
+  border-radius: 16px;
+  padding: 1rem 1.15rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.wish-steps {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.wish-steps code {
+  font-family: var(--font-mono);
+  color: var(--code-accent);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  padding: 0.08rem 0.35rem;
+  border-radius: 5px;
+}
+
+.wish-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  padding-top: 0.35rem;
+}
+
+.wish-action-hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--accent);
+}
+
+/* Create Wish Form & Accessible Validation */
+.wish-form {
+  padding: 1.25rem 1.35rem 1.45rem;
+  display: grid;
+  gap: 1.05rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.form-hint {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink);
+  transition: border-color 150ms var(--ease-tactile), background-color 150ms var(--ease-tactile);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.78;
+}
+
+.form-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-top: 0.15rem;
+}
+
+.form-radio-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  color: var(--ink-muted);
+  background: var(--surface-recess);
+  box-shadow: var(--recess-shadow), var(--recess-catchlight);
+  transition: color 150ms var(--ease-tactile), box-shadow 150ms var(--ease-tactile);
+}
+
+.form-radio-pill input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+.form-radio-pill:has(input:checked) {
+  color: var(--ink);
+  font-weight: 500;
+  background: linear-gradient(155deg, var(--surface-raised-top), var(--surface-raised-bottom));
+  box-shadow:
+    inset 1px 1px 0 var(--rim-light),
+    inset -1px -1px 0 var(--rim-edge),
+    var(--cast-shadow-sm);
+}
+
+.error-msg {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  color: light-dark(#c5221f, #ff8a80);
+  margin-top: 0.15rem;
+}
+
+.error-msg [role="img"] {
+  display: inline-grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: light-dark(#c5221f, #ef5350);
+  flex-shrink: 0;
+}
+
+:is(.form-input, .form-textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: light-dark(#c5221f, #ff8a80);
+  background-color: light-dark(rgb(197 34 31 / 0.08), rgb(255 138 128 / 0.1));
+}
+
+:is(.form-input, .form-textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+  display: flex;
+}
+
+:is(.form-input, .form-textarea)[required]:is(:user-valid, .user-valid-fallback) {
+  border-color: light-dark(rgb(21 128 61 / 0.55), rgb(74 222 128 / 0.5));
+}
+
+.form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule);
+}
+
+.form-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  max-width: 38ch;
+}
+
+.form-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-left: auto;
+}
+
+/* =========================
    Submit & GitHub Pages Guide
    ========================= */
 .docs-section {
@@ -1560,6 +2084,11 @@ dialog.app-dialog[open]:where(:not([data-closing])) {
   .docs-grid {
     grid-template-columns: 1fr;
   }
+
+  .wish-search {
+    margin-left: 0;
+    flex: 1 1 14rem;
+  }
 }
 
 @media (max-width: 46rem) {
@@ -1622,6 +2151,16 @@ dialog.app-dialog[open]:where(:not([data-closing])) {
   .dialog-header {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .wish-stats-bar,
+  .form-footer {
+    align-items: stretch;
+  }
+
+  .form-footer-actions {
+    width: 100%;
+    justify-content: flex-end;
   }
 }
 

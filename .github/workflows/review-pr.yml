@@ -175,3 +175,7 @@ jobs:
             process.exit(1);
           });
           EOF
+
+      - name: Validate wishes manifest
+        if: hashFiles('data/wishes.json') != ''
+        run: node .github/scripts/sync-wishes.mjs --validate
