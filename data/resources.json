@@ -414,5 +414,23 @@
       "categoryLabel": "3D Workflow",
       "description": "Step-by-step AI workflow tutorial for building an interactive 3D The Little Prince exploration game using Opus, Tripo, Blender, and Unity."
     }
+  },
+  {
+    "id": "orkas",
+    "category": "tool",
+    "toolGroup": "studio",
+    "categoryLabel": "Agent 工作台",
+    "title": "Orkas",
+    "description": "Orkas 是 MIT 许可的桌面 AI 工作区，可以协调本机已安装的 Claude Code、Codex 或 OpenCode。多个编码代理可沿用同一项目的指令与文件，协作搭建和迭代应用原型。",
+    "source": "GitHub",
+    "author": "Orkas-AI",
+    "url": "https://github.com/Orkas-AI/Orkas",
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "Orkas",
+      "categoryLabel": "Agent Workspace",
+      "description": "Orkas is an MIT-licensed desktop workspace that coordinates installed Claude Code, Codex, or OpenCode sessions. Coding agents can use the same project instructions and files to build and refine app prototypes."
+    }
   }
 ]
