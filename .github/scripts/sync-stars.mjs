@@ -15,6 +15,12 @@ function parseGitHubRepo(url) {
   return { owner, repo };
 }
 
+function getArgValue(flag) {
+  const idx = process.argv.indexOf(flag);
+  if (idx === -1 || idx + 1 >= process.argv.length) return '';
+  return process.argv[idx + 1];
+}
+
 async function fetchRepoStars(owner, repo, token) {
   const headers = {
     Accept: 'application/vnd.github+json',
@@ -57,8 +63,52 @@ function setStarsPreservingOrder(item, stars) {
   return next;
 }
 
+function formatNumber(n) {
+  return typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString('en-US') : '—';
+}
+
+function formatDelta(before, after) {
+  if (typeof before !== 'number' || !Number.isFinite(before)) return 'new';
+  const diff = after - before;
+  if (diff > 0) return `+${diff.toLocaleString('en-US')}`;
+  return diff.toLocaleString('en-US');
+}
+
+function buildSummaryMarkdown(changes, stats, failures) {
+  const lines = [
+    '## Weekly GitHub Stars Sync',
+    '',
+    `Checked **${stats.attempted}** GitHub dev tools in \`data/resources.json\`: **${stats.changed}** updated, **${failures.length}** skipped.`,
+    '',
+  ];
+
+  if (changes.length > 0) {
+    lines.push('| Tool | Repository | Before | After | Delta |');
+    lines.push('| --- | --- | ---: | ---: | ---: |');
+    for (const c of changes) {
+      lines.push(
+        `| ${c.title} | \`${c.repo}\` | ${formatNumber(c.before)} | ${formatNumber(c.after)} | ${formatDelta(c.before, c.after)} |`
+      );
+    }
+    lines.push('');
+  }
+
+  if (failures.length > 0) {
+    lines.push('### Skipped (fetch error)');
+    lines.push('');
+    for (const f of failures) {
+      lines.push(`- \`${f.id}\`: ${f.error}`);
+    }
+    lines.push('');
+  }
+
+  lines.push('_Generated automatically by `.github/workflows/stars-sync.yml`._');
+  return `${lines.join('\n')}\n`;
+}
+
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
+  const summaryPath = getArgValue('--summary');
   const token = process.env.GITHUB_TOKEN || '';
 
   const raw = fs.readFileSync(RESOURCES_PATH, 'utf8');
@@ -71,6 +121,7 @@ async function main() {
   let attempted = 0;
   let succeeded = 0;
   let changed = 0;
+  const changes = [];
   const failures = [];
 
   const updated = [];
@@ -95,6 +146,13 @@ async function main() {
           `[update] ${item.id} (${repoInfo.owner}/${repoInfo.repo}): ${item.stars ?? 'none'} -> ${latestStars}`
         );
         changed += 1;
+        changes.push({
+          id: item.id,
+          title: item.title || item.id,
+          repo: `${repoInfo.owner}/${repoInfo.repo}`,
+          before: item.stars,
+          after: latestStars,
+        });
         updated.push(setStarsPreservingOrder(item, latestStars));
       } else {
         updated.push(item);
@@ -115,6 +173,12 @@ async function main() {
   console.log(
     `Checked ${attempted} GitHub tools: ${succeeded} succeeded, ${changed} updated, ${failures.length} skipped.`
   );
+
+  if (summaryPath) {
+    const md = buildSummaryMarkdown(changes, { attempted, succeeded, changed }, failures);
+    fs.mkdirSync(path.dirname(path.resolve(summaryPath)), { recursive: true });
+    fs.writeFileSync(summaryPath, md, 'utf8');
+  }
 
   if (!dryRun && changed > 0) {
     const serialized = `${JSON.stringify(updated, null, 2).replace(/\n/g, eol)}${eol}`;
