@@ -7,10 +7,10 @@ Submit one dev tool or tutorial resource to `pengqianhan/vibecoding-app-store` v
 
 ## Steps
 
-1. **Gather inputs.** Confirm or fetch from the target URL: `category` (`tool` | `tutorial`), `title`, `categoryLabel`, a 1–2 sentence `description`, `source` (platform name, e.g. `GitHub`, `X`, `YouTube`, `Blog`), `author` (org or `@handle`), `url` (any `https://` URL, including `github.com` and `x.com`), `preview` (`terminal` | `canvas` | `guide`), and bilingual `en` fields (`title`, `categoryLabel`, `description`).
-   - *Done when*: every required field is known and `url` is a valid `https://` URL (verified reachable with HTTP 200, or confirmed valid for bot-blocked social hosts like `x.com`).
+1. **Gather inputs.** Confirm or fetch from the target URL: `category` (`tool` | `tutorial`), `toolGroup` (for `tool`), `title`, `categoryLabel`, a 1–2 sentence `description`, `source` (platform name, e.g. `GitHub`, `X`, `YouTube`, `Blog`), `author` (org or `@handle`), `url` (any `https://` URL, including `github.com` and `x.com`), integer `stars` (live GitHub star count for GitHub tools), `preview` (`terminal` | `canvas` | `guide`), and bilingual `en` fields (`title`, `categoryLabel`, `description`).
+   - *Done when*: every required field is known, `toolGroup` and live integer `stars` are resolved for GitHub tools, and `url` is a valid `https://` URL (verified reachable with HTTP 200, or confirmed valid for bot-blocked social hosts like `x.com`).
 
-2. **Choose a cover image (optional).** Leave `"image": ""` to use the built-in stylized cover selected by `preview`, or save a custom 16:10 image at `assets/previews/<id>.<ext>` (`.png`, `.jpg`, `.jpeg`, or `.webp`, <= 1.5 MB).
+2. **Choose a cover image (optional).** Leave `"image": ""` for GitHub tools (renders the compact card with the GitHub org avatar) and tutorials using the built-in stylized cover (`preview`), or save a custom 16:10 image at `assets/previews/<id>.<ext>` (`.png`, `.jpg`, `.jpeg`, or `.webp`, <= 1.5 MB).
    - *Done when*: `"image"` is either `""` or points to an existing non-empty file <= 1.5 MB at `assets/previews/<id>.<ext>`.
 
 3. **Append the manifest entry.** Read `data/resources.json` as the source of truth for formatting, then append one object at the end of the array following the rules below.
@@ -27,9 +27,11 @@ Submit one dev tool or tutorial resource to `pengqianhan/vibecoding-app-store` v
 Read `data/resources.json` as the source of truth for field formatting. Apply these conventions:
 
 - **`id`**: lowercase kebab-case slug, unique across `data/resources.json` (used for optional cover filename and branch name).
-- **`category` & `categoryLabel`**: pick `"tool"` or `"tutorial"` and a concise Chinese badge (`"Agent 工作台"`, `"AI 游戏工作室"`, `"3D 工作流"`).
+- **`category` & `categoryLabel`**: pick `"tool"` or `"tutorial"` and a concise Chinese badge (`"Agent 编排"`, `"Agent 工作台"`, `"AI 游戏工作室"`, `"3D 工作流"`).
+- **`toolGroup`** *(recommended for `category: "tool"`)*: grouping key on the Dev Tools page — one of `"orchestrator"` (local coding agent orchestrators & workspaces), `"studio"` (AI game studios & harnesses), `"mcp"` (engine MCP bridges), `"skills"` (agent skill packs), `"assets"` (art, VFX & audio generators), or `"foundation"` (core engines, physics & test frameworks).
 - **`source` & `author`**: platform name (`"GitHub"`, `"X"`) and org or `@handle`.
 - **`url`**: live `https://` link (`github.com` repositories and `x.com` / `twitter.com` posts are accepted).
-- **`image`**: `""` for the built-in stylized cover, or `"./assets/previews/<id>.<ext>"`.
+- **`stars`** *(recommended for GitHub tools)*: live integer GitHub star count used to sort and display stars on dev tool cards (synced weekly by CI).
+- **`image`**: `""` (default: compact card with GitHub avatar for tools, or built-in stylized cover for tutorials), or `"./assets/previews/<id>.<ext>"`.
 - **`preview`**: stylized cover variant (`"terminal"` for CLI/agent harnesses, `"canvas"` for studio/GUI tools, `"guide"` for tutorials).
 - **`en`**: object with English `title`, `categoryLabel`, and `description`.

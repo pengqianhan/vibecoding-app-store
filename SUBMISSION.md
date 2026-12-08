@@ -21,12 +21,12 @@ To keep every listing in the **vibe** app store genuine and easy to explore, all
 ### Tools & Tutorials (`data/resources.json`)
 
 1. **Eligible resources**
-   - **`tool`:** Open-source frameworks, workspaces, MCP tools, agent harnesses, or desktop studios for vibecoding apps and games.
+   - **`tool`:** Open-source local coding agent orchestrators, workspaces, AI game studios, MCP bridges, agent skills, asset generators, or core engines for vibecoding apps and games.
    - **`tutorial`:** Step-by-step workflows, threads, articles, or guides showing how to build with AI coding agents and creative tools.
 
 2. **Links & preview image**
    - **`url`:** Any `https://` link is allowed, including `github.com` repositories and `x.com` / `twitter.com` posts.
-   - **`image`:** Optional. Leave as `""` to use a built-in stylized cover (controlled by `"preview": "terminal" | "canvas" | "guide"`), or provide a local image at `./assets/previews/<id>.<ext>` (`<= 1.5 MB`).
+   - **`image`:** Optional. Leave as `""` (renders a compact card with the GitHub org avatar for dev tools, or a built-in stylized cover controlled by `"preview": "terminal" | "canvas" | "guide"` for tutorials), or provide a local image at `./assets/previews/<id>.<ext>` (`<= 1.5 MB`).
    - **Bilingual fields:** Include an `en` object (`title`, `categoryLabel`, `description`) alongside the Chinese fields when possible.
 
 ### Safety, Originality & PR Scope (All Submissions)
