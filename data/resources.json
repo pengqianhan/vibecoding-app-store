@@ -418,19 +418,191 @@
   {
     "id": "orkas",
     "category": "tool",
-    "toolGroup": "studio",
+    "toolGroup": "orchestrator",
     "categoryLabel": "Agent 工作台",
     "title": "Orkas",
     "description": "Orkas 是 MIT 许可的桌面 AI 工作区，可以协调本机已安装的 Claude Code、Codex 或 OpenCode。多个编码代理可沿用同一项目的指令与文件，协作搭建和迭代应用原型。",
     "source": "GitHub",
     "author": "Orkas-AI",
     "url": "https://github.com/Orkas-AI/Orkas",
+    "stars": 7707,
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "Orkas",
       "categoryLabel": "Agent Workspace",
       "description": "Orkas is an MIT-licensed desktop workspace that coordinates installed Claude Code, Codex, or OpenCode sessions. Coding agents can use the same project instructions and files to build and refine app prototypes."
+    }
+  },
+  {
+    "id": "cmux",
+    "category": "tool",
+    "toolGroup": "orchestrator",
+    "categoryLabel": "Agent 终端",
+    "title": "cmux",
+    "description": "基于 Ghostty 打造的开源 macOS 多任务终端，专为并行运行本地 AI Coding Agent 设计，提供垂直标签页、分屏通知提醒与可编程控制接口。",
+    "source": "GitHub",
+    "author": "manaflow-ai",
+    "url": "https://github.com/manaflow-ai/cmux",
+    "stars": 29116,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "cmux",
+      "categoryLabel": "Agent Terminal",
+      "description": "Open-source Ghostty-based macOS terminal built for running parallel AI coding agents, featuring vertical tabs, status notifications, and programmable controls."
+    }
+  },
+  {
+    "id": "gastown",
+    "category": "tool",
+    "toolGroup": "orchestrator",
+    "categoryLabel": "Agent 编排",
+    "title": "Gas Town",
+    "description": "MIT 开源的多 Agent 工作区编排系统，可同时协调 Claude Code、GitHub Copilot、Codex 与 Gemini CLI 处理不同任务，并通过 Git 持久化追踪任务状态。",
+    "source": "GitHub",
+    "author": "gastownhall",
+    "url": "https://github.com/gastownhall/gastown",
+    "stars": 19039,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Gas Town",
+      "categoryLabel": "Agent Orchestrator",
+      "description": "MIT-licensed multi-agent workspace manager that coordinates Claude Code, GitHub Copilot, Codex, and Gemini CLI across tasks with git-backed persistent work state."
+    }
+  },
+  {
+    "id": "paradev",
+    "category": "tool",
+    "toolGroup": "orchestrator",
+    "categoryLabel": "Agent 工作台",
+    "title": "Paradev",
+    "description": "MIT 开源的多 Coding Agent 并行工作区（支持 macOS、Linux 与移动端），直接复用你现有的 Claude Code、Codex 等订阅，在隔离环境中并行编排多个开发任务。",
+    "source": "GitHub",
+    "author": "ParadevAI",
+    "url": "https://github.com/ParadevAI/Paradev",
+    "stars": 17309,
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "Paradev",
+      "categoryLabel": "Agent Workspace",
+      "description": "MIT-licensed open-source workspace (macOS, Linux, and mobile) for orchestrating parallel Claude Code, Codex, and other coding agents using your own subscriptions."
+    }
+  },
+  {
+    "id": "agent-orchestrator",
+    "category": "tool",
+    "toolGroup": "orchestrator",
+    "categoryLabel": "Agent 编排",
+    "title": "Agent Orchestrator",
+    "description": "Apache-2.0 开源跨平台桌面与移动端编排台，支持 Claude Code、Codex 等 35+ 编码 Agent，覆盖从任务规划、分支并行执行到代码审查与合并 PR 的全流程监管。",
+    "source": "GitHub",
+    "author": "OrchestratorInc",
+    "url": "https://github.com/OrchestratorInc/agent-orchestrator",
+    "stars": 15606,
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "Agent Orchestrator",
+      "categoryLabel": "Agent Orchestrator",
+      "description": "Apache-2.0 cross-platform desktop and mobile workspace to plan, run, and supervise fleets of 35+ coding agents (Claude Code, Codex, and more) from task to merged PR."
+    }
+  },
+  {
+    "id": "claude-squad",
+    "category": "tool",
+    "toolGroup": "orchestrator",
+    "categoryLabel": "Agent 终端",
+    "title": "Claude Squad",
+    "description": "轻量开源终端调度器，利用隔离工作区在一个终端窗口内并行管理多个本地 Claude Code、Codex、Gemini CLI、OpenCode 与 Aider 会话，支持后台自动执行。",
+    "source": "GitHub",
+    "author": "smtg-ai",
+    "url": "https://github.com/smtg-ai/claude-squad",
+    "stars": 8949,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Claude Squad",
+      "categoryLabel": "Agent Terminal",
+      "description": "Open-source terminal app for managing multiple local Claude Code, Codex, Gemini CLI, OpenCode, and Aider sessions in isolated workspaces with background execution."
+    }
+  },
+  {
+    "id": "emdash",
+    "category": "tool",
+    "toolGroup": "orchestrator",
+    "categoryLabel": "Agent 工作台",
+    "title": "Emdash",
+    "description": "Apache-2.0 开源跨平台桌面应用，可在独立 Git worktree 中并行运行 Claude Code、Codex、OpenCode 等本地或 SSH 远端 Agent，并直接在应用内查看 Diff 与提 PR。",
+    "source": "GitHub",
+    "author": "generalaction",
+    "url": "https://github.com/generalaction/emdash",
+    "stars": 6362,
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "Emdash",
+      "categoryLabel": "Agent Workspace",
+      "description": "Apache-2.0 cross-platform desktop app for running Claude Code, Codex, and OpenCode in parallel Git worktrees locally or over SSH, with built-in diff review and PR creation."
+    }
+  },
+  {
+    "id": "agent-of-empires",
+    "category": "tool",
+    "toolGroup": "orchestrator",
+    "categoryLabel": "Agent 编排",
+    "title": "Agent of Empires",
+    "description": "MIT 开源的多 Coding Agent 调度器，提供 TUI 与 Web 双界面（便于手机端远程操控），支持并行管理 Claude Code、OpenCode、Codex CLI、Gemini CLI 与 Copilot CLI。",
+    "source": "GitHub",
+    "author": "agent-of-empires",
+    "url": "https://github.com/agent-of-empires/agent-of-empires",
+    "stars": 5421,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Agent of Empires",
+      "categoryLabel": "Agent Orchestrator",
+      "description": "MIT-licensed TUI and Web orchestrator for managing multiple Claude Code, OpenCode, Codex CLI, Gemini CLI, and Copilot CLI sessions with mobile web access."
+    }
+  },
+  {
+    "id": "orca",
+    "category": "tool",
+    "toolGroup": "orchestrator",
+    "categoryLabel": "Agent 编排",
+    "title": "Orca",
+    "description": "MIT 开源的多 Agent IDE 与编排平台，复用你的 Claude Code、Codex、Antigravity 等订阅，在桌面端、移动端与远程环境并行调度多 Agent 团队与内置浏览器、worktree 协作。",
+    "source": "GitHub",
+    "author": "stablyai",
+    "url": "https://github.com/stablyai/orca",
+    "stars": 166361,
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "Orca",
+      "categoryLabel": "Agent Orchestrator",
+      "description": "MIT-licensed open-source agent IDE and orchestrator letting you run fleets of bots with your own Claude Code, Codex, and Antigravity subscriptions across desktop, mobile, and remote runtimes."
+    }
+  },
+  {
+    "id": "herdr",
+    "category": "tool",
+    "toolGroup": "orchestrator",
+    "categoryLabel": "Agent 终端",
+    "title": "Herdr",
+    "description": "Apache-2.0 开源的桌面终端与 Coding Agent 工作区（支持 macOS 与 Linux），按 Space 组织多个并行任务、高亮提示等待你介入的 Agent，且关闭窗口后终端会话仍可持续后台运行。",
+    "source": "GitHub",
+    "author": "herdrdev",
+    "url": "https://github.com/herdrdev/herdr-app",
+    "stars": 4024,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Herdr",
+      "categoryLabel": "Agent Terminal",
+      "description": "Apache-2.0 open-source desktop app for terminals and coding agents (macOS & Linux) with workspace organization, attention alerts for agents needing input, and persistent background terminals."
     }
   }
 ]
