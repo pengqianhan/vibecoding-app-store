@@ -6,3 +6,6 @@
 .DS_Store
 Thumbs.db
 artifacts/
+
+# Local promo video workspace and renders
+promo-video/
