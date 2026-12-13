@@ -217,5 +217,59 @@
       "prompt": "Build a browser tool for organic reaction stoichiometry and isolated yield calculations."
     },
     "subtitle": "有机合成投料换算与分离收率计算"
+  },
+  {
+    "id": "slop-new-york",
+    "slot": "09",
+    "featured": false,
+    "title": "Slop New York",
+    "shortTitle": "Slop New York",
+    "subtitle": "mrdoob 的 3D 曼哈顿城市模拟",
+    "description": "three.js 作者 mrdoob 用 WebGPU 与 TSL 打造的 3D 纽约，可步行、开出租车、骑车或驾驶直升机探索曼哈顿，支持日夜光照切换、传送与地图。也是众多 Slop 城市改编作品的原作。",
+    "category": "game",
+    "categoryLabel": "3D 游戏",
+    "controls": "步行 / 驾车 / 骑行 / 飞行",
+    "author": "mrdoob",
+    "model": "three.js · WebGPU",
+    "prompt": "在浏览器里自由探索曼哈顿：步行、开车、骑行或飞行。开源可改编，把它带到你自己的城市。",
+    "url": "https://mrdoob.github.io/slop-newyork/",
+    "repoUrl": "https://github.com/mrdoob/slop-newyork",
+    "image": "./assets/previews/slop-new-york.png",
+    "preview": "orbit",
+    "en": {
+      "title": "Slop New York",
+      "shortTitle": "Slop New York",
+      "categoryLabel": "3D Game",
+      "controls": "Walk / Drive / Cycle / Fly",
+      "description": "A 3D New York City simulation by three.js creator mrdoob, built with WebGPU and TSL. Explore Manhattan on foot, by taxi, by bicycle, or by helicopter, with time-of-day lighting, teleport, and a map. The original behind many Slop city remixes.",
+      "prompt": "Explore Manhattan in the browser on foot, by car, by bicycle, or by helicopter. Open source and ready to remix for your own city."
+    }
+  },
+  {
+    "id": "slop-cities",
+    "slot": "10",
+    "featured": false,
+    "title": "Slop Cities · 世界地图",
+    "shortTitle": "Slop Cities",
+    "subtitle": "全球 Slop 城市作品互动地图",
+    "description": "在 3D 地球或平面地图上浏览受 Slop New York 启发的各地浏览器城市模拟作品，支持搜索、筛选、对比与自动巡游，并可找到每座城市的作品链接。",
+    "category": "world",
+    "categoryLabel": "3D 世界",
+    "controls": "拖拽地球 / 搜索 / 筛选",
+    "author": "zz85",
+    "model": "Web · 3D Globe",
+    "prompt": "把世界各地的 Slop 城市汇集到一颗可以转动的地球上，逐一发现和体验。",
+    "url": "https://zz85.github.io/slop-cities/map/",
+    "repoUrl": "https://github.com/zz85/slop-cities",
+    "image": "./assets/previews/slop-cities.png",
+    "preview": "orbit",
+    "en": {
+      "title": "Slop Cities · World Map",
+      "shortTitle": "Slop Cities",
+      "categoryLabel": "3D World",
+      "controls": "Drag Globe / Search / Filter",
+      "description": "Browse browser-based city simulations inspired by Slop New York on a 3D globe or flat map, with search, filters, comparison, and a guided tour, plus links to the projects for each city.",
+      "prompt": "Gather slop cities from around the world on one spinning globe, ready to discover and explore."
+    }
   }
 ]
