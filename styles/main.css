@@ -2180,3 +2180,107 @@ dialog.app-dialog[open]:where(:not([data-closing])) {
     transition-duration: 0.01ms;
   }
 }
+
+/* =========================
+   3D Assets
+   ========================= */
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.asset-card:hover {
+  transform: none;
+}
+
+.asset-stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 30%, #3a403e 0%, #1f2322 70%);
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.55);
+  margin-bottom: 1rem;
+}
+
+.asset-stage model-viewer,
+.asset-stage .asset-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  --poster-color: transparent;
+  background: transparent;
+}
+
+.asset-stage.is-live .asset-poster {
+  visibility: hidden;
+}
+
+.asset-license-pill {
+  z-index: 1;
+  letter-spacing: 0.04em;
+  font-size: 11px;
+}
+
+.asset-drag-hint {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 1;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgb(16 18 18 / 0.62);
+  backdrop-filter: blur(6px);
+  font-size: 11px;
+  color: #dee7e7;
+  pointer-events: none;
+}
+
+.asset-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0.25rem 0 1rem;
+  padding: 0;
+}
+
+.asset-specs li {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  color: var(--ink-muted);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.asset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.asset-actions .ceramic-btn:not(.ceramic-btn--accent) {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.asset-license-link {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  text-underline-offset: 3px;
+}
+
+.asset-license-link:hover {
+  color: var(--accent);
+}
+
+.asset-author {
+  margin: 0.85rem 0 0;
+}

@@ -20,6 +20,7 @@ English | [简体中文](./README_zh.md)
 - **Vibe Deck 01**: Interactive rotary console with OLED previews, instant modal launch, and optional Web Audio key clicks.
 - **Zero-Build & Data-Driven**: Pure static HTML/CSS/JS driven by `data/apps.json`, `data/resources.json`, and `data/wishes.json` — supports hosted URLs and local single-file `demos/`.
 - **Wish Pool (`#wishes`)**: Community idea board powered by GitHub Issues (`wish` label) + GitHub Actions auto-sync. Users can submit app/game wishes via a pre-filled form, and developers can comment `/claim`, `/unclaim`, or `/fulfill <app-id|url>` to pick up and ship wishes.
+- **3D Assets (`#assets`)**: Downloadable 3D models with a live, rotatable preview, listed in `data/assets.json`. The models in `assets/3d/` are under **CC BY-NC 4.0** (non-commercial, with credit), not the MIT licence; each folder has its own `LICENSE.md`.
 - **Agent-Native Submissions**: Built-in `submit-app` skill + `AGENTS.md` + automated PR validation (`.github/workflows/review-pr.yml`).
 
 ## Submit Your App or Game

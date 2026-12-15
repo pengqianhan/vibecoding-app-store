@@ -1,0 +1,21 @@
+[
+  {
+    "id": "campus-walker",
+    "title": "Campus Walker",
+    "categoryLabel": "角色 · 已绑定骨骼",
+    "description": "一位穿蓝色长袖上衣和灰色休闲裤的校园漫步者，带骨骼与 idle / walk / run 三段动画，可直接放进网页 3D 场景或游戏。",
+    "model": "./assets/3d/campus-walker/campus-walker.glb",
+    "source": "./assets/3d/campus-walker/campus-walker.blend",
+    "poster": "./assets/3d/campus-walker/preview.webp",
+    "licenseName": "CC BY-NC 4.0",
+    "licenseUrl": "./assets/3d/campus-walker/LICENSE.md",
+    "author": "pengqianhan",
+    "animation": "idle",
+    "specs": ["23k 三角面", "1 张贴图", "idle · walk · run"],
+    "en": {
+      "categoryLabel": "Character · Rigged",
+      "description": "A campus walker in a blue long-sleeved top and grey chinos, rigged with idle, walk and run clips, ready for a web 3D scene or a game.",
+      "specs": ["23k triangles", "1 texture", "idle · walk · run"]
+    }
+  }
+]

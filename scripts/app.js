@@ -4,11 +4,23 @@ const I18N = {
     pageTitleWishes: '许愿池 — vibe',
     pageTitleTools: '开发工具 — vibe',
     pageTitleTutorials: '教程 — vibe',
+    pageTitleAssets: '3D 资产 — vibe',
     pageTitleSubmit: '提交作品 — vibe',
     navStore: '应用商店',
     navWishes: '许愿池',
     navTools: '开发工具',
     navTutorials: '教程',
+    navAssets: '3D 资产',
+    assetsKicker: '3D ASSETS',
+    assetsHeading: '3D 资产',
+    assetsLead: '可下载的 3D 模型，拖动即可旋转预览。这里的资产采用非商用协议（CC BY-NC 4.0）：个人、学习与非商业项目可免费使用，需署名；商业使用请先联系作者。',
+    assetNonCommercial: '非商用',
+    assetDownloadModel: '下载 GLB',
+    assetDownloadSource: 'Blender 源文件',
+    assetLicense: '许可协议',
+    assetBy: '作者',
+    assetDragHint: '拖动旋转',
+    emptyAssets: '暂无 3D 资产。',
     navSubmit: '提交作品',
     themeLight: '浅色',
     themeDark: '深色',
@@ -129,11 +141,23 @@ const I18N = {
     pageTitleWishes: 'Wish Pool — vibe',
     pageTitleTools: 'Dev Tools — vibe',
     pageTitleTutorials: 'Tutorials — vibe',
+    pageTitleAssets: '3D Assets — vibe',
     pageTitleSubmit: 'Submit — vibe',
     navStore: 'Store',
     navWishes: 'Wish Pool',
     navTools: 'Dev Tools',
     navTutorials: 'Tutorials',
+    navAssets: '3D Assets',
+    assetsKicker: '3D ASSETS',
+    assetsHeading: '3D Assets',
+    assetsLead: 'Downloadable 3D models; drag to turn the preview. Assets here are under a non-commercial licence (CC BY-NC 4.0): free for personal, learning and non-commercial projects with credit; ask the author before any commercial use.',
+    assetNonCommercial: 'Non-commercial',
+    assetDownloadModel: 'Download GLB',
+    assetDownloadSource: 'Blender source',
+    assetLicense: 'Licence',
+    assetBy: 'By',
+    assetDragHint: 'Drag to turn',
+    emptyAssets: 'No 3D assets yet.',
     navSubmit: 'Submit',
     themeLight: 'Light',
     themeDark: 'Dark',
@@ -259,7 +283,7 @@ function detectInitialLang() {
   return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
 }
 
-const VALID_PAGES = new Set(['store', 'wishes', 'tools', 'tutorials', 'submit']);
+const VALID_PAGES = new Set(['store', 'wishes', 'tools', 'tutorials', 'assets', 'submit']);
 
 const GITHUB_REPO = 'pengqianhan/vibecoding-app-store';
 const WISH_ISSUE_CATEGORY_MAP = {
@@ -298,6 +322,7 @@ const state = {
   page: getPageFromHash(),
   apps: [],
   resources: [],
+  assets: [],
   wishes: [],
   featured: [],
   activeFeaturedIdx: 0,
@@ -600,6 +625,8 @@ function updateDocumentTitle() {
     document.title = t('pageTitleTools');
   } else if (state.page === 'tutorials') {
     document.title = t('pageTitleTutorials');
+  } else if (state.page === 'assets') {
+    document.title = t('pageTitleAssets');
   } else if (state.page === 'submit') {
     document.title = t('pageTitleSubmit');
   } else {
@@ -624,6 +651,7 @@ function setActivePage(page, { scrollTop = true } = {}) {
   if (scrollTop) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
+  if (target === 'assets') loadModelViewer();
   drawAllPreviews();
 }
 
@@ -1282,12 +1310,109 @@ function renderResourceGrid(gridEl, category, query, emptyKey) {
   });
 }
 
+// =========================
+// 3D Assets
+// =========================
+const assetsGrid = document.getElementById('assetsGrid');
+const MODEL_VIEWER_SRC = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
+let modelViewerLoading = null;
+
+/** Loads <model-viewer> once, the first time the 3D Assets page is shown; until then each card shows its poster. */
+function loadModelViewer() {
+  if (modelViewerLoading) return modelViewerLoading;
+  modelViewerLoading = new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = MODEL_VIEWER_SRC;
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.head.append(script);
+  }).then((ok) => {
+    if (ok) customElements.whenDefined('model-viewer').then(upgradeAssetStages);
+    return ok;
+  });
+  return modelViewerLoading;
+}
+
+/** Puts a live viewer in each card's stage once <model-viewer> is defined; the poster stays until the model loads. */
+function upgradeAssetStages() {
+  if (!customElements.get('model-viewer')) return;
+  assetsGrid?.querySelectorAll('.asset-stage[data-model]').forEach((stage) => {
+    if (stage.querySelector('model-viewer')) return;
+    const viewer = document.createElement('model-viewer');
+    const attrs = {
+      src: stage.dataset.model,
+      alt: stage.dataset.alt || '',
+      'camera-controls': '',
+      'auto-rotate': '',
+      'auto-rotate-delay': '0',
+      'rotation-per-second': '18deg',
+      'interaction-prompt': 'none',
+      'shadow-intensity': '0.9',
+      exposure: '1.05',
+      'camera-orbit': '200deg 78deg auto',
+    };
+    if (stage.dataset.animation) {
+      attrs['animation-name'] = stage.dataset.animation;
+      attrs.autoplay = '';
+    }
+    for (const [k, v] of Object.entries(attrs)) viewer.setAttribute(k, v);
+    viewer.addEventListener('load', () => stage.classList.add('is-live'), { once: true });
+    stage.prepend(viewer);
+  });
+}
+
+function createAssetCard(asset) {
+  const card = document.createElement('article');
+  card.className = 'app-card ceramic-surface asset-card';
+  const title = escapeHtml(appField(asset, 'title'));
+  const license = escapeHtml(asset.licenseName || '');
+  const specs = (state.lang === 'en' && asset.en?.specs) || asset.specs || [];
+  const poster = asset.poster ? `<img class="asset-poster" src="${escapeHtml(asset.poster)}" alt="${title}" loading="lazy" />` : '';
+  const stage = asset.model
+    ? `<div class="asset-stage" data-model="${escapeHtml(asset.model)}" data-alt="${title}" data-animation="${escapeHtml(asset.animation || '')}">
+        ${poster}
+        <span class="app-slot-num asset-license-pill">${escapeHtml(t('assetNonCommercial'))} · ${license}</span>
+        <span class="asset-drag-hint">${escapeHtml(t('assetDragHint'))}</span>
+      </div>`
+    : '';
+  const specList = specs.length ? `<ul class="asset-specs">${specs.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul>` : '';
+  const download = asset.model ? `<a class="ceramic-btn ceramic-btn--accent" href="${escapeHtml(asset.model)}" download>${escapeHtml(t('assetDownloadModel'))}</a>` : '';
+  const source = asset.source ? `<a class="ceramic-btn" href="${escapeHtml(asset.source)}" download>${escapeHtml(t('assetDownloadSource'))}</a>` : '';
+  const licenseLink = asset.licenseUrl ? `<a class="asset-license-link" href="${escapeHtml(asset.licenseUrl)}" target="_blank" rel="noreferrer">${escapeHtml(t('assetLicense'))} · ${license}</a>` : '';
+  const author = asset.author ? `<p class="resource-meta asset-author">${escapeHtml(t('assetBy'))} ${escapeHtml(asset.author)}</p>` : '';
+  card.innerHTML = `
+    ${stage}
+    <div class="app-card-head">
+      <h3 class="app-card-title">${title}</h3>
+      <span class="app-card-cat">${escapeHtml(appField(asset, 'categoryLabel'))}</span>
+    </div>
+    <p class="app-card-desc">${escapeHtml(appField(asset, 'description'))}</p>
+    ${specList}
+    <div class="asset-actions">${download}${source}${licenseLink}</div>
+    ${author}
+  `;
+  return card;
+}
+
+function renderAssetsGrid() {
+  if (!assetsGrid) return;
+  assetsGrid.innerHTML = '';
+  if (!state.assets.length) {
+    assetsGrid.innerHTML = `<p class="empty-state">${escapeHtml(t('emptyAssets'))}</p>`;
+    return;
+  }
+  state.assets.forEach((asset) => assetsGrid.append(createAssetCard(asset)));
+  upgradeAssetStages();
+}
+
 function renderAllGrids() {
   cardCanvases.length = 0;
   renderStoreGrid();
   renderWishesGrid();
   renderToolsSections();
   renderResourceGrid(tutorialsGrid, 'tutorial', state.tutorialsQuery, 'emptyTutorials');
+  renderAssetsGrid();
   drawAllPreviews();
 }
 
@@ -2168,7 +2293,7 @@ async function init() {
   setActivePage(getPageFromHash(), { scrollTop: false });
   applyLanguage();
   try {
-    const [appsRes, resourcesData, wishesData] = await Promise.all([
+    const [appsRes, resourcesData, wishesData, assetsData] = await Promise.all([
       fetch('./data/apps.json'),
       fetch('./data/resources.json')
         .then((r) => (r.ok ? r.json() : []))
@@ -2176,10 +2301,14 @@ async function init() {
       fetch('./data/wishes.json')
         .then((r) => (r.ok ? r.json() : []))
         .catch(() => []),
+      fetch('./data/assets.json')
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => []),
     ]);
     state.apps = await appsRes.json();
     state.resources = Array.isArray(resourcesData) ? resourcesData : [];
     state.wishes = Array.isArray(wishesData) ? wishesData : [];
+    state.assets = Array.isArray(assetsData) ? assetsData : [];
     state.featured = state.apps.filter((a) => a.featured).slice(0, 5);
     if (state.featured.length === 0) state.featured = state.apps.slice(0, 5);
     selectFeatured(0);
