@@ -604,5 +604,62 @@
       "categoryLabel": "Agent Terminal",
       "description": "Apache-2.0 open-source desktop app for terminals and coding agents (macOS & Linux) with workspace organization, attention alerts for agents needing input, and persistent background terminals."
     }
+  },
+  {
+    "id": "mattpocock-skills",
+    "category": "tool",
+    "toolGroup": "skills",
+    "categoryLabel": "工程 Skill",
+    "title": "Matt Pocock Skills",
+    "description": "Matt Pocock 日常真实工程使用的小巧可组合 Skill 合集，用 /grill-me 拷问对齐需求、/tdd 红绿重构、/diagnosing-bugs 系统排错，并沉淀项目共享术语，适配 Claude Code、Codex 等任意 Agent。",
+    "source": "GitHub",
+    "author": "mattpocock",
+    "url": "https://github.com/mattpocock/skills",
+    "stars": 350033,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Matt Pocock Skills",
+      "categoryLabel": "Engineering Skills",
+      "description": "Matt Pocock's small, composable skills for real engineering: /grill-me to align before coding, /tdd for red-green-refactor, /diagnosing-bugs for disciplined debugging, plus a shared project glossary. Works with Claude Code, Codex, and any agent."
+    }
+  },
+  {
+    "id": "emilkowalski-skills",
+    "category": "tool",
+    "toolGroup": "skills",
+    "categoryLabel": "UI 动效 Skill",
+    "title": "Emil Kowalski Skills",
+    "description": "前 Vercel、Linear 设计工程师 Emil Kowalski 的 UI 与动效 Skill 合集，教 Agent 选对缓动曲线与时长、审查并优化动画、处理手势与移动端细节，让界面告别 AI 味。",
+    "source": "GitHub",
+    "author": "emilkowalski",
+    "url": "https://github.com/emilkowalski/skills",
+    "stars": 66179,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Emil Kowalski Skills",
+      "categoryLabel": "UI & Motion Skills",
+      "description": "UI and animation skills from Emil Kowalski (ex-Vercel, Linear) that teach agents the right easing and durations, review and improve animations, and polish gestures and mobile details for interfaces with taste."
+    }
+  },
+  {
+    "id": "cursor-pstack",
+    "category": "tool",
+    "toolGroup": "skills",
+    "categoryLabel": "工程 Skill",
+    "title": "pstack",
+    "description": "Cursor 官方插件仓库中 React 核心成员 poteto 的工程 Skill 包，用 /poteto-mode 按任务自动选用排错、性能、重构、功能开发等二十多套 playbook，并调度多模型交叉评审，支持 Cursor 与 Claude Code。",
+    "source": "GitHub",
+    "author": "cursor",
+    "url": "https://github.com/cursor/plugins/tree/main/pstack",
+    "stars": 25774,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "pstack",
+      "categoryLabel": "Engineering Skills",
+      "description": "Engineering skill pack by React core team member poteto in Cursor's official plugins repo: /poteto-mode picks from 20+ playbooks (bug fix, perf, refactoring, features) and runs multi-model reviews. Works in Cursor and Claude Code."
+    }
   }
 ]
