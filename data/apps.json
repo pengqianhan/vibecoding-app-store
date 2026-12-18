@@ -3,7 +3,7 @@
     "id": "slop-auckland",
     "slot": "01",
     "featured": true,
-    "title": "City of Steals · Slop Auckland",
+    "title": "City of Sails · Slop Auckland",
     "shortTitle": "Slop Auckland",
     "subtitle": "奥克兰 3D 开放城市沙盒游戏",
     "description": "基于 OpenStreetMap 与 LINZ 真实高程数据构建的 3D 奥克兰（Tāmaki Makaurau）都市漫游与动作沙盒，包含天空塔、海港与完整键鼠/触控操作。",
@@ -19,7 +19,7 @@
     "image": "./assets/previews/slop-auckland.png",
     "preview": "orbit",
     "en": {
-      "title": "City of Steals · Slop Auckland",
+      "title": "City of Sails · Slop Auckland",
       "shortTitle": "Slop Auckland",
       "categoryLabel": "3D Game",
       "controls": "Keyboard & Mouse / Touch",
@@ -72,7 +72,7 @@
     "prompt": "做一个收集全球 3D 大学校园世界的开放地图目录，配合可交互地球仪与校园巡游连线，支持社区通过 GitHub 提交新校园。",
     "url": "https://campusworldmodel.com/",
     "repoUrl": "https://github.com/pengqianhan/campus-world-model",
-    "image": "./assets/previews/campus-world-model.png",
+    "image": "./assets/previews/campus-world-model.jpg",
     "preview": "wave",
     "en": {
       "title": "Campus World Model",
