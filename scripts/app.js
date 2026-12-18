@@ -1,12 +1,18 @@
 const I18N = {
   zh: {
     pageTitle: 'vibe — Vibecoding 应用与游戏商店',
+    pageTitleClub: 'Club 共创 — vibe',
     pageTitleWishes: '许愿池 — vibe',
     pageTitleTools: '开发工具 — vibe',
     pageTitleTutorials: '教程 — vibe',
     pageTitleAssets: '3D 资产 — vibe',
     pageTitleSubmit: '提交作品 — vibe',
     navStore: '应用商店',
+    navClub: 'Club 共创',
+    clubKicker: 'VIBE CODING CLUB',
+    clubHeading: 'Club 共创',
+    clubLead: 'Vibe Coding Club 成员一起动手做的作品，点开就能玩。',
+    emptyClub: '暂无共创作品。',
     navWishes: '许愿池',
     navTools: '开发工具',
     navTutorials: '教程',
@@ -146,12 +152,18 @@ const I18N = {
   },
   en: {
     pageTitle: 'vibe — Vibecoding App Store',
+    pageTitleClub: 'Club Projects — vibe',
     pageTitleWishes: 'Wish Pool — vibe',
     pageTitleTools: 'Dev Tools — vibe',
     pageTitleTutorials: 'Tutorials — vibe',
     pageTitleAssets: '3D Assets — vibe',
     pageTitleSubmit: 'Submit — vibe',
     navStore: 'Store',
+    navClub: 'Club',
+    clubKicker: 'VIBE CODING CLUB',
+    clubHeading: 'Club Projects',
+    clubLead: 'Made together by members of the Vibe Coding Club. Click any card to play.',
+    emptyClub: 'No club projects yet.',
     navWishes: 'Wish Pool',
     navTools: 'Dev Tools',
     navTutorials: 'Tutorials',
@@ -299,7 +311,7 @@ function detectInitialLang() {
   return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
 }
 
-const VALID_PAGES = new Set(['store', 'wishes', 'tools', 'tutorials', 'assets', 'submit']);
+const VALID_PAGES = new Set(['store', 'club', 'wishes', 'tools', 'tutorials', 'assets', 'submit']);
 
 const GITHUB_REPO = 'pengqianhan/vibecoding-app-store';
 const WISH_ISSUE_CATEGORY_MAP = {
@@ -397,6 +409,7 @@ const tabButtons = [...document.querySelectorAll('[data-category]')];
 const toolGroupButtons = [...document.querySelectorAll('[data-tool-group]')];
 const searchInput = document.getElementById('searchInput');
 const appGrid = document.getElementById('appGrid');
+const clubGrid = document.getElementById('clubGrid');
 const toolsSearchInput = document.getElementById('toolsSearchInput');
 const toolsGrid = document.getElementById('toolsGrid');
 const tutorialsSearchInput = document.getElementById('tutorialsSearchInput');
@@ -637,7 +650,9 @@ if (createWishCancel) {
 }
 
 function updateDocumentTitle() {
-  if (state.page === 'wishes') {
+  if (state.page === 'club') {
+    document.title = t('pageTitleClub');
+  } else if (state.page === 'wishes') {
     document.title = t('pageTitleWishes');
   } else if (state.page === 'tools') {
     document.title = t('pageTitleTools');
@@ -1434,9 +1449,17 @@ function renderAssetsGrid() {
   upgradeAssetStages();
 }
 
+/** Club co-creations: the entries in data/apps.json marked `"club": true`. */
+function renderClubGrid() {
+  const items = state.apps.filter((app) => app.club === true);
+  clubGrid.innerHTML = items.length ? '' : `<p class="empty-state">${escapeHtml(t('emptyClub'))}</p>`;
+  items.forEach((app) => clubGrid.append(createAppCard(app)));
+}
+
 function renderAllGrids() {
   cardCanvases.length = 0;
   renderStoreGrid();
+  renderClubGrid();
   renderWishesGrid();
   renderToolsSections();
   renderResourceGrid(tutorialsGrid, 'tutorial', state.tutorialsQuery, 'emptyTutorials');

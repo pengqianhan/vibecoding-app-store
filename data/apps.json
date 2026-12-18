@@ -271,5 +271,33 @@
       "description": "Browse browser-based city simulations inspired by Slop New York on a 3D globe or flat map, with search, filters, comparison, and a guided tour, plus links to the projects for each city.",
       "prompt": "Gather slop cities from around the world on one spinning globe, ready to discover and explore."
     }
+  },
+  {
+    "id": "dabing-chengzhen",
+    "slot": "11",
+    "featured": false,
+    "club": true,
+    "title": "大饼成真",
+    "shortTitle": "大饼成真",
+    "subtitle": "Vibe Coding Club 成员共创的 3D 捡钱小游戏",
+    "description": "Vibe Coding Club 共创的 3D 小游戏：从八位 club 成员角色中选一位，用各自的专属技能在 90 秒内捡金币、收套娃、躲开 Bug，冲刺 500 万纽币。",
+    "category": "game",
+    "categoryLabel": "3D 游戏",
+    "controls": "WASD / 方向键移动 · 空格技能 · 触控摇杆",
+    "author": "Vibe Coding Club",
+    "model": "Vibecoding · Three.js",
+    "prompt": "把 club 成员都做成游戏角色：90 秒内捡钱、躲 Bug、放技能，一起把 500 万纽币的大饼变成真的。",
+    "url": "./demos/dabing-chengzhen/index.html",
+    "repoUrl": "",
+    "image": "./assets/previews/dabing-chengzhen.png",
+    "preview": "pulse",
+    "en": {
+      "title": "Pie Come True · 大饼成真",
+      "shortTitle": "Pie Come True",
+      "categoryLabel": "3D Game",
+      "controls": "WASD / Arrows · Space for Skill · Touch",
+      "description": "A 3D arcade game made together by the Vibe Coding Club. Pick one of eight club members, each with their own skill, then grab coins, collect nesting-doll agents and dodge bugs to reach NZ$5 million in 90 seconds. In-game text is in Chinese.",
+      "prompt": "Turn our club members into playable characters: 90 seconds to grab cash, dodge bugs and use skills until the NZ$5 million pie in the sky comes true."
+    }
   }
 ]

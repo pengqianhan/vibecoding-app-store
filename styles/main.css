@@ -2115,6 +2115,19 @@ dialog.app-dialog[open]:where(:not([data-closing])) {
   }
 }
 
+/* Seven tabs need tighter spacing just above the width where they wrap to their own row. */
+@media (max-width: 52rem) {
+  .header-inner,
+  .nav-left,
+  .nav-right {
+    gap: 0.8rem;
+  }
+
+  .nav-pages {
+    gap: 0.7rem;
+  }
+}
+
 @media (max-width: 46rem) {
   .vibe-deck {
     grid-template-columns: 1fr;

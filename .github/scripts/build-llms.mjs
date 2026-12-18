@@ -103,6 +103,7 @@ for (const [cat, catEn, catZh] of APP_CATEGORIES) {
       field('Play', abs(app.url));
       field('Source code', app.repoUrl);
       field('Author', app.author);
+      if (app.club === true) field('Club project', 'yes, made together by Vibe Coding Club members');
       field('Preview image', abs(app.image));
     }, '####');
   }
