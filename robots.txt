@@ -1,0 +1,7 @@
+# vibe app store: crawlers and AI agents are welcome.
+# AI agents: the site's lists need JavaScript. Read these instead:
+#   https://vibecoding-app-store.pages.dev/llms.txt       (guide and data fields)
+#   https://vibecoding-app-store.pages.dev/llms-full.txt  (full catalog)
+
+User-agent: *
+Allow: /

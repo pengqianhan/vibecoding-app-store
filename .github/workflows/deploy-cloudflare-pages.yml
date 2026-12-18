@@ -31,7 +31,7 @@ jobs:
       - name: Stage public static files
         run: |
           mkdir -p _site
-          cp index.html llms.txt llms-full.txt _site/
+          cp index.html llms.txt llms-full.txt robots.txt _site/
           cp -r styles scripts data assets _site/
           if [ -d demos ]; then cp -r demos _site/; fi
 
