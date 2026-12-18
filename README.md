@@ -19,7 +19,7 @@ English | [简体中文](./README_zh.md)
 - **Tactile Hardware UI**: Ceramic bevels, anodized aluminum textures, light/dark themes, and an interactive material-layer toggle inspired by [govizlora/oyn](https://github.com/govizlora/oyn).
 - **Vibe Deck 01**: Interactive rotary console with OLED previews, instant modal launch, and optional Web Audio key clicks.
 - **Zero-Build & Data-Driven**: Pure static HTML/CSS/JS driven by `data/apps.json`, `data/resources.json`, and `data/wishes.json` — supports hosted URLs and local single-file `demos/`.
-- **Club Projects (`#club`)**: Work made together by Vibe Coding Club members: the entries in `data/apps.json` with `"club": true` (they also appear in the main store).
+- **Club Projects (`#club`)**: Work made together by Vibe Coding Club members: the entries in `data/apps.json` with `"club": true` (they also appear in the main store). Members all edit the same copy of a game; see the [大饼成真 contributing guide](./demos/dabing-chengzhen/README.md) (Chinese).
 - **Wish Pool (`#wishes`)**: Community idea board powered by GitHub Issues (`wish` label) + GitHub Actions auto-sync. Users can submit app/game wishes via a pre-filled form, and developers can comment `/claim`, `/unclaim`, or `/fulfill <app-id|url>` to pick up and ship wishes.
 - **3D Assets (`#assets`)**: Downloadable 3D models with a live, rotatable preview, listed in `data/assets.json`. The models in `assets/3d/` are under **CC BY-NC 4.0** (non-commercial, with credit), not the MIT licence; each folder has its own `LICENSE.md`.
 - **Agent-Native Submissions**: Built-in `submit-app` skill + `AGENTS.md` + automated PR validation (`.github/workflows/review-pr.yml`).
@@ -59,7 +59,7 @@ npx serve .
 ## Deployment
 
 - **Cloudflare Pages (Recommended)**: Connect the repo with Framework preset `None`, empty build command, and output directory `/`.
-- **GitHub Pages**: Enable **Settings → Pages → Source: GitHub Actions** (uses [`.github/workflows/pages.yml`](./.github/workflows/pages.yml)).
+- **GitHub Pages**: In **Settings → Pages → Source**, choose **Deploy from a branch**, then `main` and `/ (root)`.
 
 ## Community
 

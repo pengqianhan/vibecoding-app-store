@@ -86,6 +86,7 @@ const I18N = {
     launchCta: '启动 →',
     toolCta: '查看仓库 ↗',
     tutorialCta: '阅读教程 ↗',
+    contributeBtn: '参与共创',
     openExternal: '新窗口打开',
     closeBtn: '关闭',
     emptyState: '没有找到匹配的应用或游戏，试试清空筛选条件。',
@@ -237,6 +238,7 @@ const I18N = {
     launchCta: 'Launch →',
     toolCta: 'Open Repo ↗',
     tutorialCta: 'Read Guide ↗',
+    contributeBtn: 'Contribute',
     openExternal: 'Open in new tab',
     closeBtn: 'Close',
     emptyState: 'No matching apps or games found. Try clearing your filters.',
@@ -425,6 +427,7 @@ const dialogTitle = document.getElementById('dialogTitle');
 const dialogMeta = document.getElementById('dialogMeta');
 const dialogPrompt = document.getElementById('dialogPrompt');
 const dialogRepo = document.getElementById('dialogRepo');
+const dialogContribute = document.getElementById('dialogContribute');
 const dialogOpenExternal = document.getElementById('dialogOpenExternal');
 const dialogFrame = document.getElementById('dialogFrame');
 const dialogClose = document.getElementById('dialogClose');
@@ -741,6 +744,8 @@ function openAppModal(app) {
   const tech = app.stack || app.model || 'Web';
   dialogMeta.textContent = `${appField(app, 'categoryLabel')} · ${appField(app, 'controls')} · ${tech}`;
   dialogPrompt.textContent = appField(app, 'prompt');
+  dialogContribute.hidden = !app.contributeUrl;
+  dialogContribute.href = app.contributeUrl || '#';
   dialogOpenExternal.href = app.url;
   dialogFrame.src = app.url;
   dialog.removeAttribute('data-closing');

@@ -19,7 +19,7 @@
 - **触感硬件风格界面**：陶瓷倒角、阳极氧化铝纹理、浅/深色切换与「关闭材质层透视原生 HTML」开关，灵感来自 [govizlora/oyn](https://github.com/govizlora/oyn)。
 - **Vibe Deck 01**：首屏交互式旋钮控制台，支持 OLED 真实预览、弹窗直玩与 Web Audio 机械按键音效。
 - **零构建数据驱动**：纯静态 HTML/CSS/JS，由 `data/apps.json`、`data/resources.json` 与 `data/wishes.json` 驱动，支持外部在线地址与本地 `demos/` 单文件。
-- **Club 共创（`#club`）**：收录 Vibe Coding Club 成员一起做的作品，即 `data/apps.json` 中带 `"club": true` 的条目（同时也会出现在应用商店里）。
+- **Club 共创（`#club`）**：收录 Vibe Coding Club 成员一起做的作品，即 `data/apps.json` 中带 `"club": true` 的条目（同时也会出现在应用商店里）。大家共同修改同一份游戏代码，参与方法见[《大饼成真》共创说明](./demos/dabing-chengzhen/README.md)。
 - **许愿池（`#wishes`）**：基于 GitHub Issues（`wish` 标签）与 GitHub Actions 自动同步的社区需求池。用户可在站内填表预填并发起许愿，开发者在对应 Issue 下评论 `/claim` 即可认领开发，完成后评论 `/fulfill <app-id|url>` 自动结项上线（或 `/unclaim` 取消认领）。
 - **3D 资产（`#assets`）**：可下载的 3D 模型，带可拖动旋转的实时预览，清单在 `data/assets.json`。`assets/3d/` 里的模型采用 **CC BY-NC 4.0** 非商用协议（需署名），不适用 MIT 协议；每个文件夹都有自己的 `LICENSE.md`。
 - **Agent 原生投稿**：内置 `submit-app` 技能 + `AGENTS.md` + PR 自动审核 CI（`.github/workflows/review-pr.yml`）。
@@ -59,7 +59,7 @@ npx serve .
 ## 部署上线
 
 - **Cloudflare Pages（推荐）**：连接本仓库，Framework preset 选 `None`，Build command 留空，输出目录填 `/`。
-- **GitHub Pages**：在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**（使用 [`.github/workflows/pages.yml`](./.github/workflows/pages.yml)）。
+- **GitHub Pages**：在仓库 **Settings → Pages → Source** 选择 **Deploy from a branch**，分支选 `main`，目录选 `/ (root)`。
 
 ## 开发者微信群
 
