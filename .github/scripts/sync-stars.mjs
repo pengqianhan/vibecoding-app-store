@@ -21,7 +21,9 @@ function getArgValue(flag) {
   return process.argv[idx + 1];
 }
 
-async function fetchRepoStars(owner, repo, token) {
+// Returns the live star count and license (SPDX id, "Other" for an
+// unrecognised license, "None" when the repository has no license file).
+async function fetchRepoInfo(owner, repo, token) {
   const headers = {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'vibecoding-app-store-stars-sync',
@@ -41,24 +43,28 @@ async function fetchRepoStars(owner, repo, token) {
   if (typeof data?.stargazers_count !== 'number' || !Number.isFinite(data.stargazers_count)) {
     throw new Error(`Missing numeric stargazers_count for ${owner}/${repo}`);
   }
-  return Math.round(data.stargazers_count);
+  const spdx = data.license?.spdx_id;
+  const license = !data.license ? 'None' : !spdx || spdx === 'NOASSERTION' ? 'Other' : spdx;
+  return { stars: Math.round(data.stargazers_count), license };
 }
 
-function setStarsPreservingOrder(item, stars) {
-  if (Object.prototype.hasOwnProperty.call(item, 'stars')) {
-    return { ...item, stars };
+// Sets item[field], placing a new field right after `afterKey` so the JSON
+// diff stays readable.
+function setFieldPreservingOrder(item, field, value, afterKey) {
+  if (Object.prototype.hasOwnProperty.call(item, field)) {
+    return { ...item, [field]: value };
   }
   const next = {};
   let inserted = false;
-  for (const [key, value] of Object.entries(item)) {
-    next[key] = value;
-    if (key === 'url') {
-      next.stars = stars;
+  for (const [key, existing] of Object.entries(item)) {
+    next[key] = existing;
+    if (key === afterKey) {
+      next[field] = value;
       inserted = true;
     }
   }
   if (!inserted) {
-    next.stars = stars;
+    next[field] = value;
   }
   return next;
 }
@@ -76,19 +82,30 @@ function formatDelta(before, after) {
 
 function buildSummaryMarkdown(changes, stats, failures) {
   const lines = [
-    '## Weekly GitHub Stars Sync',
+    '## Weekly GitHub Stars & License Sync',
     '',
     `Checked **${stats.attempted}** GitHub dev tools in \`data/resources.json\`: **${stats.changed}** updated, **${failures.length}** skipped.`,
     '',
   ];
 
-  if (changes.length > 0) {
+  const starChanges = changes.filter((c) => c.before !== c.after);
+  if (starChanges.length > 0) {
     lines.push('| Tool | Repository | Before | After | Delta |');
     lines.push('| --- | --- | ---: | ---: | ---: |');
-    for (const c of changes) {
+    for (const c of starChanges) {
       lines.push(
         `| ${c.title} | \`${c.repo}\` | ${formatNumber(c.before)} | ${formatNumber(c.after)} | ${formatDelta(c.before, c.after)} |`
       );
+    }
+    lines.push('');
+  }
+
+  const licenseChanges = changes.filter((c) => c.licenseBefore !== c.licenseAfter);
+  if (licenseChanges.length > 0) {
+    lines.push('### License changes');
+    lines.push('');
+    for (const c of licenseChanges) {
+      lines.push(`- ${c.title} (\`${c.repo}\`): ${c.licenseBefore || 'unset'} → ${c.licenseAfter}`);
     }
     lines.push('');
   }
@@ -139,11 +156,11 @@ async function main() {
 
     attempted += 1;
     try {
-      const latestStars = await fetchRepoStars(repoInfo.owner, repoInfo.repo, token);
+      const latest = await fetchRepoInfo(repoInfo.owner, repoInfo.repo, token);
       succeeded += 1;
-      if (item.stars !== latestStars) {
+      if (item.stars !== latest.stars || item.license !== latest.license) {
         console.log(
-          `[update] ${item.id} (${repoInfo.owner}/${repoInfo.repo}): ${item.stars ?? 'none'} -> ${latestStars}`
+          `[update] ${item.id} (${repoInfo.owner}/${repoInfo.repo}): stars ${item.stars ?? 'none'} -> ${latest.stars}, license ${item.license ?? 'none'} -> ${latest.license}`
         );
         changed += 1;
         changes.push({
@@ -151,9 +168,12 @@ async function main() {
           title: item.title || item.id,
           repo: `${repoInfo.owner}/${repoInfo.repo}`,
           before: item.stars,
-          after: latestStars,
+          after: latest.stars,
+          licenseBefore: item.license,
+          licenseAfter: latest.license,
         });
-        updated.push(setStarsPreservingOrder(item, latestStars));
+        const withStars = setFieldPreservingOrder(item, 'stars', latest.stars, 'url');
+        updated.push(setFieldPreservingOrder(withStars, 'license', latest.license, 'stars'));
       } else {
         updated.push(item);
       }

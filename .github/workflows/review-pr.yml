@@ -138,6 +138,26 @@ jobs:
                   throw new Error(`[${label}] Invalid category "${resItem.category}". Allowed: tool, tutorial.`);
                 }
 
+                // Optional agent-guidance fields (see llms.txt): checked only when present.
+                if (resItem.level !== undefined && !['no-code', 'low-code', 'dev'].includes(resItem.level)) {
+                  throw new Error(`[${label}] level must be one of: no-code, low-code, dev.`);
+                }
+                if (resItem.tags !== undefined) {
+                  if (!Array.isArray(resItem.tags) || resItem.tags.length === 0 || resItem.tags.length > 6) {
+                    throw new Error(`[${label}] tags must be an array of 1-6 strings.`);
+                  }
+                  for (const tag of resItem.tags) {
+                    if (typeof tag !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag)) {
+                      throw new Error(`[${label}] tag "${tag}" must be lowercase kebab-case.`);
+                    }
+                  }
+                }
+                for (const [key, value] of [['howToStart', resItem.howToStart], ['en.howToStart', resItem.en?.howToStart], ['license', resItem.license]]) {
+                  if (value !== undefined && (typeof value !== 'string' || !value.trim())) {
+                    throw new Error(`[${label}] ${key} must be a non-empty string.`);
+                  }
+                }
+
                 // Optional preview image check
                 if (resItem.image !== undefined && resItem.image !== '') {
                   if (typeof resItem.image !== 'string') {

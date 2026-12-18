@@ -47,6 +47,21 @@ const abs = (url) => {
 };
 
 const oneLine = (text) => String(text || '').replace(/\s+/g, ' ').trim();
+
+const LEVELS = {
+  'no-code': 'no-code (no terminal or coding needed)',
+  'low-code': 'low-code (follow install commands; no coding)',
+  dev: 'dev (needs coding or a game engine/framework project)',
+};
+
+// Fields that help an agent pick a resource for a beginner.
+const guidance = (item) => {
+  field('Level', LEVELS[item.level] || item.level);
+  field('How to start', oneLine(item.en?.howToStart || item.howToStart));
+  field('上手', oneLine(item.howToStart));
+  field('Tags', (item.tags || []).join(', '));
+  field('License', item.license);
+};
 const en = (item, field) => oneLine(item.en?.[field] || item[field]);
 const zh = (item, field) => oneLine(item[field]);
 
@@ -95,7 +110,13 @@ for (const [cat, catEn, catZh] of APP_CATEGORIES) {
 
 // --- Dev tools ---
 const tools = resources.filter((r) => r.category === 'tool');
-push('', `## Dev tools (${tools.length})`, '', 'Open-source tools for building apps and games with AI coding agents. `Stars` is the GitHub star count.');
+push(
+  '',
+  `## Dev tools (${tools.length})`,
+  '',
+  'Open-source tools for building apps and games with AI coding agents. `Stars` is the GitHub star count.',
+  'For someone who does not code, prefer `no-code`, then `low-code` tools; most `dev` engines and frameworks can also be used by simply asking a coding agent to use them.',
+);
 const knownGroups = new Set(TOOL_GROUPS.map(([key]) => key));
 const groups = [...TOOL_GROUPS];
 for (const tool of tools) {
@@ -115,6 +136,7 @@ for (const [key, titleEn, titleZh, blurb] of groups) {
       field('Type', `${en(tool, 'categoryLabel')} · ${zh(tool, 'categoryLabel')}`);
       field('Description', en(tool, 'description'));
       field('中文', zh(tool, 'description'));
+      guidance(tool);
       field('Link', tool.url);
       field('Author', tool.author);
       field('Stars', tool.stars);
@@ -131,6 +153,7 @@ for (const tut of tutorials) {
     field('Topic', `${en(tut, 'categoryLabel')} · ${zh(tut, 'categoryLabel')}`);
     field('Description', en(tut, 'description'));
     field('中文', zh(tut, 'description'));
+    guidance(tut);
     field('Link', tut.url);
     field('Source', tut.source);
     field('Author', tut.author);

@@ -27,7 +27,13 @@ To keep every listing in the **vibe** app store genuine and easy to explore, all
 2. **Links & preview image**
    - **`url`:** Any `https://` link is allowed, including `github.com` repositories and `x.com` / `twitter.com` posts.
    - **`image`:** Optional. Leave as `""` (renders a compact card with the GitHub org avatar for dev tools, or a built-in stylized cover controlled by `"preview": "terminal" | "canvas" | "guide"` for tutorials), or provide a local image at `./assets/previews/<id>.<ext>` (`<= 1.5 MB`).
-   - **Bilingual fields:** Include an `en` object (`title`, `categoryLabel`, `description`) alongside the Chinese fields when possible.
+   - **Bilingual fields:** Include an `en` object (`title`, `categoryLabel`, `description`, `howToStart`) alongside the Chinese fields when possible.
+
+3. **Guidance fields for AI agents** (optional, checked by CI when present; they help agents recommend tools to people who don't code)
+   - **`level`:** `"no-code"` (usable in a chat or GUI app, or by copying a file), `"low-code"` (follow install commands, no coding), or `"dev"` (needs coding, or a game engine/framework project). When torn, pick the harder one.
+   - **`howToStart`** and **`en.howToStart`:** one sentence with the concrete first step (e.g. "运行 `npx skills add owner/repo`").
+   - **`tags`:** 1–6 lowercase kebab-case English keywords, including platform limits such as `macos-only` or `no-windows`.
+   - **`license`:** leave it out; the weekly stars sync fills it from GitHub.
 
 ### Safety, Originality & PR Scope (All Submissions)
 

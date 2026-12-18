@@ -7,7 +7,7 @@ Submit one dev tool or tutorial resource to `pengqianhan/vibecoding-app-store` v
 
 ## Steps
 
-1. **Gather inputs.** Confirm or fetch from the target URL: `category` (`tool` | `tutorial`), `toolGroup` (for `tool`), `title`, `categoryLabel`, a 1–2 sentence `description`, `source` (platform name, e.g. `GitHub`, `X`, `YouTube`, `Blog`), `author` (org or `@handle`), `url` (any `https://` URL, including `github.com` and `x.com`), integer `stars` (live GitHub star count for GitHub tools), `preview` (`terminal` | `canvas` | `guide`), and bilingual `en` fields (`title`, `categoryLabel`, `description`).
+1. **Gather inputs.** Confirm or fetch from the target URL: `category` (`tool` | `tutorial`), `toolGroup` (for `tool`), `title`, `categoryLabel`, a 1–2 sentence `description`, `source` (platform name, e.g. `GitHub`, `X`, `YouTube`, `Blog`), `author` (org or `@handle`), `url` (any `https://` URL, including `github.com` and `x.com`), integer `stars` (live GitHub star count for GitHub tools), `preview` (`terminal` | `canvas` | `guide`), the agent-guidance fields `level`, `tags` and `howToStart`, and bilingual `en` fields (`title`, `categoryLabel`, `description`, `howToStart`). Read the README's install and usage sections to judge `level` and `howToStart`.
    - *Done when*: every required field is known, `toolGroup` and live integer `stars` are resolved for GitHub tools, and `url` is a valid `https://` URL (verified reachable with HTTP 200, or confirmed valid for bot-blocked social hosts like `x.com`).
 
 2. **Choose a cover image (optional).** Leave `"image": ""` for GitHub tools (renders the compact card with the GitHub org avatar) and tutorials using the built-in stylized cover (`preview`), or save a custom 16:10 image at `assets/previews/<id>.<ext>` (`.png`, `.jpg`, `.jpeg`, or `.webp`, <= 1.5 MB).
@@ -34,4 +34,8 @@ Read `data/resources.json` as the source of truth for field formatting. Apply th
 - **`stars`** *(recommended for GitHub tools)*: live integer GitHub star count used to sort and display stars on dev tool cards (synced weekly by CI).
 - **`image`**: `""` (default: compact card with GitHub avatar for tools, or built-in stylized cover for tutorials), or `"./assets/previews/<id>.<ext>"`.
 - **`preview`**: stylized cover variant (`"terminal"` for CLI/agent harnesses, `"canvas"` for studio/GUI tools, `"guide"` for tutorials).
-- **`en`**: object with English `title`, `categoryLabel`, and `description`.
+- **`level`**: what a beginner must do to get first value: `"no-code"` (chat or GUI app, or copy a file), `"low-code"` (follow install commands, no coding) or `"dev"` (write code, or set up a game engine/framework project). When torn, pick the harder one.
+- **`tags`**: 1–6 lowercase kebab-case English keywords (reuse ones already in the file, e.g. `3d`, `godot`, `multi-agent`, `desktop-app`, `claude-code`), plus platform limits such as `macos-only` or `no-windows`.
+- **`howToStart`**: one Chinese sentence with the concrete first step (install command, download page, file to copy); `en.howToStart` is the English version.
+- **`license`**: leave it out; the weekly stars sync fills it from GitHub.
+- **`en`**: object with English `title`, `categoryLabel`, `description`, and `howToStart`.

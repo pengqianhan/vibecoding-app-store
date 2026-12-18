@@ -9,13 +9,24 @@
     "source": "GitHub",
     "author": "godotengine",
     "url": "https://github.com/godotengine/godot",
-    "stars": 122128,
+    "stars": 122383,
+    "license": "MIT",
+    "level": "dev",
+    "tags": [
+      "game-engine",
+      "2d",
+      "3d",
+      "godot",
+      "gdscript"
+    ],
+    "howToStart": "从官网下载 Godot 编辑器，新建项目，再让 AI 编写场景和 GDScript 脚本。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "Godot",
       "categoryLabel": "Game Engine",
-      "description": "Free and open-source 2D/3D game engine with plain-text scenes and scripts, making it easy for AI agents to inspect project structure, edit code, and debug errors."
+      "description": "Free and open-source 2D/3D game engine with plain-text scenes and scripts, making it easy for AI agents to inspect project structure, edit code, and debug errors.",
+      "howToStart": "Download the Godot editor from the website, create a project, then have your AI write scenes and GDScript."
     }
   },
   {
@@ -28,13 +39,23 @@
     "source": "GitHub",
     "author": "mrdoob",
     "url": "https://github.com/mrdoob/three.js",
-    "stars": 121171,
+    "stars": 121536,
+    "license": "MIT",
+    "level": "dev",
+    "tags": [
+      "3d",
+      "webgl",
+      "javascript",
+      "web-game"
+    ],
+    "howToStart": "让 AI 写一个通过 CDN 引入 three.js 的单页 HTML，然后用浏览器打开。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "Three.js",
       "categoryLabel": "Game Engine",
-      "description": "Leading open-source WebGL/WebGPU 3D engine with abundant LLM training coverage, ideal for quickly spinning up playable single-page 3D prototypes with AI."
+      "description": "Leading open-source WebGL/WebGPU 3D engine with abundant LLM training coverage, ideal for quickly spinning up playable single-page 3D prototypes with AI.",
+      "howToStart": "Ask your AI for a single HTML page that loads three.js from a CDN, then open it in a browser."
     }
   },
   {
@@ -47,13 +68,23 @@
     "source": "GitHub",
     "author": "microsoft",
     "url": "https://github.com/microsoft/playwright",
-    "stars": 102515,
+    "stars": 102790,
+    "license": "Apache-2.0",
+    "level": "dev",
+    "tags": [
+      "testing",
+      "browser-automation",
+      "web-game",
+      "javascript"
+    ],
+    "howToStart": "在项目里运行 npm init playwright@latest，再让 AI 编写打开游戏并模拟按键的测试。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Playwright",
       "categoryLabel": "Auto Playtest",
-      "description": "Browser automation framework letting AI agents launch web games, simulate keyboard/mouse input, and capture screenshots to catch black screens, freezes, and layout bugs."
+      "description": "Browser automation framework letting AI agents launch web games, simulate keyboard/mouse input, and capture screenshots to catch black screens, freezes, and layout bugs.",
+      "howToStart": "Run npm init playwright@latest in your project, then have your AI write tests that open the game and simulate input."
     }
   },
   {
@@ -66,13 +97,23 @@
     "source": "GitHub",
     "author": "Donchitos",
     "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
-    "stars": 43219,
+    "stars": 43541,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "claude-code",
+      "multi-agent",
+      "game-design",
+      "templates"
+    ],
+    "howToStart": "git clone 本仓库作为新游戏项目，在项目根目录运行 claude，然后输入 /start。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Claude Code Game Studios",
       "categoryLabel": "GameDev Skills",
-      "description": "Includes 49 studio-role agents and 75 workflow skills covering pitching, one-page design docs, autonomous prototyping, and screenshot-based verification."
+      "description": "Includes 49 studio-role agents and 75 workflow skills covering pitching, one-page design docs, autonomous prototyping, and screenshot-based verification.",
+      "howToStart": "git clone the repo as your game project, run claude in its root folder, then type /start."
     }
   },
   {
@@ -85,13 +126,24 @@
     "source": "GitHub",
     "author": "phaserjs",
     "url": "https://github.com/phaserjs/phaser",
-    "stars": 41052,
+    "stars": 41089,
+    "license": "MIT",
+    "level": "dev",
+    "tags": [
+      "2d",
+      "web-game",
+      "javascript",
+      "html5",
+      "game-framework"
+    ],
+    "howToStart": "运行 npm create @phaserjs/game@latest 创建模板项目，再让 AI 编写游戏代码。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "Phaser",
       "categoryLabel": "Game Engine",
-      "description": "Battle-tested open-source HTML5 2D game framework with built-in physics, animations, and input handling—high reliability for AI-generated 2D web games."
+      "description": "Battle-tested open-source HTML5 2D game framework with built-in physics, animations, and input handling—high reliability for AI-generated 2D web games.",
+      "howToStart": "Run npm create @phaserjs/game@latest to scaffold a project, then have your AI write the game code."
     }
   },
   {
@@ -104,13 +156,23 @@
     "source": "GitHub",
     "author": "ahujasid",
     "url": "https://github.com/ahujasid/mcp-for-blender",
-    "stars": 39011,
+    "stars": 39739,
+    "license": "GPL-3.0",
+    "level": "low-code",
+    "tags": [
+      "blender",
+      "3d",
+      "mcp",
+      "claude-code"
+    ],
+    "howToStart": "运行 README 里的一行安装脚本（自动配置 MCP 客户端和 Blender 插件），重启 AI 应用后打开 Blender。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "MCP for Blender",
       "categoryLabel": "Engine MCP",
-      "description": "Open-source bridge (formerly blender-mcp) enabling AI agents to directly control Blender to build 3D scenes, adjust materials and lighting, and export game assets."
+      "description": "Open-source bridge (formerly blender-mcp) enabling AI agents to directly control Blender to build 3D scenes, adjust materials and lighting, and export game assets.",
+      "howToStart": "Run the one-line install script from the README (sets up your MCP client and the Blender addon), restart your AI app, then open Blender."
     }
   },
   {
@@ -123,13 +185,23 @@
     "source": "GitHub",
     "author": "CoplayDev",
     "url": "https://github.com/CoplayDev/unity-mcp",
-    "stars": 16679,
+    "stars": 16781,
+    "license": "MIT",
+    "level": "dev",
+    "tags": [
+      "unity",
+      "mcp",
+      "game-engine",
+      "3d"
+    ],
+    "howToStart": "在 Unity 项目的 Package Manager 中通过 git URL 添加包，然后点 Window → MCP for Unity → Configure。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Unity MCP",
       "categoryLabel": "Engine MCP",
-      "description": "Open-source bridge connecting AI agents with the Unity Editor via 50 core tools to build scenes, edit C# scripts, run tests, and trigger builds."
+      "description": "Open-source bridge connecting AI agents with the Unity Editor via 50 core tools to build scenes, edit C# scripts, run tests, and trigger builds.",
+      "howToStart": "In a Unity project, add the package by git URL in Package Manager, then use Window → MCP for Unity → Configure All Detected Clients."
     }
   },
   {
@@ -142,13 +214,24 @@
     "source": "GitHub",
     "author": "ACE-Music",
     "url": "https://github.com/ACE-Music/ACE-Step-1.5",
-    "stars": 15992,
+    "stars": 16195,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "music",
+      "audio",
+      "ai-model",
+      "local-gpu",
+      "gradio"
+    ],
+    "howToStart": "Windows/Mac 下载 README 中的便携包并启动，在浏览器打开本地 Gradio 页面生成音乐。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "ACE-Step 1.5",
       "categoryLabel": "AI Music",
-      "description": "Open-source local AI music model running under 4GB VRAM (with Mac support) for unlimited, free generation of game soundtracks and looping BGM."
+      "description": "Open-source local AI music model running under 4GB VRAM (with Mac support) for unlimited, free generation of game soundtracks and looping BGM.",
+      "howToStart": "Download the Windows/Mac portable package linked in the README, launch it, and generate music in the local Gradio page."
     }
   },
   {
@@ -161,13 +244,24 @@
     "source": "GitHub",
     "author": "microsoft",
     "url": "https://github.com/microsoft/TRELLIS.2",
-    "stars": 13693,
+    "stars": 13781,
+    "license": "MIT",
+    "level": "dev",
+    "tags": [
+      "3d",
+      "image-to-3d",
+      "ai-model",
+      "linux-only",
+      "nvidia-gpu"
+    ],
+    "howToStart": "在 Linux + NVIDIA GPU 上 clone 仓库、用 conda 安装依赖并运行 Python 示例；也可先试 Hugging Face 在线 Demo。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "TRELLIS.2",
       "categoryLabel": "3D Asset Gen",
-      "description": "Microsoft's MIT-licensed 4B-parameter image-to-3D model that turns a single reference image into detailed 3D game assets with full materials and lighting."
+      "description": "Microsoft's MIT-licensed 4B-parameter image-to-3D model that turns a single reference image into detailed 3D game assets with full materials and lighting.",
+      "howToStart": "On Linux with an NVIDIA GPU, clone the repo, install dependencies with conda, and run the Python example; or try the Hugging Face demo first."
     }
   },
   {
@@ -180,13 +274,23 @@
     "source": "GitHub",
     "author": "gamedev-skills",
     "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
-    "stars": 15280,
+    "stars": 16183,
+    "license": "Apache-2.0",
+    "level": "low-code",
+    "tags": [
+      "agent-skills",
+      "game-dev",
+      "claude-code",
+      "cross-engine"
+    ],
+    "howToStart": "在项目目录运行 npx skills add gamedev-skills/awesome-gamedev-agent-skills -y，再按 README 在 CLAUDE.md 加一行。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Awesome GameDev Agent Skills",
       "categoryLabel": "GameDev Skills",
-      "description": "79 cross-engine game development skills auto-matched by task across 12 engines including Godot, Unity, Unreal, Three.js, and Phaser, tested in real engines."
+      "description": "79 cross-engine game development skills auto-matched by task across 12 engines including Godot, Unity, Unreal, Three.js, and Phaser, tested in real engines.",
+      "howToStart": "Run npx skills add gamedev-skills/awesome-gamedev-agent-skills -y in your project, then add the README's line to CLAUDE.md/AGENTS.md."
     }
   },
   {
@@ -199,13 +303,24 @@
     "source": "GitHub",
     "author": "patch-gg",
     "url": "https://github.com/patch-gg/pixelfx",
-    "stars": 12808,
+    "stars": 13166,
+    "license": "MIT",
+    "level": "no-code",
+    "tags": [
+      "pixel-art",
+      "2d",
+      "vfx",
+      "sprite-sheet",
+      "claude-code"
+    ],
+    "howToStart": "打开在线画廊 patch-gg.github.io/pixelfx，挑选并重新配色特效，保存生成的精灵图 PNG。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "pixelfx",
       "categoryLabel": "VFX & Art",
-      "description": "244 code-generated pixel-art fire, explosion, magic, and hit effects exportable as sprite sheets for any engine, complete with a Claude Code skill for visual iteration."
+      "description": "244 code-generated pixel-art fire, explosion, magic, and hit effects exportable as sprite sheets for any engine, complete with a Claude Code skill for visual iteration.",
+      "howToStart": "Open the online gallery at patch-gg.github.io/pixelfx, pick and recolor an effect, and save the generated sprite-sheet PNG."
     }
   },
   {
@@ -218,13 +333,23 @@
     "source": "GitHub",
     "author": "rehan-remade",
     "url": "https://github.com/rehan-remade/universal-modder",
-    "stars": 10186,
+    "stars": 10222,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "game-modding",
+      "claude-code",
+      "plugin",
+      "pc-games"
+    ],
+    "howToStart": "在 Claude Code 中运行 /plugin marketplace add rehan-remade/universal-modder 并安装插件，再配置 fal API key。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Universal Modder",
       "categoryLabel": "Game Modding",
-      "description": "Point an AI agent at an installed PC game to auto-detect its engine, inspect code, author mods with art and audio assets, and test them live in-game."
+      "description": "Point an AI agent at an installed PC game to auto-detect its engine, inspect code, author mods with art and audio assets, and test them live in-game.",
+      "howToStart": "In Claude Code run /plugin marketplace add rehan-remade/universal-modder, install the plugin, then set a fal API key."
     }
   },
   {
@@ -237,13 +362,24 @@
     "source": "GitHub",
     "author": "htdt",
     "url": "https://github.com/htdt/godogen",
-    "stars": 7686,
+    "stars": 7746,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "agent-skills",
+      "claude-code",
+      "godot",
+      "three-js",
+      "game-dev"
+    ],
+    "howToStart": "在项目目录运行 npx skills add htdt/godogen，然后让 AI 描述并构建游戏。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Godogen",
       "categoryLabel": "GameDev Skills",
-      "description": "Game dev skill pack built for Claude Code, Codex, and Antigravity covering engine selection, local free 3D modeling and audio, and headless screenshot/video verification."
+      "description": "Game dev skill pack built for Claude Code, Codex, and Antigravity covering engine selection, local free 3D modeling and audio, and headless screenshot/video verification.",
+      "howToStart": "Run npx skills add htdt/godogen in your project, then ask your agent to build a game."
     }
   },
   {
@@ -256,13 +392,24 @@
     "source": "GitHub",
     "author": "dimforge",
     "url": "https://github.com/dimforge/rapier",
-    "stars": 6307,
+    "stars": 6369,
+    "license": "Apache-2.0",
+    "level": "dev",
+    "tags": [
+      "physics",
+      "rust",
+      "wasm",
+      "2d",
+      "3d"
+    ],
+    "howToStart": "在 Rust 项目中添加 rapier 依赖，或用 npm 安装 @dimforge 的 JS/WASM 包后写代码调用。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Rapier",
       "categoryLabel": "Physics Engine",
-      "description": "High-performance open-source 2D/3D physics engine written in Rust, supporting Web/WASM, Godot, and Bevy for reliable collisions, gravity, and vehicle dynamics."
+      "description": "High-performance open-source 2D/3D physics engine written in Rust, supporting Web/WASM, Godot, and Bevy for reliable collisions, gravity, and vehicle dynamics.",
+      "howToStart": "Add the rapier crate to a Rust project, or npm-install the @dimforge JS/WASM package and call it from code."
     }
   },
   {
@@ -275,13 +422,24 @@
     "source": "GitHub",
     "author": "arjun988",
     "url": "https://github.com/arjun988/blender-skills",
-    "stars": 7768,
+    "stars": 8452,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "blender",
+      "3d",
+      "claude-code",
+      "mcp",
+      "game-art"
+    ],
+    "howToStart": "先安装 uv 和 Blender 的 BlenderMCP 插件，再 git clone 本仓库作为 Claude Code 插件加载。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "Blender Skills",
       "categoryLabel": "3D Art Skills",
-      "description": "94 specialized Blender game-art skills pairing with Blender MCP to automate blockout, retopology, texturing, rigging, and export to major game engines."
+      "description": "94 specialized Blender game-art skills pairing with Blender MCP to automate blockout, retopology, texturing, rigging, and export to major game engines.",
+      "howToStart": "Install uv and the BlenderMCP add-on in Blender, then git clone this repo as a Claude Code plugin."
     }
   },
   {
@@ -294,13 +452,24 @@
     "source": "GitHub",
     "author": "nexu-io",
     "url": "https://github.com/nexu-io/opengame",
-    "stars": 6904,
+    "stars": 7152,
+    "license": "Apache-2.0",
+    "level": "low-code",
+    "tags": [
+      "game-studio",
+      "claude-code",
+      "codex",
+      "mcp",
+      "web-game"
+    ],
+    "howToStart": "用 npx skills add 安装 opengame 技能，再按 README 克隆仓库并 npm ci、npm start 启动本地 Studio。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "OpenGame",
       "categoryLabel": "Agent Harness",
-      "description": "Open-source local workspace and harness turning coding agents (Claude Code, Codex, DeepSeek) into a full-stack AI game studio for 2D/3D/WebGL mini-games, with templates, MCP tools, and automated playtest verification."
+      "description": "Open-source local workspace and harness turning coding agents (Claude Code, Codex, DeepSeek) into a full-stack AI game studio for 2D/3D/WebGL mini-games, with templates, MCP tools, and automated playtest verification.",
+      "howToStart": "Install the opengame skill with npx skills add, then clone the repo and run npm ci and npm start for the local Studio."
     }
   },
   {
@@ -313,13 +482,24 @@
     "source": "GitHub",
     "author": "WhiteTowerAI",
     "url": "https://github.com/WhiteTowerAI/ohmygame",
-    "stars": 6333,
+    "stars": 6490,
+    "license": "Apache-2.0",
+    "level": "low-code",
+    "tags": [
+      "desktop-app",
+      "game-studio",
+      "godot",
+      "unity",
+      "blender"
+    ],
+    "howToStart": "从官网下载 macOS 或 Windows 安装包，首次运行时接入模型 API Key 或已装的 Claude Code/Codex。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "OhMyGame",
       "categoryLabel": "AI Game Studio",
-      "description": "Open-source local-first desktop app (\"one-person AI game studio\") featuring a unified canvas for design docs, 2D/3D art, audio, and code, with BYOK agents, visual playtesting, and Godot/Unity/Unreal/Blender plugins."
+      "description": "Open-source local-first desktop app (\"one-person AI game studio\") featuring a unified canvas for design docs, 2D/3D art, audio, and code, with BYOK agents, visual playtesting, and Godot/Unity/Unreal/Blender plugins.",
+      "howToStart": "Download the macOS or Windows installer, then connect a model API key or an installed Claude Code/Codex on first run."
     }
   },
   {
@@ -332,13 +512,24 @@
     "source": "GitHub",
     "author": "hi-godot",
     "url": "https://github.com/hi-godot/godot-ai",
-    "stars": 4110,
+    "stars": 4184,
+    "license": "MIT",
+    "level": "dev",
+    "tags": [
+      "godot",
+      "mcp",
+      "game-engine",
+      "3d",
+      "2d"
+    ],
+    "howToStart": "安装 uv，在 Godot 4.7+ 的 Asset Store 中安装 Godot AI 插件并在项目设置里启用。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Godot AI",
       "categoryLabel": "Engine MCP",
-      "description": "Open-source MCP connecting live to the Godot 4.7+ Editor with 46 tools and 120+ operations, featuring one-click setup for Claude Code, Codex, and Antigravity."
+      "description": "Open-source MCP connecting live to the Godot 4.7+ Editor with 46 tools and 120+ operations, featuring one-click setup for Claude Code, Codex, and Antigravity.",
+      "howToStart": "Install uv, add the Godot AI plugin from the Godot 4.7+ Asset Store, and enable it in Project Settings."
     }
   },
   {
@@ -351,13 +542,24 @@
     "source": "GitHub",
     "author": "majidmanzarpour",
     "url": "https://github.com/majidmanzarpour/threejs-game-skills",
-    "stars": 3774,
+    "stars": 3838,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "three-js",
+      "web-game",
+      "3d",
+      "claude-code",
+      "codex"
+    ],
+    "howToStart": "运行 npx skills add majidmanzarpour/threejs-game-skills 安装到 Claude Code 或 Codex，再让 agent 调用 threejs-game-director。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Three.js Game Skills",
       "categoryLabel": "GameDev Skills",
-      "description": "10 skills tailored for web 3D games with weapon/magic VFX starter kits and automated playtest scripts, natively supporting Claude Code, Codex, and Antigravity."
+      "description": "10 skills tailored for web 3D games with weapon/magic VFX starter kits and automated playtest scripts, natively supporting Claude Code, Codex, and Antigravity.",
+      "howToStart": "Run npx skills add majidmanzarpour/threejs-game-skills for Claude Code or Codex, then ask the agent to use threejs-game-director."
     }
   },
   {
@@ -370,13 +572,24 @@
     "source": "GitHub",
     "author": "EpicGames",
     "url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin",
-    "stars": 2166,
+    "stars": 2185,
+    "license": "MIT",
+    "level": "dev",
+    "tags": [
+      "unreal",
+      "claude-code",
+      "mcp",
+      "game-engine",
+      "3d"
+    ],
+    "howToStart": "在 Unreal Editor 启用 ModelContextProtocol 和 AllToolsets 插件，再在 Claude Code 中运行 /plugin install 安装。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Unreal Engine Skills",
       "categoryLabel": "Engine MCP",
-      "description": "Official open-source Unreal Engine plugin for Claude Code by Epic Games, exposing 30+ MCP toolsets for Blueprints, materials, VFX, and automated testing."
+      "description": "Official open-source Unreal Engine plugin for Claude Code by Epic Games, exposing 30+ MCP toolsets for Blueprints, materials, VFX, and automated testing.",
+      "howToStart": "Enable the ModelContextProtocol and AllToolsets plugins in Unreal Editor, then run /plugin install in Claude Code."
     }
   },
   {
@@ -389,13 +602,24 @@
     "source": "GitHub",
     "author": "ZSeven-W",
     "url": "https://github.com/ZSeven-W/dsh-game-studio",
-    "stars": 1236,
+    "stars": 1259,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "game-studio",
+      "claude-code",
+      "codex",
+      "mcp",
+      "web-game"
+    ],
+    "howToStart": "克隆仓库后运行 npm install 和 npm run setup:claude（或对应 Codex 等的 setup 命令）。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "DSH Game Studio",
       "categoryLabel": "AI Game Studio",
-      "description": "Open-source AI game studio supporting Claude Code, Codex, Antigravity, and DSH—spin up 2D/3D templates, swap AI art, auto-playtest, and export to web or <4MB WeChat mini-games."
+      "description": "Open-source AI game studio supporting Claude Code, Codex, Antigravity, and DSH—spin up 2D/3D templates, swap AI art, auto-playtest, and export to web or <4MB WeChat mini-games.",
+      "howToStart": "Clone the repo, then run npm install and npm run setup:claude (or the matching setup command for Codex and others)."
     }
   },
   {
@@ -407,12 +631,22 @@
     "source": "X",
     "author": "@Saccc_c",
     "url": "https://x.com/saccc_c/status/2110694725640474759",
+    "level": "dev",
+    "tags": [
+      "3d",
+      "blender",
+      "unity",
+      "tripo",
+      "game-dev"
+    ],
+    "howToStart": "打开 X 帖子阅读流程，并准备好 Blender、Unity 和 Tripo 账号跟着做。",
     "image": "",
     "preview": "guide",
     "en": {
       "title": "Build a 3D 'The Little Prince' Game with AI Workflow",
       "categoryLabel": "3D Workflow",
-      "description": "Step-by-step AI workflow tutorial for building an interactive 3D The Little Prince exploration game using Opus, Tripo, Blender, and Unity."
+      "description": "Step-by-step AI workflow tutorial for building an interactive 3D The Little Prince exploration game using Opus, Tripo, Blender, and Unity.",
+      "howToStart": "Read the X post, then set up Blender, Unity and a Tripo account to follow the workflow."
     }
   },
   {
@@ -425,13 +659,23 @@
     "source": "GitHub",
     "author": "Orkas-AI",
     "url": "https://github.com/Orkas-AI/Orkas",
-    "stars": 7437,
+    "stars": 6632,
+    "license": "MIT",
+    "level": "no-code",
+    "tags": [
+      "desktop-app",
+      "multi-agent",
+      "claude-code",
+      "codex"
+    ],
+    "howToStart": "从官网下载 macOS 或 Windows 安装包，使用内置模型额度或添加自己的 API Key。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "Orkas",
       "categoryLabel": "Agent Workspace",
-      "description": "Orkas is an MIT-licensed desktop workspace that coordinates installed Claude Code, Codex, or OpenCode sessions. Coding agents can use the same project instructions and files to build and refine app prototypes."
+      "description": "Orkas is an MIT-licensed desktop workspace that coordinates installed Claude Code, Codex, or OpenCode sessions. Coding agents can use the same project instructions and files to build and refine app prototypes.",
+      "howToStart": "Download the macOS or Windows installer and use the built-in model credits or add your own API key."
     }
   },
   {
@@ -444,13 +688,24 @@
     "source": "GitHub",
     "author": "manaflow-ai",
     "url": "https://github.com/manaflow-ai/cmux",
-    "stars": 29183,
+    "stars": 29237,
+    "license": "Other",
+    "level": "low-code",
+    "tags": [
+      "terminal",
+      "macos-only",
+      "multi-agent",
+      "claude-code",
+      "desktop-app"
+    ],
+    "howToStart": "从 Releases 下载 cmux-macos.dmg 拖入应用程序，或用 brew install --cask cmux 安装。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "cmux",
       "categoryLabel": "Agent Terminal",
-      "description": "Open-source Ghostty-based macOS terminal built for running parallel AI coding agents, featuring vertical tabs, status notifications, and programmable controls."
+      "description": "Open-source Ghostty-based macOS terminal built for running parallel AI coding agents, featuring vertical tabs, status notifications, and programmable controls.",
+      "howToStart": "Download cmux-macos.dmg from Releases and drag it to Applications, or brew install --cask cmux."
     }
   },
   {
@@ -463,13 +718,23 @@
     "source": "GitHub",
     "author": "gastownhall",
     "url": "https://github.com/gastownhall/gastown",
-    "stars": 19104,
+    "stars": 19142,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "multi-agent",
+      "terminal",
+      "claude-code",
+      "cli"
+    ],
+    "howToStart": "macOS 上运行 brew install gastown；Linux/Windows 需先装 Go 和 Dolt 再 go install。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Gas Town",
       "categoryLabel": "Agent Orchestrator",
-      "description": "MIT-licensed multi-agent workspace manager that coordinates Claude Code, GitHub Copilot, Codex, and Gemini CLI across tasks with git-backed persistent work state."
+      "description": "MIT-licensed multi-agent workspace manager that coordinates Claude Code, GitHub Copilot, Codex, and Gemini CLI across tasks with git-backed persistent work state.",
+      "howToStart": "On macOS run brew install gastown; on Linux/Windows install Go and Dolt, then go install gt."
     }
   },
   {
@@ -482,13 +747,24 @@
     "source": "GitHub",
     "author": "ParadevAI",
     "url": "https://github.com/ParadevAI/Paradev",
-    "stars": 17423,
+    "stars": 17529,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "desktop-app",
+      "multi-agent",
+      "git-worktree",
+      "claude-code",
+      "no-windows"
+    ],
+    "howToStart": "从 Releases 下载 macOS 版 .dmg（Linux 用 AppImage），需已安装 Git 和一个编程 agent CLI。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "Paradev",
       "categoryLabel": "Agent Workspace",
-      "description": "MIT-licensed open-source workspace (macOS, Linux, and mobile) for orchestrating parallel Claude Code, Codex, and other coding agents using your own subscriptions."
+      "description": "MIT-licensed open-source workspace (macOS, Linux, and mobile) for orchestrating parallel Claude Code, Codex, and other coding agents using your own subscriptions.",
+      "howToStart": "Download the macOS .dmg (or Linux AppImage) from Releases; requires Git and an installed coding agent CLI."
     }
   },
   {
@@ -501,13 +777,23 @@
     "source": "GitHub",
     "author": "OrchestratorInc",
     "url": "https://github.com/OrchestratorInc/agent-orchestrator",
-    "stars": 15844,
+    "stars": 15971,
+    "license": "Apache-2.0",
+    "level": "low-code",
+    "tags": [
+      "multi-agent",
+      "desktop-app",
+      "mobile-app",
+      "cross-platform"
+    ],
+    "howToStart": "从 Releases 或 orchestrator.inc/download 下载桌面应用，打开后选择要管理的仓库。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "Agent Orchestrator",
       "categoryLabel": "Agent Orchestrator",
-      "description": "Apache-2.0 cross-platform desktop and mobile workspace to plan, run, and supervise fleets of 35+ coding agents (Claude Code, Codex, and more) from task to merged PR."
+      "description": "Apache-2.0 cross-platform desktop and mobile workspace to plan, run, and supervise fleets of 35+ coding agents (Claude Code, Codex, and more) from task to merged PR.",
+      "howToStart": "Download the desktop app from Releases or orchestrator.inc/download, then point it at your repository."
     }
   },
   {
@@ -520,13 +806,24 @@
     "source": "GitHub",
     "author": "smtg-ai",
     "url": "https://github.com/smtg-ai/claude-squad",
-    "stars": 8975,
+    "stars": 8996,
+    "license": "AGPL-3.0",
+    "level": "low-code",
+    "tags": [
+      "multi-agent",
+      "terminal",
+      "tui",
+      "tmux",
+      "no-windows"
+    ],
+    "howToStart": "先安装 tmux，再运行 brew install claude-squad，在仓库中输入 cs 启动。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Claude Squad",
       "categoryLabel": "Agent Terminal",
-      "description": "Open-source terminal app for managing multiple local Claude Code, Codex, Gemini CLI, OpenCode, and Aider sessions in isolated workspaces with background execution."
+      "description": "Open-source terminal app for managing multiple local Claude Code, Codex, Gemini CLI, OpenCode, and Aider sessions in isolated workspaces with background execution.",
+      "howToStart": "Install tmux, run brew install claude-squad, then type cs inside your repo."
     }
   },
   {
@@ -539,13 +836,23 @@
     "source": "GitHub",
     "author": "generalaction",
     "url": "https://github.com/generalaction/emdash",
-    "stars": 6373,
+    "stars": 6383,
+    "license": "Apache-2.0",
+    "level": "low-code",
+    "tags": [
+      "multi-agent",
+      "desktop-app",
+      "git-worktree",
+      "cross-platform"
+    ],
+    "howToStart": "从 Releases 下载桌面安装包，它会自动检测已安装的 Claude Code、Codex 等 CLI。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "Emdash",
       "categoryLabel": "Agent Workspace",
-      "description": "Apache-2.0 cross-platform desktop app for running Claude Code, Codex, and OpenCode in parallel Git worktrees locally or over SSH, with built-in diff review and PR creation."
+      "description": "Apache-2.0 cross-platform desktop app for running Claude Code, Codex, and OpenCode in parallel Git worktrees locally or over SSH, with built-in diff review and PR creation.",
+      "howToStart": "Download the desktop installer from Releases; it detects installed agent CLIs like Claude Code or Codex."
     }
   },
   {
@@ -558,13 +865,24 @@
     "source": "GitHub",
     "author": "agent-of-empires",
     "url": "https://github.com/agent-of-empires/agent-of-empires",
-    "stars": 5506,
+    "stars": 5507,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "multi-agent",
+      "tui",
+      "tmux",
+      "web-dashboard",
+      "no-windows"
+    ],
+    "howToStart": "安装 tmux 后运行 brew install aoe 或官方 curl 安装脚本。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Agent of Empires",
       "categoryLabel": "Agent Orchestrator",
-      "description": "MIT-licensed TUI and Web orchestrator for managing multiple Claude Code, OpenCode, Codex CLI, Gemini CLI, and Copilot CLI sessions with mobile web access."
+      "description": "MIT-licensed TUI and Web orchestrator for managing multiple Claude Code, OpenCode, Codex CLI, Gemini CLI, and Copilot CLI sessions with mobile web access.",
+      "howToStart": "Install tmux, then run brew install aoe or the curl install script."
     }
   },
   {
@@ -577,13 +895,24 @@
     "source": "GitHub",
     "author": "stablyai",
     "url": "https://github.com/stablyai/orca",
-    "stars": 182670,
+    "stars": 192500,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "multi-agent",
+      "desktop-app",
+      "ide",
+      "mobile-app",
+      "cross-platform"
+    ],
+    "howToStart": "从 GitHub Releases 下载桌面应用，再接入你已装好的编程 agent。",
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "Orca",
       "categoryLabel": "Agent Orchestrator",
-      "description": "MIT-licensed open-source agent IDE and orchestrator letting you run fleets of bots with your own Claude Code, Codex, and Antigravity subscriptions across desktop, mobile, and remote runtimes."
+      "description": "MIT-licensed open-source agent IDE and orchestrator letting you run fleets of bots with your own Claude Code, Codex, and Antigravity subscriptions across desktop, mobile, and remote runtimes.",
+      "howToStart": "Download the desktop app from GitHub Releases and connect a coding agent you already have."
     }
   },
   {
@@ -592,17 +921,27 @@
     "toolGroup": "orchestrator",
     "categoryLabel": "Agent 终端",
     "title": "Herdr",
-    "description": "Apache-2.0 开源的桌面终端与 Coding Agent 工作区（支持 macOS 与 Linux），按 Space 组织多个并行任务、高亮提示等待你介入的 Agent，且关闭窗口后终端会话仍可持续后台运行。",
+    "description": "Apache-2.0 开源的桌面终端与 Coding Agent 工作区（支持 macOS、Linux 与 Windows），按 Space 组织多个并行任务、高亮提示等待你介入的 Agent，且关闭窗口后终端会话仍可持续后台运行。",
     "source": "GitHub",
     "author": "herdrdev",
     "url": "https://github.com/herdrdev/herdr-app",
-    "stars": 4149,
+    "stars": 4220,
+    "license": "Apache-2.0",
+    "level": "low-code",
+    "tags": [
+      "desktop-app",
+      "terminal",
+      "multi-agent",
+      "cross-platform"
+    ],
+    "howToStart": "Mac/Linux 运行官网的 curl 安装脚本，Windows 用 PowerShell 安装脚本。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Herdr",
       "categoryLabel": "Agent Terminal",
-      "description": "Apache-2.0 open-source desktop app for terminals and coding agents (macOS & Linux) with workspace organization, attention alerts for agents needing input, and persistent background terminals."
+      "description": "Apache-2.0 open-source desktop app for terminals and coding agents (macOS, Linux & Windows) with workspace organization, attention alerts for agents needing input, and persistent background terminals.",
+      "howToStart": "Run the curl install script on macOS/Linux, or the PowerShell irm … | iex script on Windows."
     }
   },
   {
@@ -615,13 +954,23 @@
     "source": "GitHub",
     "author": "mattpocock",
     "url": "https://github.com/mattpocock/skills",
-    "stars": 350033,
+    "stars": 351077,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "agent-skills",
+      "tdd",
+      "workflow",
+      "claude-code"
+    ],
+    "howToStart": "在 Claude Code 运行 claude plugin install mattpocock-skills@claude-plugins-official，或用 npx skills@latest add mattpocock/skills。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Matt Pocock Skills",
       "categoryLabel": "Engineering Skills",
-      "description": "Matt Pocock's small, composable skills for real engineering: /grill-me to align before coding, /tdd for red-green-refactor, /diagnosing-bugs for disciplined debugging, plus a shared project glossary. Works with Claude Code, Codex, and any agent."
+      "description": "Matt Pocock's small, composable skills for real engineering: /grill-me to align before coding, /tdd for red-green-refactor, /diagnosing-bugs for disciplined debugging, plus a shared project glossary. Works with Claude Code, Codex, and any agent.",
+      "howToStart": "Run claude plugin install mattpocock-skills@claude-plugins-official, or npx skills@latest add mattpocock/skills for other agents."
     }
   },
   {
@@ -634,13 +983,23 @@
     "source": "GitHub",
     "author": "emilkowalski",
     "url": "https://github.com/emilkowalski/skills",
-    "stars": 66179,
+    "stars": 66408,
+    "license": "MIT",
+    "level": "low-code",
+    "tags": [
+      "agent-skills",
+      "ui-design",
+      "animation",
+      "claude-code"
+    ],
+    "howToStart": "运行 npx skills@latest add emilkowalski/skills，或在 Claude Code 中用 /plugin 安装。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Emil Kowalski Skills",
       "categoryLabel": "UI & Motion Skills",
-      "description": "UI and animation skills from Emil Kowalski (ex-Vercel, Linear) that teach agents the right easing and durations, review and improve animations, and polish gestures and mobile details for interfaces with taste."
+      "description": "UI and animation skills from Emil Kowalski (ex-Vercel, Linear) that teach agents the right easing and durations, review and improve animations, and polish gestures and mobile details for interfaces with taste.",
+      "howToStart": "Run npx skills@latest add emilkowalski/skills, or install it as a Claude Code plugin via /plugin."
     }
   },
   {
@@ -653,13 +1012,23 @@
     "source": "GitHub",
     "author": "cursor",
     "url": "https://github.com/cursor/plugins/tree/main/pstack",
-    "stars": 25774,
+    "stars": 26019,
+    "license": "None",
+    "level": "low-code",
+    "tags": [
+      "agent-skills",
+      "cursor",
+      "claude-code",
+      "workflow"
+    ],
+    "howToStart": "在 Cursor 输入 /add-plugin pstack；在 Claude Code 先添加 cursor/plugins 市场再安装。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "pstack",
       "categoryLabel": "Engineering Skills",
-      "description": "Engineering skill pack by React core team member poteto in Cursor's official plugins repo: /poteto-mode picks from 20+ playbooks (bug fix, perf, refactoring, features) and runs multi-model reviews. Works in Cursor and Claude Code."
+      "description": "Engineering skill pack by React core team member poteto in Cursor's official plugins repo: /poteto-mode picks from 20+ playbooks (bug fix, perf, refactoring, features) and runs multi-model reviews. Works in Cursor and Claude Code.",
+      "howToStart": "In Cursor type /add-plugin pstack; in Claude Code add the cursor/plugins marketplace, then /plugin install pstack@cursor-plugins."
     }
   },
   {
@@ -672,13 +1041,23 @@
     "source": "GitHub",
     "author": "VoltAgent",
     "url": "https://github.com/VoltAgent/awesome-design-md",
-    "stars": 142073,
+    "stars": 142112,
+    "license": "MIT",
+    "level": "no-code",
+    "tags": [
+      "design-md",
+      "ui-design",
+      "design-system",
+      "templates"
+    ],
+    "howToStart": "在 getdesign.md 选一个风格，把它的 DESIGN.md 复制到项目根目录，再让 agent 按它做页面。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Awesome DESIGN.md",
       "categoryLabel": "UI Design Specs",
-      "description": "130+ DESIGN.md files distilled from well-known brand websites (colors, type, components and layout rules). Drop one into your project root and your coding agent builds UI in a consistent style, no design skills needed."
+      "description": "130+ DESIGN.md files distilled from well-known brand websites (colors, type, components and layout rules). Drop one into your project root and your coding agent builds UI in a consistent style, no design skills needed.",
+      "howToStart": "Pick a style on getdesign.md, copy its DESIGN.md into your project root, and ask your agent to build in that style."
     }
   },
   {
@@ -691,13 +1070,24 @@
     "source": "GitHub",
     "author": "awslabs",
     "url": "https://github.com/awslabs/aidlc-workflows",
-    "stars": 6616,
+    "stars": 6617,
+    "license": "MIT-0",
+    "level": "low-code",
+    "tags": [
+      "workflow",
+      "spec-driven",
+      "claude-code",
+      "cursor",
+      "kiro"
+    ],
+    "howToStart": "运行官方 curl（Windows 用 irm）安装脚本，再在项目里运行 aidlc config --harness claude。",
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "AI-DLC Workflows",
       "categoryLabel": "Engineering Workflow",
-      "description": "AWS's AI-Driven Development Life Cycle: one set of steering rules for Claude Code, Codex, Cursor, Kiro and more that walks a project through 5 phases from requirements and design to code and operations, asking for missing decisions and pausing at human approval gates."
+      "description": "AWS's AI-Driven Development Life Cycle: one set of steering rules for Claude Code, Codex, Cursor, Kiro and more that walks a project through 5 phases from requirements and design to code and operations, asking for missing decisions and pausing at human approval gates.",
+      "howToStart": "Run the curl (or Windows irm) installer, then run aidlc config --harness claude in your project."
     }
   }
 ]

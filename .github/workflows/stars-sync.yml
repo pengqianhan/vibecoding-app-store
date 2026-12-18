@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Sync GitHub stars to data/resources.json
+      - name: Sync GitHub stars and licenses to data/resources.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node .github/scripts/sync-stars.mjs --summary "${RUNNER_TEMP}/stars-summary.md"
@@ -43,7 +43,7 @@ jobs:
           fi
 
           BRANCH="chore/sync-stars"
-          TITLE="chore(resources): sync GitHub star counts"
+          TITLE="chore(resources): sync GitHub star counts and licenses"
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -55,7 +55,8 @@ jobs:
 
           EXISTING_PR=$(gh pr list --base main --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
           if [ -n "$EXISTING_PR" ]; then
-            gh pr edit "$EXISTING_PR" --title "$TITLE" --body-file "${RUNNER_TEMP}/stars-summary.md"
+            # gh pr edit fails on repos without classic Projects, so patch the PR through the REST API.
+            gh api -X PATCH "repos/${{ github.repository }}/pulls/$EXISTING_PR" -f title="$TITLE" -F body=@"${RUNNER_TEMP}/stars-summary.md" >/dev/null
             echo "Updated existing PR #$EXISTING_PR"
           else
             gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "${RUNNER_TEMP}/stars-summary.md"

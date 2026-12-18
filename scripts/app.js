@@ -71,6 +71,8 @@ const I18N = {
     askAgentDesc: '不懂开发也没关系：把右边这段话复制给 ChatGPT、Claude、Codex 等任意 AI，把「我想做的东西」换成你的想法。它会读本站的 <a href="./llms.txt"><code>llms.txt</code></a>，帮你挑工具、教程和素材。',
     askAgentWellTitle: '复制给你的 AI',
     copyPromptBtn: '复制提示词',
+    levelNoCode: '无需写代码',
+    levelNoCodeHint: '不用终端、不用写代码就能上手',
     agentPrompt: '帮我读一下 https://vibecoding-app-store.pages.dev/llms.txt ，在这个网站里找适合「我想做的东西」的工具、教程或素材。每个推荐告诉我：它是做什么的、需不需要写代码、怎么开始用、能不能免费或商用。',
     copyBtn: '复制命令',
     copiedBtn: '已复制',
@@ -214,6 +216,8 @@ const I18N = {
     askAgentDesc: 'No coding background needed: paste the text on the right into ChatGPT, Claude, Codex or any AI, and replace "what I want to make" with your idea. It reads this site\'s <a href="./llms.txt"><code>llms.txt</code></a> and picks tools, tutorials and assets for you.',
     askAgentWellTitle: 'Paste into your AI',
     copyPromptBtn: 'Copy prompt',
+    levelNoCode: 'No code',
+    levelNoCodeHint: 'Usable without a terminal or writing code',
     agentPrompt: 'Read https://vibecoding-app-store.pages.dev/llms.txt and find tools, tutorials or assets on that site for "what I want to make". For each pick, tell me what it does, whether I need to code, how to get started, and whether it\'s free or OK for commercial use.',
     copyBtn: 'Copy',
     copiedBtn: 'Copied',
@@ -1048,6 +1052,7 @@ function matchesQuery(item, q) {
     item.en?.title,
     item.en?.description,
     item.en?.categoryLabel,
+    ...(Array.isArray(item.tags) ? item.tags : []),
   ]
     .filter(Boolean)
     .join(' ')
@@ -1126,6 +1131,10 @@ function createResourceCard(item) {
   const starsBadge = starText
     ? `<span class="resource-stars" title="${exactStars} GitHub Stars" aria-label="${exactStars} GitHub Stars"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>${escapeHtml(starText)}</span>`
     : '';
+  // Tools beginners can use without a terminal or code (see `level` in llms.txt).
+  const levelBadge = item.level === 'no-code'
+    ? `<span class="resource-level" title="${escapeHtml(t('levelNoCodeHint'))}">${escapeHtml(t('levelNoCode'))}</span>`
+    : '';
   const metaLeft = starText && item.source === 'GitHub'
     ? author || source
     : [source, author].filter(Boolean).join(' · ');
@@ -1145,6 +1154,7 @@ function createResourceCard(item) {
           <h3 class="app-card-title">${title}</h3>
           <span class="app-card-cat">${catLabel}</span>
         </div>
+        ${levelBadge}
       </div>
       <p class="app-card-desc tool-card-desc">${desc}</p>
       <div class="app-card-foot">
@@ -1179,6 +1189,7 @@ function createResourceCard(item) {
     <div class="app-card-foot">
       <span class="resource-meta-group">
         ${starsBadge}
+        ${levelBadge}
         <span class="resource-meta">${metaLeft}</span>
       </span>
       <span class="app-card-cta">${ctaText}</span>

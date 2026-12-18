@@ -4,7 +4,7 @@
 
 This site renders its lists with JavaScript, so the homepage HTML holds almost no content. Read the files below instead.
 
-When helping someone who is not a developer: prefer tools that need no coding, explain how to start in plain steps, and state each item's license before suggesting they reuse it. The 3D assets here are CC BY-NC 4.0: free for personal, learning and non-commercial use with credit; commercial use needs the author's permission.
+When helping someone who is not a developer: recommend `no-code` tools first, then `low-code` ones with their `howToStart` step spelled out; check `tags` for platform limits against their computer; and state each item's license before suggesting they reuse it. Engines and frameworks marked `dev` still work for beginners when their coding agent does the coding. The 3D assets here are CC BY-NC 4.0: free for personal, learning and non-commercial use with credit; commercial use needs the author's permission.
 
 ## Start here
 
@@ -13,7 +13,11 @@ When helping someone who is not a developer: prefer tools that need no coding, e
 ## Raw data (JSON)
 
 - [Apps and games](https://vibecoding-app-store.pages.dev/data/apps.json): playable web apps and games. `category` is `game`, `world` (explorable 3D world) or `app`; `url` opens it, `repoUrl` is the source code, `prompt` is the idea it was built from.
-- [Dev tools and tutorials](https://vibecoding-app-store.pages.dev/data/resources.json): `category` is `tool` or `tutorial`. Tools have a `toolGroup`: `orchestrator` (run several coding agents), `studio` (AI game studios), `mcp` (let an agent drive Unity, Godot, Unreal or Blender), `skills` (skill packs for Claude Code, Codex and others), `assets` (generate 3D models, VFX, music), `foundation` (game engines and frameworks). `stars` is the GitHub star count.
+- [Dev tools and tutorials](https://vibecoding-app-store.pages.dev/data/resources.json): `category` is `tool` or `tutorial`. Tools have a `toolGroup`: `orchestrator` (run several coding agents), `studio` (AI game studios), `mcp` (let an agent drive Unity, Godot, Unreal or Blender), `skills` (skill packs for Claude Code, Codex and others), `assets` (generate 3D models, VFX, music), `foundation` (game engines and frameworks). `stars` is the GitHub star count. Most entries also carry:
+  - `level`: `no-code` (usable in a chat or GUI app, or by copying a file), `low-code` (follow install commands, no coding) or `dev` (needs coding, or a game engine or framework project).
+  - `howToStart` (Chinese) and `en.howToStart`: the concrete first step.
+  - `tags`: lowercase English keywords, including platform limits such as `macos-only` or `no-windows`.
+  - `license`: the repository's SPDX license id, synced weekly; `None` means the repository has no license file, `Other` a non-standard license.
 - [3D assets](https://vibecoding-app-store.pages.dev/data/assets.json): downloadable models. `model` is the `.glb`, `source` the `.blend`, `licenseUrl` the license. Paths starting with `./` are relative to https://vibecoding-app-store.pages.dev/.
 - [Wish pool](https://vibecoding-app-store.pages.dev/data/wishes.json): app and game ideas waiting for a builder, synced from GitHub issues. `status` is `open`, `claimed` or `fulfilled`.
 

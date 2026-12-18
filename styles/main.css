@@ -1176,6 +1176,18 @@ a.app-card {
   flex-shrink: 0;
 }
 
+.resource-level {
+  flex-shrink: 0;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--accent);
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  white-space: nowrap;
+}
+
 .resource-meta {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1222,6 +1234,10 @@ a.app-card {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.tool-card-top .resource-level {
+  margin-left: auto;
 }
 
 .tool-card-identity {
