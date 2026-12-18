@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write  # to start the deploy workflow after a sync
 
 concurrency:
   group: wishes-sync
@@ -49,6 +50,7 @@ jobs:
         run: node .github/scripts/sync-wishes.mjs --validate
 
       - name: Commit updated data/wishes.json
+        id: commit
         run: |
           if git diff --quiet data/wishes.json; then
             echo "No changes to data/wishes.json"
@@ -59,3 +61,12 @@ jobs:
           git add data/wishes.json
           git commit -m "chore(wishes): sync wish pool from GitHub Issues"
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with GITHUB_TOKEN does not trigger other workflows, so start
+      # the deploy explicitly: it refreshes data/wishes.json and llms-full.txt on the live site.
+      - name: Deploy updated wish pool
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-cloudflare-pages.yml --ref main

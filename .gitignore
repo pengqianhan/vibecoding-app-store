@@ -9,3 +9,6 @@ artifacts/
 
 # Local promo video workspace and renders
 promo-video/
+
+# Generated at deploy time by .github/scripts/build-llms.mjs
+llms-full.txt

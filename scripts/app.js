@@ -66,6 +66,12 @@ const I18N = {
     step2: '把你的作品 URL（或单文件 HTML）交给 <code>submit-app</code>，或把开发工具/教程链接交给 <code>submit-resource</code>，Agent 会自动更新清单并本地校验。',
     step3: 'Agent 自动提交 Pull Request 到 <code>main</code> 分支，合并后即上线展示。',
     codeWellTitle: 'Coding Agent 一键提交',
+    askAgentKicker: 'FOR YOUR AI',
+    askAgentHeading: '让你的 AI 帮你找',
+    askAgentDesc: '不懂开发也没关系：把右边这段话复制给 ChatGPT、Claude、Codex 等任意 AI，把「我想做的东西」换成你的想法。它会读本站的 <a href="./llms.txt"><code>llms.txt</code></a>，帮你挑工具、教程和素材。',
+    askAgentWellTitle: '复制给你的 AI',
+    copyPromptBtn: '复制提示词',
+    agentPrompt: '帮我读一下 https://vibecoding-app-store.pages.dev/llms.txt ，在这个网站里找适合「我想做的东西」的工具、教程或素材。每个推荐告诉我：它是做什么的、需不需要写代码、怎么开始用、能不能免费或商用。',
     copyBtn: '复制命令',
     copiedBtn: '已复制',
     snippet: '# 1. 安装提交技能（应用用 submit-app，工具/教程用 submit-resource）\nnpx skills add pengqianhan/vibecoding-app-store --skill submit-app\nnpx skills add pengqianhan/vibecoding-app-store --skill submit-resource\n\n# 2. 对你的任意 Coding Agent 说：\n使用 submit-app 把 https://your-app.com 提交到 vibe app store\n# 或：使用 submit-resource 把 https://github.com/org/repo 提交到 vibe app store',
@@ -203,6 +209,12 @@ const I18N = {
     step2: 'Give a live app URL (or single-file HTML) to <code>submit-app</code>, or a dev tool/tutorial link to <code>submit-resource</code> — your agent updates the manifest and verifies locally.',
     step3: 'Your agent opens a Pull Request to <code>main</code>. Once merged, it deploys automatically.',
     codeWellTitle: 'Submit with any Coding Agent',
+    askAgentKicker: 'FOR YOUR AI',
+    askAgentHeading: 'Let your AI find it',
+    askAgentDesc: 'No coding background needed: paste the text on the right into ChatGPT, Claude, Codex or any AI, and replace "what I want to make" with your idea. It reads this site\'s <a href="./llms.txt"><code>llms.txt</code></a> and picks tools, tutorials and assets for you.',
+    askAgentWellTitle: 'Paste into your AI',
+    copyPromptBtn: 'Copy prompt',
+    agentPrompt: 'Read https://vibecoding-app-store.pages.dev/llms.txt and find tools, tutorials or assets on that site for "what I want to make". For each pick, tell me what it does, whether I need to code, how to get started, and whether it\'s free or OK for commercial use.',
     copyBtn: 'Copy',
     copiedBtn: 'Copied',
     snippet: '# 1. Install submission skills (submit-app for apps, submit-resource for tools/tutorials)\nnpx skills add pengqianhan/vibecoding-app-store --skill submit-app\nnpx skills add pengqianhan/vibecoding-app-store --skill submit-resource\n\n# 2. Tell your coding agent:\nUse submit-app to submit https://your-app.com to the vibe app store\n# Or: Use submit-resource to submit https://github.com/org/repo to the vibe app store',
@@ -387,6 +399,8 @@ const tutorialsSearchInput = document.getElementById('tutorialsSearchInput');
 const tutorialsGrid = document.getElementById('tutorialsGrid');
 const copySnippet = document.getElementById('copySnippet');
 const jsonSnippet = document.getElementById('jsonSnippet');
+const agentPrompt = document.getElementById('agentPrompt');
+const copyAgentPrompt = document.getElementById('copyAgentPrompt');
 
 const dialog = document.getElementById('appDialog');
 const dialogAvatar = document.getElementById('dialogAvatar');
@@ -664,7 +678,7 @@ function applyLanguage() {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
     const val = t(key);
-    if (key === 'step1' || key === 'step2' || key === 'step3') {
+    if (key === 'step1' || key === 'step2' || key === 'step3' || key === 'askAgentDesc') {
       el.innerHTML = val;
     } else {
       el.textContent = val;
@@ -673,6 +687,9 @@ function applyLanguage() {
   document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
     el.placeholder = t(el.dataset.i18nPlaceholder);
   });
+  if (agentPrompt) {
+    agentPrompt.textContent = t('agentPrompt');
+  }
   if (jsonSnippet) {
     jsonSnippet.textContent = t('snippet');
   }
@@ -2259,6 +2276,15 @@ copySnippet.addEventListener('click', async () => {
     await navigator.clipboard.writeText(jsonSnippet.textContent);
     copySnippet.textContent = t('copiedBtn');
     setTimeout(() => { copySnippet.textContent = t('copyBtn'); }, 1600);
+  } catch {}
+});
+
+copyAgentPrompt?.addEventListener('click', async () => {
+  playClick(720);
+  try {
+    await navigator.clipboard.writeText(agentPrompt.textContent);
+    copyAgentPrompt.textContent = t('copiedBtn');
+    setTimeout(() => { copyAgentPrompt.textContent = t('copyPromptBtn'); }, 1600);
   } catch {}
 });
 

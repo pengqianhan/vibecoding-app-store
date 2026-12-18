@@ -20,10 +20,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build plain-text catalog for AI agents
+        run: node .github/scripts/build-llms.mjs --out llms-full.txt
+
       - name: Stage public static files
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html llms.txt llms-full.txt _site/
           cp -r styles scripts data assets _site/
           if [ -d demos ]; then cp -r demos _site/; fi
 

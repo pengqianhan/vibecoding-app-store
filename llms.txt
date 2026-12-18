@@ -1,0 +1,30 @@
+# vibe app store
+
+> A curated store of apps and games built with AI coding agents ("vibecoding"), plus the open-source dev tools, tutorials and 3D assets for making your own. Run by a student club; many readers are new to coding. Content is bilingual: English, with the original Chinese (中文).
+
+This site renders its lists with JavaScript, so the homepage HTML holds almost no content. Read the files below instead.
+
+When helping someone who is not a developer: prefer tools that need no coding, explain how to start in plain steps, and state each item's license before suggesting they reuse it. The 3D assets here are CC BY-NC 4.0: free for personal, learning and non-commercial use with credit; commercial use needs the author's permission.
+
+## Start here
+
+- [Full catalog](https://vibecoding-app-store.pages.dev/llms-full.txt): every app, game, dev tool, tutorial, 3D asset and open wish as plain text, with links, licenses and download URLs. One fetch is enough to answer most questions.
+
+## Raw data (JSON)
+
+- [Apps and games](https://vibecoding-app-store.pages.dev/data/apps.json): playable web apps and games. `category` is `game`, `world` (explorable 3D world) or `app`; `url` opens it, `repoUrl` is the source code, `prompt` is the idea it was built from.
+- [Dev tools and tutorials](https://vibecoding-app-store.pages.dev/data/resources.json): `category` is `tool` or `tutorial`. Tools have a `toolGroup`: `orchestrator` (run several coding agents), `studio` (AI game studios), `mcp` (let an agent drive Unity, Godot, Unreal or Blender), `skills` (skill packs for Claude Code, Codex and others), `assets` (generate 3D models, VFX, music), `foundation` (game engines and frameworks). `stars` is the GitHub star count.
+- [3D assets](https://vibecoding-app-store.pages.dev/data/assets.json): downloadable models. `model` is the `.glb`, `source` the `.blend`, `licenseUrl` the license. Paths starting with `./` are relative to https://vibecoding-app-store.pages.dev/.
+- [Wish pool](https://vibecoding-app-store.pages.dev/data/wishes.json): app and game ideas waiting for a builder, synced from GitHub issues. `status` is `open`, `claimed` or `fulfilled`.
+
+In every JSON entry, the top-level `title` and `description` are Chinese; the `en` object holds the English text.
+
+## Contribute
+
+- [Submission guide](https://github.com/pengqianhan/vibecoding-app-store/blob/main/SUBMISSION.md): submit an app, tool or tutorial with the `submit-app` and `submit-resource` agent skills.
+- [Make a wish](https://github.com/pengqianhan/vibecoding-app-store/issues/new?template=wish.yml): ask for an app or game you want someone to build.
+
+## Optional
+
+- [Website](https://vibecoding-app-store.pages.dev/): the human-facing store, for playing apps in the browser.
+- [Source repository](https://github.com/pengqianhan/vibecoding-app-store)

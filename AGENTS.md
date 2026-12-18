@@ -4,4 +4,5 @@
 - **Submit a dev tool or tutorial** (GitHub repo, X post, article, or video): use the `submit-resource` skill.
 - **Wish Pool (`data/wishes.json`)**: synced automatically from GitHub Issues labeled `wish` (`.github/ISSUE_TEMPLATE/wish.yml` + `.github/workflows/wishes-sync.yml`).
 - **3D assets (`data/assets.json`, files in `assets/3d/<id>/`)**: each asset folder carries its own `LICENSE.md`; these models are CC BY-NC 4.0, not MIT. The page loads `<model-viewer>` from Google's CDN only when `#assets` is opened.
+- **AI-agent entry points**: `llms.txt` (hand-written; update it when a `data/*.json` field or category changes) and `llms-full.txt` (generated on deploy by `.github/scripts/build-llms.mjs`, git-ignored; run `node .github/scripts/build-llms.mjs` to build it locally).
 - Static site with zero build step; serve the repo root over HTTP (e.g. `python -m http.server 4173`) to test `data/apps.json`, `data/resources.json`, and `data/wishes.json` locally.

@@ -18,8 +18,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="llms.txt — guide for AI agents" />
 </head>
 <body>
+  <noscript>
+    <p>AI agents and text-only readers: this site's lists need JavaScript. Read <a href="./llms.txt">llms.txt</a> for an overview, or <a href="./llms-full.txt">llms-full.txt</a> for the full catalog.</p>
+  </noscript>
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <nav class="nav-left" aria-label="主导航">
@@ -134,6 +138,24 @@
               <span class="etched-logo" aria-hidden="true">vibe</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ask-your-agent prompt: lets non-developers point their AI at llms.txt -->
+    <section id="askAgent" class="docs-section ask-agent container" aria-labelledby="askAgentHeading">
+      <div class="docs-grid">
+        <div class="docs-copy">
+          <span class="page-kicker" data-i18n="askAgentKicker">FOR YOUR AI</span>
+          <h2 id="askAgentHeading" class="section-heading" data-i18n="askAgentHeading">让你的 AI 帮你找</h2>
+          <p data-i18n="askAgentDesc">不懂开发也没关系：把右边这段话复制给 ChatGPT、Claude、Codex 等任意 AI，把「我想做的东西」换成你的想法。它会读本站的 <a href="./llms.txt"><code>llms.txt</code></a>，帮你挑工具、教程和素材。</p>
+        </div>
+        <div class="code-well recess-track">
+          <div class="code-well-head">
+            <span data-i18n="askAgentWellTitle">复制给你的 AI</span>
+            <button id="copyAgentPrompt" class="ceramic-btn" type="button" data-i18n="copyPromptBtn">复制提示词</button>
+          </div>
+          <pre id="agentPrompt">帮我读一下 https://vibecoding-app-store.pages.dev/llms.txt ，在这个网站里找适合「我想做的东西」的工具、教程或素材。每个推荐告诉我：它是做什么的、需不需要写代码、怎么开始用、能不能免费或商用。</pre>
         </div>
       </div>
     </section>
