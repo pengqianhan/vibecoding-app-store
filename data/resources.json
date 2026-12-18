@@ -661,5 +661,43 @@
       "categoryLabel": "Engineering Skills",
       "description": "Engineering skill pack by React core team member poteto in Cursor's official plugins repo: /poteto-mode picks from 20+ playbooks (bug fix, perf, refactoring, features) and runs multi-model reviews. Works in Cursor and Claude Code."
     }
+  },
+  {
+    "id": "awesome-design-md",
+    "category": "tool",
+    "toolGroup": "skills",
+    "categoryLabel": "UI 设计规范",
+    "title": "Awesome DESIGN.md",
+    "description": "收录 130 多份从知名品牌网站提炼的 DESIGN.md 设计规范（配色、字体、组件与布局规则），复制一份放进项目根目录，让 Coding Agent 生成风格统一的界面，不懂设计也能做出好看的页面。",
+    "source": "GitHub",
+    "author": "VoltAgent",
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "stars": 142073,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Awesome DESIGN.md",
+      "categoryLabel": "UI Design Specs",
+      "description": "130+ DESIGN.md files distilled from well-known brand websites (colors, type, components and layout rules). Drop one into your project root and your coding agent builds UI in a consistent style, no design skills needed."
+    }
+  },
+  {
+    "id": "aidlc-workflows",
+    "category": "tool",
+    "toolGroup": "skills",
+    "categoryLabel": "工程工作流",
+    "title": "AI-DLC Workflows",
+    "description": "AWS 开源的 AI 驱动开发生命周期工作流，一套核心规则同时支持 Claude Code、Codex、Cursor、Kiro 等，按 5 个阶段从需求、设计到实现与运维推进，主动询问缺失的决策并在人工审批关卡前停下。",
+    "source": "GitHub",
+    "author": "awslabs",
+    "url": "https://github.com/awslabs/aidlc-workflows",
+    "stars": 6616,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "AI-DLC Workflows",
+      "categoryLabel": "Engineering Workflow",
+      "description": "AWS's AI-Driven Development Life Cycle: one set of steering rules for Claude Code, Codex, Cursor, Kiro and more that walks a project through 5 phases from requirements and design to code and operations, asking for missing decisions and pausing at human approval gates."
+    }
   }
 ]
