@@ -28,7 +28,7 @@ const TOOL_GROUPS = [
   ['orchestrator', 'Coding Agent Orchestrators', 'Coding Agent 编排与调度', 'Coordinate local Claude Code, Codex and OpenCode sessions.'],
   ['studio', 'AI Game Studios', 'AI 游戏工作室', 'Turnkey AI game studios with templates, art pipelines and auto-playtesting.'],
   ['mcp', 'Engine MCP', '引擎 MCP', 'MCP bridges that let coding agents control Unity, Godot, Unreal and Blender.'],
-  ['skills', 'Agent Skills', 'Agent Skills', 'Installable skill packs for Claude Code, Codex and Antigravity.'],
+  ['skills', 'Agent Skills', 'Agent Skills', 'Skill packs and rule files for Claude Code, Codex, Cursor and other agents: game dev, modding, engineering, UI design and dev workflows.'],
   ['assets', 'Art, VFX & Audio', '美术、特效与音频', 'Generators for 3D models, pixel-art VFX and game soundtracks.'],
   ['foundation', 'Engines & Foundations', '基础引擎与底层框架', 'Core game engines, physics and browser-test frameworks.'],
 ];
