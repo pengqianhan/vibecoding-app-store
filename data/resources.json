@@ -9,7 +9,7 @@
     "source": "GitHub",
     "author": "godotengine",
     "url": "https://github.com/godotengine/godot",
-    "stars": 122383,
+    "stars": 122597,
     "license": "MIT",
     "level": "dev",
     "tags": [
@@ -39,7 +39,7 @@
     "source": "GitHub",
     "author": "mrdoob",
     "url": "https://github.com/mrdoob/three.js",
-    "stars": 121536,
+    "stars": 121875,
     "license": "MIT",
     "level": "dev",
     "tags": [
@@ -68,7 +68,7 @@
     "source": "GitHub",
     "author": "microsoft",
     "url": "https://github.com/microsoft/playwright",
-    "stars": 102790,
+    "stars": 103037,
     "license": "Apache-2.0",
     "level": "dev",
     "tags": [
@@ -97,7 +97,7 @@
     "source": "GitHub",
     "author": "Donchitos",
     "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
-    "stars": 43541,
+    "stars": 43909,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -126,7 +126,7 @@
     "source": "GitHub",
     "author": "phaserjs",
     "url": "https://github.com/phaserjs/phaser",
-    "stars": 41089,
+    "stars": 41114,
     "license": "MIT",
     "level": "dev",
     "tags": [
@@ -156,7 +156,7 @@
     "source": "GitHub",
     "author": "ahujasid",
     "url": "https://github.com/ahujasid/mcp-for-blender",
-    "stars": 39739,
+    "stars": 40420,
     "license": "GPL-3.0",
     "level": "low-code",
     "tags": [
@@ -185,7 +185,7 @@
     "source": "GitHub",
     "author": "CoplayDev",
     "url": "https://github.com/CoplayDev/unity-mcp",
-    "stars": 16781,
+    "stars": 16863,
     "license": "MIT",
     "level": "dev",
     "tags": [
@@ -214,7 +214,7 @@
     "source": "GitHub",
     "author": "ACE-Music",
     "url": "https://github.com/ACE-Music/ACE-Step-1.5",
-    "stars": 16195,
+    "stars": 16361,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -244,7 +244,7 @@
     "source": "GitHub",
     "author": "microsoft",
     "url": "https://github.com/microsoft/TRELLIS.2",
-    "stars": 13781,
+    "stars": 13860,
     "license": "MIT",
     "level": "dev",
     "tags": [
@@ -274,7 +274,7 @@
     "source": "GitHub",
     "author": "gamedev-skills",
     "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
-    "stars": 16183,
+    "stars": 16973,
     "license": "Apache-2.0",
     "level": "low-code",
     "tags": [
@@ -303,7 +303,7 @@
     "source": "GitHub",
     "author": "patch-gg",
     "url": "https://github.com/patch-gg/pixelfx",
-    "stars": 13166,
+    "stars": 13528,
     "license": "MIT",
     "level": "no-code",
     "tags": [
@@ -333,7 +333,7 @@
     "source": "GitHub",
     "author": "rehan-remade",
     "url": "https://github.com/rehan-remade/universal-modder",
-    "stars": 10222,
+    "stars": 10272,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -362,7 +362,7 @@
     "source": "GitHub",
     "author": "htdt",
     "url": "https://github.com/htdt/godogen",
-    "stars": 7746,
+    "stars": 7773,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -392,7 +392,7 @@
     "source": "GitHub",
     "author": "dimforge",
     "url": "https://github.com/dimforge/rapier",
-    "stars": 6369,
+    "stars": 6416,
     "license": "Apache-2.0",
     "level": "dev",
     "tags": [
@@ -422,7 +422,7 @@
     "source": "GitHub",
     "author": "arjun988",
     "url": "https://github.com/arjun988/blender-skills",
-    "stars": 8452,
+    "stars": 8881,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -452,7 +452,7 @@
     "source": "GitHub",
     "author": "nexu-io",
     "url": "https://github.com/nexu-io/opengame",
-    "stars": 7152,
+    "stars": 7366,
     "license": "Apache-2.0",
     "level": "low-code",
     "tags": [
@@ -482,7 +482,7 @@
     "source": "GitHub",
     "author": "WhiteTowerAI",
     "url": "https://github.com/WhiteTowerAI/ohmygame",
-    "stars": 6490,
+    "stars": 6594,
     "license": "Apache-2.0",
     "level": "low-code",
     "tags": [
@@ -512,7 +512,7 @@
     "source": "GitHub",
     "author": "hi-godot",
     "url": "https://github.com/hi-godot/godot-ai",
-    "stars": 4184,
+    "stars": 4232,
     "license": "MIT",
     "level": "dev",
     "tags": [
@@ -542,7 +542,7 @@
     "source": "GitHub",
     "author": "majidmanzarpour",
     "url": "https://github.com/majidmanzarpour/threejs-game-skills",
-    "stars": 3838,
+    "stars": 3913,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -572,7 +572,7 @@
     "source": "GitHub",
     "author": "EpicGames",
     "url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin",
-    "stars": 2185,
+    "stars": 2200,
     "license": "MIT",
     "level": "dev",
     "tags": [
@@ -602,7 +602,7 @@
     "source": "GitHub",
     "author": "ZSeven-W",
     "url": "https://github.com/ZSeven-W/dsh-game-studio",
-    "stars": 1259,
+    "stars": 1285,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -659,7 +659,7 @@
     "source": "GitHub",
     "author": "Orkas-AI",
     "url": "https://github.com/Orkas-AI/Orkas",
-    "stars": 6632,
+    "stars": 6458,
     "license": "MIT",
     "level": "no-code",
     "tags": [
@@ -688,7 +688,7 @@
     "source": "GitHub",
     "author": "manaflow-ai",
     "url": "https://github.com/manaflow-ai/cmux",
-    "stars": 29237,
+    "stars": 29262,
     "license": "Other",
     "level": "low-code",
     "tags": [
@@ -718,7 +718,7 @@
     "source": "GitHub",
     "author": "gastownhall",
     "url": "https://github.com/gastownhall/gastown",
-    "stars": 19142,
+    "stars": 19165,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -747,7 +747,7 @@
     "source": "GitHub",
     "author": "ParadevAI",
     "url": "https://github.com/ParadevAI/Paradev",
-    "stars": 17529,
+    "stars": 17597,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -777,7 +777,7 @@
     "source": "GitHub",
     "author": "OrchestratorInc",
     "url": "https://github.com/OrchestratorInc/agent-orchestrator",
-    "stars": 15971,
+    "stars": 16057,
     "license": "Apache-2.0",
     "level": "low-code",
     "tags": [
@@ -806,7 +806,7 @@
     "source": "GitHub",
     "author": "smtg-ai",
     "url": "https://github.com/smtg-ai/claude-squad",
-    "stars": 8996,
+    "stars": 9006,
     "license": "AGPL-3.0",
     "level": "low-code",
     "tags": [
@@ -836,7 +836,7 @@
     "source": "GitHub",
     "author": "generalaction",
     "url": "https://github.com/generalaction/emdash",
-    "stars": 6383,
+    "stars": 6388,
     "license": "Apache-2.0",
     "level": "low-code",
     "tags": [
@@ -865,7 +865,7 @@
     "source": "GitHub",
     "author": "agent-of-empires",
     "url": "https://github.com/agent-of-empires/agent-of-empires",
-    "stars": 5507,
+    "stars": 5509,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -895,7 +895,7 @@
     "source": "GitHub",
     "author": "stablyai",
     "url": "https://github.com/stablyai/orca",
-    "stars": 192500,
+    "stars": 200911,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -925,7 +925,7 @@
     "source": "GitHub",
     "author": "herdrdev",
     "url": "https://github.com/herdrdev/herdr-app",
-    "stars": 4220,
+    "stars": 4288,
     "license": "Apache-2.0",
     "level": "low-code",
     "tags": [
@@ -954,7 +954,7 @@
     "source": "GitHub",
     "author": "mattpocock",
     "url": "https://github.com/mattpocock/skills",
-    "stars": 351077,
+    "stars": 354245,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -983,7 +983,7 @@
     "source": "GitHub",
     "author": "emilkowalski",
     "url": "https://github.com/emilkowalski/skills",
-    "stars": 66408,
+    "stars": 67088,
     "license": "MIT",
     "level": "low-code",
     "tags": [
@@ -1012,7 +1012,7 @@
     "source": "GitHub",
     "author": "cursor",
     "url": "https://github.com/cursor/plugins/tree/main/pstack",
-    "stars": 26019,
+    "stars": 26808,
     "license": "None",
     "level": "low-code",
     "tags": [
@@ -1041,7 +1041,7 @@
     "source": "GitHub",
     "author": "VoltAgent",
     "url": "https://github.com/VoltAgent/awesome-design-md",
-    "stars": 142112,
+    "stars": 143543,
     "license": "MIT",
     "level": "no-code",
     "tags": [
@@ -1070,7 +1070,7 @@
     "source": "GitHub",
     "author": "awslabs",
     "url": "https://github.com/awslabs/aidlc-workflows",
-    "stars": 6617,
+    "stars": 6653,
     "license": "MIT-0",
     "level": "low-code",
     "tags": [
