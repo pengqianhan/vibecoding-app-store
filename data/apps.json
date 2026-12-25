@@ -300,5 +300,32 @@
       "description": "A 3D arcade game made together by the Vibe Coding Club. Pick one of eight club members, each with their own skill, then grab coins, collect nesting-doll agents and dodge bugs to reach NZ$5 million in 90 seconds. In-game text is in Chinese.",
       "prompt": "Turn our club members into playable characters: 90 seconds to grab cash, dodge bugs and use skills until the NZ$5 million pie in the sky comes true."
     }
+  },
+  {
+    "id": "wordjump",
+    "slot": "12",
+    "featured": false,
+    "title": "WordJump · 每日词梯",
+    "shortTitle": "WordJump",
+    "subtitle": "免费的每日词梯游戏：一次改一个字母，从起点词爬到目标词",
+    "description": "WordJump 是一款在浏览器里直接玩的免费每日词梯游戏：每次只能改一个字母，从起始单词一步步爬到目标单词，步数越少越好。每天两道新题，另外提供无限练习模式、词梯求解器（solver）和可打印的练习纸；打开网页就能玩，无需注册。界面为英文。",
+    "category": "game",
+    "categoryLabel": "每日解谜",
+    "controls": "点击候选词或键盘输入，一次改一个字母接下一个有效单词",
+    "author": "Ryan Cole (WordJump)",
+    "model": "Vanilla JS · AI-assisted",
+    "prompt": "做一个免费的每日词梯游戏：每次改一个字母，从起始词爬到目标词；要有每日新题、无限练习、求解器和可打印练习纸。",
+    "url": "https://wordjump.fun/",
+    "repoUrl": "",
+    "image": "./assets/previews/wordjump.png",
+    "preview": "wave",
+    "en": {
+      "title": "WordJump · Daily Word Ladder",
+      "shortTitle": "WordJump",
+      "categoryLabel": "Daily Puzzle",
+      "controls": "Tap a word or type, changing one letter at a time to reach the target",
+      "description": "WordJump is a free daily word ladder game that runs in the browser: change one letter at a time to climb from the start word to the target word in as few steps as possible. Two new puzzles every day, plus unlimited practice, a word ladder solver and printable worksheets — no account needed. Interface in English.",
+      "prompt": "Build a free daily word ladder game: change one letter at a time from the start word to the target, with daily puzzles, unlimited practice, a solver and printable worksheets."
+    }
   }
 ]
